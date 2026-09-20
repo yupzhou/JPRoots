@@ -17,7 +17,7 @@
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/leaflet-mouse-position@1.2.0/src/L.Control.MousePosition.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
-  
+
   <!-- Leaflet 插件 JS -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet-mouse-position@1.2.0/src/L.Control.MousePosition.min.js"></script>
@@ -31,336 +31,336 @@
       s.parentNode.insertBefore(hm, s);
     })();
   </script>
-  </head>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    background: #e8f4f8;
+  }
+
+  /* 主容器 */
+  .main-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* 右侧地图 */
+  .map-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  #map {
+    width: 100%;
+    height: 100%;
+    background: #e8f4f8;
+  }
+
+  /* 左侧面板 */
+  .left-panel {
+    position: absolute;
+    /* 悬浮 */
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    z-index: 1000;
+
+    /* 液态玻璃 */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* 顶部标题与 GIS 开关 */
+  .panel-header {
+    align-items: center;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .panel-title-eng {
+    color: #007bff;
+    font-weight: bold;
+    margin: 0;
+    font-size: 18px;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+    letter-spacing: 3px;
+  }
+
+  .panel-title-chn {
+    color: #007bff;
+    font-weight: bold;
+    margin: 0;
+    font-size: 18px;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+    letter-spacing: 4px;
+  }
+
+  .gis-controls {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 7px;
+  }
+
+  .gis-label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    user-select: none;
+    font-size: 11px;
+    color: #007bff;
+  }
+
+  .gis-label:hover {
+    background: #fff;
+  }
+
+  /* 搜索框 */
+  .search-field-combo {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    margin-top: -15px;
+  }
+
+  .search-field {
+    flex-grow: 1;
+    min-width: 0;
+    height: 35px;
+    border: none;
+    border-bottom: 1.5px solid #007bff;
+    color: #333;
+    font-size: 14px;
+    padding-left: 10px;
+    background: transparent;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .search-field:focus {
+    border-bottom-color: #0056b3;
+  }
+
+  .search-field::placeholder {
+    color: #555;
+    font-style: italic;
+  }
+
+  /* 搜索按钮 */
+  .btn {
+    width: 35px;
+    height: 35px;
+    margin-left: 5px;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover {
+    opacity: 0.6;
+  }
+
+  .btn i {
+    color: #007bff;
+    font-size: 16px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  }
+
+  /* 词表区域 */
+  .list-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .list-title {
+    font-size: 13px;
+    color: #2c2c2c;
+    margin: 0 0 8px 0;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .list-title i {
+    margin-right: 5px;
+  }
+
+  .word-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    font-size: 13px;
+  }
+
+  .word-list li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #2c2c2c;
+  }
+
+  .word-list li::before {
+    content: "»";
+    margin-right: 6px;
+    color: #8bb9fe;
+    font-weight: bold;
+  }
+
+  .word-list li:hover {
+    background: rgba(255, 255, 255, 0.2);
+    padding-left: 12px;
+  }
+
+  .word-list li.active {
+    font-weight: bold;
+    color: #2c2c2c;
+  }
+
+  /* 自定义滚动条 */
+  .word-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .word-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .word-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+  }
+
+  /* 底部 */
+  .card-footer {
+    border-top: 1px dashed rgba(255, 255, 255, 0.3);
+    padding-top: 8px;
+    text-align: center;
+    line-height: 16px;
+  }
+
+  .card-footer p {
+    font-size: 10px;
+    color: #2c2c2c;
+  }
+
+  /* 加载动画 */
+  .loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 30px 50px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    z-index: 2000;
+  }
+
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 123, 255, 0.2);
+    border-top-color: #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
     }
+  }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      overflow: hidden;
-      background: #e8f4f8;
-    }
+  /* 地图打点动画 */
+  .dialect-marker-anim {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.3s ease;
+    transform-origin: center;
+    transform-box: fill-box;
+    cursor: pointer;
+  }
 
-    /* 主容器 */
-    .main-container {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-    }
+  .dialect-marker-anim:hover {
+    transform: scale(1.3);
+    stroke-width: 2px;
+  }
 
-    /* 右侧地图 */
-    .map-container {
-      width: 100%;
-      height: 100%;
-      position: relative;
-    }
+  /* 地图 Tooltip */
+  .custom-tooltip {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(5px);
+    border: 2px solid #007bff !important;
+    border-radius: 10px !important;
+    padding: 10px 15px !important;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3) !important;
+    font-size: 13px !important;
+    color: #333 !important;
+  }
 
-    #map {
-      width: 100%;
-      height: 100%;
-      background: #e8f4f8;
-    }
+  /* 地图控件 */
+  /* 小地图 */
+  .leaflet-control-minimap {
+    border: 2px solid rgba(0, 123, 255, 0.3) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    margin-right: 0px !important;
+    margin-top: 0px !important;
+  }
 
-    /* 左侧面板 */
-    .left-panel {
-      position: absolute;
-      /* 悬浮 */
-      top: 0;
-      left: 0;
-      width: 200px;
-      height: 100%;
-      z-index: 1000;
+  /* 鼠标经纬度 */
+  .leaflet-container .leaflet-control-mouseposition {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 123, 255, 0.2) !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    color: #333 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+    margin-right: 10px !important;
+    margin-bottom: 10px !important;
+    z-index: 1000 !important;
+  }
 
-      /* 液态玻璃 */
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-right: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* 顶部标题与 GIS 开关 */
-    .panel-header {
-      align-items: center;
-      text-align: center;
-      margin-bottom: 5px;
-    }
-
-    .panel-title-eng {
-      color: #007bff;
-      font-weight: bold;
-      margin: 0;
-      font-size: 18px;
-      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
-      letter-spacing: 3px;
-    }
-
-    .panel-title-chn {
-      color: #007bff;
-      font-weight: bold;
-      margin: 0;
-      font-size: 18px;
-      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
-      letter-spacing: 4px;
-    }
-
-    .gis-controls {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 7px;
-    }
-
-    .gis-label {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      user-select: none;
-      font-size: 11px;
-      color: #007bff;
-    }
-
-    .gis-label:hover {
-      background: #fff;
-    }
-
-    /* 搜索框 */
-    .search-field-combo {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      margin-top: -15px;
-    }
-
-    .search-field {
-      flex-grow: 1;
-      min-width: 0;
-      height: 35px;
-      border: none;
-      border-bottom: 1.5px solid #007bff;
-      color: #333;
-      font-size: 14px;
-      padding-left: 10px;
-      background: transparent;
-      outline: none;
-      transition: all 0.3s;
-    }
-
-    .search-field:focus {
-      border-bottom-color: #0056b3;
-    }
-
-    .search-field::placeholder {
-      color: #555;
-      font-style: italic;
-    }
-
-    /* 搜索按钮 */
-    .btn {
-      width: 35px;
-      height: 35px;
-      margin-left: 5px;
-      background: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.2s;
-    }
-
-    .btn:hover {
-      opacity: 0.6;
-    }
-
-    .btn i {
-      color: #007bff;
-      font-size: 16px;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
-    }
-
-    /* 词表区域 */
-    .list-section {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      padding: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .list-title {
-      font-size: 13px;
-      color: #2c2c2c;
-      margin: 0 0 8px 0;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    .list-title i {
-      margin-right: 5px;
-    }
-
-    .word-list {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
-      flex: 1;
-      overflow-y: auto;
-      font-size: 13px;
-    }
-
-    .word-list li {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 3px 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: #2c2c2c;
-    }
-
-    .word-list li::before {
-      content: "»";
-      margin-right: 6px;
-      color: #8bb9fe;
-      font-weight: bold;
-    }
-
-    .word-list li:hover {
-      background: rgba(255, 255, 255, 0.2);
-      padding-left: 12px;
-    }
-
-    .word-list li.active {
-      font-weight: bold;
-      color: #2c2c2c;
-    }
-
-    /* 自定义滚动条 */
-    .word-list::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .word-list::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .word-list::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.4);
-      border-radius: 2px;
-    }
-
-    /* 底部 */
-    .card-footer {
-      border-top: 1px dashed rgba(255, 255, 255, 0.3);
-      padding-top: 8px;
-      text-align: center;
-      line-height: 16px;
-    }
-
-    .card-footer p {
-      font-size: 10px;
-      color: #2c2c2c;
-    }
-
-    /* 加载动画 */
-    .loading {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      padding: 30px 50px;
-      border-radius: 16px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-      text-align: center;
-      z-index: 2000;
-    }
-
-    .loading-spinner {
-      width: 40px;
-      height: 40px;
-      border: 3px solid rgba(0, 123, 255, 0.2);
-      border-top-color: #007bff;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 15px;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* 地图打点动画 */
-    .dialect-marker-anim {
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.3s ease;
-      transform-origin: center;
-      transform-box: fill-box;
-      cursor: pointer;
-    }
-
-    .dialect-marker-anim:hover {
-      transform: scale(1.3);
-      stroke-width: 2px;
-    }
-
-    /* 地图 Tooltip */
-    .custom-tooltip {
-      background: rgba(255, 255, 255, 0.95) !important;
-      backdrop-filter: blur(5px);
-      border: 2px solid #007bff !important;
-      border-radius: 10px !important;
-      padding: 10px 15px !important;
-      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3) !important;
-      font-size: 13px !important;
-      color: #333 !important;
-    }
-
-    /* 地图控件 */
-/* 小地图 */
-.leaflet-control-minimap {
-  border: 2px solid rgba(0, 123, 255, 0.3) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-  margin-right: 0px !important;
-  margin-top: 0px !important;
-}
-
-/* 鼠标经纬度 */
-.leaflet-container .leaflet-control-mouseposition {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 123, 255, 0.2) !important;
-  border-radius: 6px !important;
-  padding: 6px 10px !important; 
-  font-size: 12px !important;
-  color: #333 !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
-  margin-right: 10px !important; 
-  margin-bottom: 10px !important;
-  z-index: 1000 !important;
-}
-
-/* 测距按钮 */
-.measure-btn-icon {
+  /* 测距按钮 */
+  .measure-btn-icon {
     background: rgba(255, 255, 255, 0.95) !important;
     color: #007bff !important;
     font-size: 16px !important;
@@ -373,119 +373,325 @@
     border: 1px solid rgba(0, 123, 255, 0.2) !important;
     transition: all 0.2s ease !important;
     cursor: pointer !important;
-}
+  }
 
-/* 鼠标悬停 */
-.measure-btn-icon:hover {
+  /* 鼠标悬停 */
+  .measure-btn-icon:hover {
     background: #78ccf0 !important;
     color: #fff !important;
     border-color: #78ccf0 !important;
-}
+  }
 
-/* 绘制工具 */
-.leaflet-draw-toolbar a {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  border: 1px solid rgba(0, 123, 255, 0.2) !important;
-}
+  /* 绘制工具 */
+  .leaflet-draw-toolbar a {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 123, 255, 0.2) !important;
+  }
 
-.leaflet-draw-toolbar a:hover {
-  background-color: rgba(0, 123, 255, 0.1) !important;
-}
+  .leaflet-draw-toolbar a:hover {
+    background-color: rgba(0, 123, 255, 0.1) !important;
+  }
 
 
-/* 归属信息 */
-.leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.8) !important;
-  backdrop-filter: blur(8px);
-  font-size: 10px !important;
-  padding: 2px 6px !important;
-  border-radius: 4px !important;
-}
+  /* 归属信息 */
+  .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(8px);
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+  }
 
-.leaflet-left {
-    left: 215px; /* 避开 200px 面板 + 15px 间距 */
+  .leaflet-left {
+    left: 215px;
+    /* 避开 200px 面板 + 15px 间距 */
     transition: left 0.3s ease !important;
-}
+  }
 
-/* 左侧栏折叠 */
-.collapse-btn {
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  width: 24px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-left: none; 
-  border-radius: 0 8px 8px 0;
-  color: #007bff;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  z-index: 1001;
-  box-shadow: 2px 0 8px rgba(0,0,0,0.05);
-}
+  /* 左侧栏折叠 */
+  .collapse-btn {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 
-.collapse-btn:hover {
-  background: rgba(255, 255, 255, 0.9); 
-  width: 28px; 
-}
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    color: #007bff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  }
 
-.collapse-btn i {
-  font-size: 14px;
-}
+  .collapse-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    width: 28px;
+  }
 
-/* 折叠状态 */
-.left-panel {
-  transition: width 0.3s ease, padding 0.3s ease;
-  overflow: visible;
-}
+  .collapse-btn i {
+    font-size: 14px;
+  }
 
-.left-panel.collapsed {
-  width: 0px !important;
-  padding: 0 !important;
-  border-right: none;
-  box-shadow: none;
-}
+  /* 折叠状态 */
+  .left-panel {
+    transition: width 0.3s ease, padding 0.3s ease;
+    overflow: visible;
+  }
 
-/* 隐藏除折叠按钮外的所有内容 */
-.left-panel.collapsed > *:not(.collapse-btn) {
-  display: none;
-  opacity: 0;
-}
+  .left-panel.collapsed {
+    width: 0px !important;
+    padding: 0 !important;
+    border-right: none;
+    box-shadow: none;
+  }
 
-/* 小地图位置 */
-.leaflet-top.leaflet-right {
-  right: 10px !important;
-  top: 10px !important;
-  z-index: 1000 !important;
-}
+  /* 隐藏除折叠按钮外的所有内容 */
+  .left-panel.collapsed>*:not(.collapse-btn) {
+    display: none;
+    opacity: 0;
+  }
+
+  /* 小地图位置 */
+  .leaflet-top.leaflet-right {
+    right: 10px !important;
+    top: 10px !important;
+    z-index: 1000 !important;
+  }
 
 
-/* 右下角控件布局与排序 */
-.leaflet-bottom.leaflet-right {
+  /* 右下角控件布局与排序 */
+  .leaflet-bottom.leaflet-right {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-end !important;
-}
+  }
 
-/* 强制垂直排序：1=比例尺+缩放, 2=经纬度, 3=版权 */
-.leaflet-controls-row { order: 1; display: flex; gap: 10px; align-items: center; }
-.leaflet-control-mouseposition { order: 2; margin: 0 !important; }
-.leaflet-control-attribution { order: 3; margin: 0 !important; }
+  /* 强制垂直排序：1=比例尺+缩放, 2=经纬度, 3=版权 */
+  .leaflet-controls-row {
+    order: 1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
 
-.index {
-  color: #007bff;
-  text-decoration: none;
-}
+  .leaflet-control-mouseposition {
+    order: 2;
+    margin: 0 !important;
+  }
 
-  </style>
+  .leaflet-control-attribution {
+    order: 3;
+    margin: 0 !important;
+  }
+
+  .index {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  /* ================= 时间卷轴样式 ================= */
+  .timeline-container {
+    position: absolute;
+    top: 10px;
+    left: 220px;
+    /* 默认在左侧面板(200px)右侧 */
+    right: 10%;
+    /* 【修改】右侧缩进 5%，防止时间轴随屏幕过宽而无限拉长 */
+    z-index: 900;
+    display: none;
+    transition: all 0.3s ease;
+  }
+
+  /* 窄屏响应式：保持在顶部，左右各缩进 5% */
+  @media (max-width: 768px) {
+    .timeline-container {
+      right: 22% !important;
+      top: 10px !important;
+      /* 【修改】修复窄屏跑到下方的问题，强制保持在顶部 */
+    }
+  }
+
+  /* 左侧面板折叠时的适配：左右各缩进 5% */
+  .left-panel.collapsed~.timeline-container {
+    left: 20% !important;
+    right: 20% !important;
+  }
+
+  .timeline-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 5px 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .timeline-btn {
+    background: rgba(0, 123, 255, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .timeline-btn:hover:not(:disabled) {
+    background: #0056b3;
+    transform: scale(1.1);
+  }
+
+  .timeline-btn:disabled {
+    background: rgba(255, 255, 255, 0.3);
+    color: rgba(0, 0, 0, 0.3);
+    cursor: not-allowed;
+  }
+
+  .timeline-track {
+    flex: 1;
+    position: relative;
+    height: 50px;
+    margin: 0 5px;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    /* 移动端支持横向滚动拖动 */
+    scrollbar-width: none;
+    /* Firefox 隐藏滚动条 */
+    padding: 0 10px;
+  }
+
+  .timeline-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Chrome/Safari 隐藏滚动条 */
+
+  .timeline-progress {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    right: 10px;
+    height: 4px;
+    background: rgba(0, 123, 255, 0.3);
+    transform: translateY(-50%);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .timeline-progress-bar {
+    height: 100%;
+    background: #007bff;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .timeline-points {
+    display: flex;
+    justify-content: space-between;
+    /* 均匀分布 */
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    min-width: min-content;
+    /* 防止窄屏挤压 */
+  }
+
+  .timeline-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    padding: 0 5px;
+  }
+
+  .timeline-point .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #007bff;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .timeline-point.active .dot {
+    background: #007bff;
+    transform: scale(1.4);
+    box-shadow: 0 0 12px rgba(0, 123, 255, 0.6);
+    border-color: #fff;
+  }
+
+  .timeline-point .label {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #333;
+    font-weight: bold;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 3px 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+  }
+
+  .timeline-point.active .label {
+    background: #007bff;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* 左侧面板内时间轴控制区样式 */
+  .timeline-control {
+    padding: 0px 10px;
+  }
+
+  .timeline-control select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 123, 255, 0.3);
+    background: rgba(255, 255, 255, 0.5);
+    color: #999;
+    font-size: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: not-allowed;
+  }
+
+  .timeline-control select:not(:disabled) {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    cursor: pointer;
+    border-color: #007bff;
+  }
+
+  .timeline-control select:not(:disabled):hover {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.15);
+  }
+</style>
 
 
 <body>
@@ -505,13 +711,20 @@
       <button class="collapse-btn" id="collapseBtn" title="折叠/展开侧边栏">
         <i class="fa fa-chevron-left"></i>
       </button>
-    
+
       <div class="panel-header">
         <h3 class="panel-title-eng">JLDB ATLAS</h3>
         <h3 class="panel-title-chn">東瀛球陽輿圖</h3>
         <div class="gis-controls">
           <label class="gis-label"><input type="checkbox" id="toggleIsogloss" checked><strong>同言线</strong></label>
           <label class="gis-label"><input type="checkbox" id="toggleConvexHull" checked><strong>方言分布区</strong></label>
+        </div>
+        <!-- 新增：时间卷轴控制区 -->
+        <div class="timeline-control">
+          <select id="timelineSelect"
+            style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0, 123, 255, 0.3); background: rgba(255, 255, 255, 0.5); color: #333; font-size: 11px; outline: none; cursor: pointer; transition: all 0.3s ease;">
+            <option value="">时间卷轴 OFF</option>
+          </select>
         </div>
       </div>
 
@@ -536,10 +749,28 @@
       </div>
 
       <div class="card-footer">
-        <p>© Nanasi 七梨子 - <a class="index" href="https://yupzhou.github.io/JPRoots/">JPRoots</a><br><i><a class="index" href="https://yupzhou.github.io/JPRoots/html/JLDB.html">Japonic Lexical DataBase (JLDB)</a></i></p>
+        <p>© Nanasi 七梨子 - <a class="index" href="https://yupzhou.github.io/JPRoots/">JPRoots</a><br><i><a class="index"
+              href="https://yupzhou.github.io/JPRoots/html/JLDB.html">Japonic Lexical DataBase (JLDB)</a></i></p>
         <p style="color: #007bff;">日琉语方言地理可视化系统</p>
       </div>
     </div>
+
+    <!-- 新增：时间卷轴容器 (与 left-panel 同级，便于使用 CSS 兄弟选择器适配折叠) -->
+    <div class="timeline-container" id="timelineContainer">
+      <div class="timeline-wrapper">
+        <button class="timeline-btn prev-btn" disabled><i class="fa fa-chevron-left"></i></button>
+        <div class="timeline-track">
+          <div class="timeline-progress">
+            <div class="timeline-progress-bar" id="timelineProgressBar"></div>
+          </div>
+          <div class="timeline-points" id="timelinePoints">
+            <!-- 动态生成时间点 -->
+          </div>
+        </div>
+        <button class="timeline-btn next-btn" disabled><i class="fa fa-chevron-right"></i></button>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -567,44 +798,44 @@
     }
 
     function cleanDialectForm(formText) {
-        if (!formText) return '';
+      if (!formText) return '';
 
-        // 1. 竖线截断（只取第一部分）
-        const pipeIndex = formText.indexOf('|');
-        let text = pipeIndex !== -1 ? formText.substring(0, pipeIndex) : formText;
+      // 1. 竖线截断（只取第一部分）
+      const pipeIndex = formText.indexOf('|');
+      let text = pipeIndex !== -1 ? formText.substring(0, pipeIndex) : formText;
 
-        // 2. 冒号拦截（包含冒号说明是解释，非词形）
-        if (text.indexOf('：') !== -1 || text.indexOf(':') !== -1) return '';
+      // 2. 冒号拦截（包含冒号说明是解释，非词形）
+      if (text.indexOf('：') !== -1 || text.indexOf(':') !== -1) return '';
 
-        // 3. 整体剥离所有括号及其内部内容
-        text = stripParentheses(text);
+      // 3. 整体剥离所有括号及其内部内容
+      text = stripParentheses(text);
 
-        // 4. 按逗号/分号拆分，分别清洗，再拼接
-        const segments = text.split(/[,，;；]/);
-        const cleanedSegments = [];
+      // 4. 按逗号/分号拆分，分别清洗，再拼接
+      const segments = text.split(/[,，;；]/);
+      const cleanedSegments = [];
 
-        for (let seg of segments) {
-          let cleaned = seg.trim();
-          if (!cleaned) continue;
+      for (let seg of segments) {
+        let cleaned = seg.trim();
+        if (!cleaned) continue;
 
-          // 等号截断（如 "a=b" 取 "a"）
-          const eqIndex = cleaned.indexOf('=');
-          if (eqIndex !== -1) cleaned = cleaned.substring(0, eqIndex).trim();
+        // 等号截断（如 "a=b" 取 "a"）
+        const eqIndex = cleaned.indexOf('=');
+        if (eqIndex !== -1) cleaned = cleaned.substring(0, eqIndex).trim();
 
-          // 去除开头的序号（如 "1. abc" -> "abc"）
-          cleaned = cleaned.replace(/^\d+\s+/, '');
+        // 去除开头的序号（如 "1. abc" -> "abc"）
+        cleaned = cleaned.replace(/^\d+\s+/, '');
 
-          // 去除末尾的分类字母/声调符号（如 "anmaa B" -> "anmaa", "aci A" -> "aci"）
-          cleaned = cleaned.replace(/\s+[A-Za-z0-9\*\'\`\?]+$/, '');
+        // 去除末尾的分类字母/声调符号（如 "anmaa B" -> "anmaa", "aci A" -> "aci"）
+        cleaned = cleaned.replace(/\s+[A-Za-z0-9\*\'\`\?]+$/, '');
 
-          // 清理末尾可能残留的标点
-          cleaned = cleaned.replace(/[,，;；\.。]+$/, '').trim();
+        // 清理末尾可能残留的标点
+        cleaned = cleaned.replace(/[,，;；\.。]+$/, '').trim();
 
-          if (cleaned) cleanedSegments.push(cleaned);
-        }
-
-        return cleanedSegments.join(', ');
+        if (cleaned) cleanedSegments.push(cleaned);
       }
+
+      return cleanedSegments.join(', ');
+    }
 
     // ================= 1. 全局变量 =================
     let map, isoglossLayer, convexHullLayer, markerLayer, currentPoints = [];
@@ -612,28 +843,34 @@
     window.locationRegions = {}; window.dialectForms = {};
     window.wordData = []; window.fpjdData = []; window.deBoerData = [];
 
+    // 新增：时间轴全局变量
+    window.timelineData = [];
+    let currentTimelineProject = '';
+    let currentTimelinePoints = [];
+    let currentTimelineIndex = -1;
+
     // ================= 2. 地图初始化 =================
     function initMap() {
-        map = L.map('map', {
-          center: [36.2048, 138.2529],
-          zoom: 5,
-          zoomControl: false,
-          attributionControl: true,
-          preferCanvas: false
-        });
+      map = L.map('map', {
+        center: [36.2048, 138.2529],
+        zoom: 5,
+        zoomControl: false,
+        attributionControl: true,
+        preferCanvas: false
+      });
 
-        // 基础控件
-        L.control.zoom({ position: 'bottomright' }).addTo(map);
-        L.control.scale({
-        position: 'bottomright', 
+      // 基础控件
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+      L.control.scale({
+        position: 'bottomright',
         imperial: true,
         metric: true,
         maxWidth: 120
       }).addTo(map);
 
-        // 鼠标经纬度实时显示
+      // 鼠标经纬度实时显示
       L.control.mousePosition({
-        position: 'bottomright', 
+        position: 'bottomright',
         prefix: '鼠标位置：',
         emptyString: '--, --',
         lngFormatter: function (lng) { return lng.toFixed(5) + '°E'; },
@@ -641,53 +878,53 @@
         separator: '  '
       }).addTo(map);
 
-        // 自定义 Pane
-        map.createPane('maskPane');
-        map.getPane('maskPane').style.zIndex = 250;
-        map.getPane('maskPane').style.pointerEvents = 'none';
+      // 自定义 Pane
+      map.createPane('maskPane');
+      map.getPane('maskPane').style.zIndex = 250;
+      map.getPane('maskPane').style.pointerEvents = 'none';
 
-        map.createPane('polygonPane');
-        map.getPane('polygonPane').style.zIndex = 350;
-        map.getPane('polygonPane').style.pointerEvents = 'auto';
+      map.createPane('polygonPane');
+      map.getPane('polygonPane').style.zIndex = 350;
+      map.getPane('polygonPane').style.pointerEvents = 'auto';
 
-        // 海域遮罩
-        L.polygon([[26, 123.3], [26, 124.7], [25.6, 124.7], [25.6, 123.3]], {
-          pane: 'maskPane',
-          color: '#dcf3fb',
-          fillColor: '#dcf3fb',
-          fillOpacity: 1,
-          weight: 0,
-          interactive: false
-        }).addTo(map);
+      // 海域遮罩
+      L.polygon([[26, 123.3], [26, 124.7], [25.6, 124.7], [25.6, 123.3]], {
+        pane: 'maskPane',
+        color: '#dcf3fb',
+        fillColor: '#dcf3fb',
+        fillOpacity: 1,
+        weight: 0,
+        interactive: false
+      }).addTo(map);
 
-        // 主底图
-        const mainLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Tiles &copy; Esri &copy; OpenStreetMap contributors',
-          maxZoom: 18
-        }).addTo(map);
+      // 主底图
+      const mainLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &copy; OpenStreetMap contributors',
+        maxZoom: 18
+      }).addTo(map);
 
-        // 小地图
-        const miniMapLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-          attribution: ''
-        });
-        const miniMap = new L.Control.MiniMap(miniMapLayer, {
-          position: 'topright',
-          width: 120,
-          height: 120,
-          collapsedWidth: 35,
-          collapsedHeight: 35,
-          zoomLevelOffset: -5,
-          zoomLevelFixed: 3,
-          centerFixed: null,
-          zoomAnimation: true,
-          toggleDisplay: true,
-          autoToggleDisplay: false,
-          minimized: false,
-          aimingRectOptions: { color: '#007bff', weight: 2, fillOpacity: 0.1 },
-          shadowRectOptions: { color: '#808080', weight: 1, fillOpacity: 0 }
-        }).addTo(map);
+      // 小地图
+      const miniMapLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: ''
+      });
+      const miniMap = new L.Control.MiniMap(miniMapLayer, {
+        position: 'topright',
+        width: 120,
+        height: 120,
+        collapsedWidth: 35,
+        collapsedHeight: 35,
+        zoomLevelOffset: -5,
+        zoomLevelFixed: 3,
+        centerFixed: null,
+        zoomAnimation: true,
+        toggleDisplay: true,
+        autoToggleDisplay: false,
+        minimized: false,
+        aimingRectOptions: { color: '#007bff', weight: 2, fillOpacity: 0.1 },
+        shadowRectOptions: { color: '#808080', weight: 1, fillOpacity: 0 }
+      }).addTo(map);
 
-        // ================= 测量工具 =================
+      // ================= 测量工具 =================
       let measurePoints = [];
       let measurePolyline = null;
       let measureMarkers = [];
@@ -757,51 +994,51 @@
       }
 
 
-        // 绘制工具
-        const drawnItems = new L.FeatureGroup();
-        map.addLayer(drawnItems);
+      // 绘制工具
+      const drawnItems = new L.FeatureGroup();
+      map.addLayer(drawnItems);
 
-        const drawControl = new L.Control.Draw({
-          position: 'bottomright',
-          edit: {
-            featureGroup: drawnItems
+      const drawControl = new L.Control.Draw({
+        position: 'bottomright',
+        edit: {
+          featureGroup: drawnItems
+        },
+        draw: {
+          polyline: {
+            shapeOptions: { color: '#007bff', weight: 3 }
           },
-          draw: {
-            polyline: {
-              shapeOptions: { color: '#007bff', weight: 3 }
-            },
-            polygon: {
-              shapeOptions: { color: '#007bff', fillOpacity: 0.2 }
-            },
-            circle: {
-              shapeOptions: { color: '#007bff', fillOpacity: 0.2 }
-            },
-            rectangle: {
-              shapeOptions: { color: '#007bff', fillOpacity: 0.2 }
-            },
-            marker: {
-              icon: L.icon({
-                iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-                iconSize: [25, 41],
-                iconAnchor: [12, 41]
-              })
-            },
-            circlemarker: false
-          }
-        }).addTo(map);
+          polygon: {
+            shapeOptions: { color: '#007bff', fillOpacity: 0.2 }
+          },
+          circle: {
+            shapeOptions: { color: '#007bff', fillOpacity: 0.2 }
+          },
+          rectangle: {
+            shapeOptions: { color: '#007bff', fillOpacity: 0.2 }
+          },
+          marker: {
+            icon: L.icon({
+              iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+              iconSize: [25, 41],
+              iconAnchor: [12, 41]
+            })
+          },
+          circlemarker: false
+        }
+      }).addTo(map);
 
-        // 绘制事件监听
-        map.on(L.Draw.Event.CREATED, function (e) {
-          const layer = e.layer;
-          drawnItems.addLayer(layer);
-        });
+      // 绘制事件监听
+      map.on(L.Draw.Event.CREATED, function (e) {
+        const layer = e.layer;
+        drawnItems.addLayer(layer);
+      });
 
-        // 初始化图层组
-        isoglossLayer = L.layerGroup();
-        convexHullLayer = L.layerGroup();
-        markerLayer = L.layerGroup().addTo(map);
+      // 初始化图层组
+      isoglossLayer = L.layerGroup();
+      convexHullLayer = L.layerGroup();
+      markerLayer = L.layerGroup().addTo(map);
 
-        // 地图平移补偿与控件重组
+      // 地图平移补偿与控件重组
       setTimeout(() => {
         map.panBy([-150, 0], { animate: false });
 
@@ -854,52 +1091,55 @@
 
     // ================= 3. 数据加载 =================
     async function loadJLDBData() {
-        try {
-          const [jldbText, relText, formText] = await Promise.all([
-            fetch("JLDB.csv").then(res => res.text()),
-            fetch("dialect_relation.csv").then(res => res.text()),
-            fetch("dialect_form.csv").then(res => res.text())
-          ]);
+      try {
+        const [jldbText, relText, formText] = await Promise.all([
+          fetch("JLDB.csv").then(res => res.text()),
+          fetch("dialect_relation.csv").then(res => res.text()),
+          fetch("dialect_form.csv").then(res => res.text())
+        ]);
 
-          // 地点清洗映射
-          const locationCleanMap = {};
+        // 地点清洗映射
+        const locationCleanMap = {};
 
-          const relLines = relText.trim().split(/\r?\n/); const relHeaders = parseCSVLine(relLines[0]);
-          for (let i = 1; i < relLines.length; i++) {
-            if (!relLines[i].trim()) continue;
-            const values = parseCSVLine(relLines[i]); const row = {};
-            relHeaders.forEach((h, idx) => row[h] = values[idx] || '');
-            const rawLoc = row['地点']; if (!rawLoc) continue;
-            const cleanLoc = (row['清洗'] && row['清洗'].trim() !== '') ? row['清洗'].trim() : rawLoc;
+        const relLines = relText.trim().split(/\r?\n/); const relHeaders = parseCSVLine(relLines[0]);
+        for (let i = 1; i < relLines.length; i++) {
+          if (!relLines[i].trim()) continue;
+          const values = parseCSVLine(relLines[i]); const row = {};
+          relHeaders.forEach((h, idx) => row[h] = values[idx] || '');
+          const rawLoc = row['地点']; if (!rawLoc) continue;
+          const cleanLoc = (row['清洗'] && row['清洗'].trim() !== '') ? row['清洗'].trim() : rawLoc;
 
-            // 记录原始地点到标准地点的映射关系
-            locationCleanMap[rawLoc] = cleanLoc;
+          // 记录原始地点到标准地点的映射关系
+          locationCleanMap[rawLoc] = cleanLoc;
 
-            if (!window.locationCoords[cleanLoc]) {
-              window.locationRegions[cleanLoc] = row['方言大区'] || '其他';
-              const lng = parseFloat(row['经度']), lat = parseFloat(row['纬度']);
-              if (!isNaN(lng) && !isNaN(lat)) {
-                window.locationCoords[cleanLoc] = { lng, lat };
-                window.relationDict[cleanLoc] = { lng, lat, region: row['方言大区'] || '其他', order: parseInt(row['地点排序']) || 0 };
-              }
+          if (!window.locationCoords[cleanLoc]) {
+            window.locationRegions[cleanLoc] = row['方言大区'] || '其他';
+            const lng = parseFloat(row['经度']), lat = parseFloat(row['纬度']);
+            if (!isNaN(lng) && !isNaN(lat)) {
+              window.locationCoords[cleanLoc] = { lng, lat };
+              window.relationDict[cleanLoc] = { lng, lat, region: row['方言大区'] || '其他', order: parseInt(row['地点排序']) || 0 };
             }
           }
+        }
 
-          const formLines = formText.trim().split(/\r?\n/); const formHeaders = parseCSVLine(formLines[0]);
-          for (let i = 1; i < formLines.length; i++) {
-            if (!formLines[i].trim()) continue;
-            const values = parseCSVLine(formLines[i]); const row = {};
-            formHeaders.forEach((h, idx) => row[h] = values[idx] || '');
+        // 【新增】将映射表暴露给全局，供时间轴等功能使用
+        window.locationCleanMap = locationCleanMap;
 
-            // 在存入 dialectForms 前，将地点替换为标准地点名
-            const rawLoc = row['地点'];
-            if (rawLoc && locationCleanMap[rawLoc]) {
-              row['地点'] = locationCleanMap[rawLoc];
-            }
+        const formLines = formText.trim().split(/\r?\n/); const formHeaders = parseCSVLine(formLines[0]);
+        for (let i = 1; i < formLines.length; i++) {
+          if (!formLines[i].trim()) continue;
+          const values = parseCSVLine(formLines[i]); const row = {};
+          formHeaders.forEach((h, idx) => row[h] = values[idx] || '');
 
-            const w = row['word'];
-            if (w) { if (!window.dialectForms[w]) window.dialectForms[w] = []; window.dialectForms[w].push(row); }
+          // 在存入 dialectForms 前，将地点替换为标准地点名
+          const rawLoc = row['地点'];
+          if (rawLoc && locationCleanMap[rawLoc]) {
+            row['地点'] = locationCleanMap[rawLoc];
           }
+
+          const w = row['word'];
+          if (w) { if (!window.dialectForms[w]) window.dialectForms[w] = []; window.dialectForms[w].push(row); }
+        }
 
         const jldbLines = jldbText.trim().split(/\r?\n/); const headers = parseCSVLine(jldbLines[0]);
         window.wordData = jldbLines.slice(1).map(line => {
@@ -944,36 +1184,65 @@
       }
     }
 
-  async function loadDeBoerData() {
-    try {
-      const response = await fetch("deBoer_2020_Modified.csv");
-      const text = await response.text();
-      const lines = text.trim().split(/\r?\n/); const headers = parseCSVLine(lines[0]);
-      window.deBoerData = lines.slice(1).map(line => {
-        if (!line.trim()) return null;
-        const values = parseCSVLine(line); const obj = {};
-        headers.forEach((header, idx) => obj[header] = values[idx] || ''); return obj;
-      }).filter(item => item !== null);
+    async function loadDeBoerData() {
+      try {
+        const response = await fetch("deBoer_2020_Modified.csv");
+        const text = await response.text();
+        const lines = text.trim().split(/\r?\n/); const headers = parseCSVLine(lines[0]);
+        window.deBoerData = lines.slice(1).map(line => {
+          if (!line.trim()) return null;
+          const values = parseCSVLine(line); const obj = {};
+          headers.forEach((header, idx) => obj[header] = values[idx] || ''); return obj;
+        }).filter(item => item !== null);
 
-      // 注册坐标到全局字典
-      window.deBoerData.forEach(item => {
-        const loc = item['地点'];
-        if (loc && !window.locationCoords[loc]) {
-          const lat = parseFloat(item['纬度']), lng = parseFloat(item['经度']);
-          if (!isNaN(lng) && !isNaN(lat)) {
-            window.locationCoords[loc] = { lng, lat };
-            window.relationDict[loc] = { lng, lat, region: 'de Boer (2020)', order: 9998 };
+        // 注册坐标到全局字典
+        window.deBoerData.forEach(item => {
+          const loc = item['地点'];
+          if (loc && !window.locationCoords[loc]) {
+            const lat = parseFloat(item['纬度']), lng = parseFloat(item['经度']);
+            if (!isNaN(lng) && !isNaN(lat)) {
+              window.locationCoords[loc] = { lng, lat };
+              window.relationDict[loc] = { lng, lat, region: 'de Boer (2020)', order: 9998 };
+            }
           }
-        }
-      });
+        });
 
-      // 去重
-      const uniqueProjects = [...new Set(window.deBoerData.map(p => p['项目']).filter(p => p))];
-      renderWordList('deBoer', uniqueProjects);
-    } catch (error) {
-      document.getElementById('deBoer').innerHTML = '<li style="text-align:center; color:#2c2c2c; border:none;">暂无数据</li>';
+        // 去重
+        const uniqueProjects = [...new Set(window.deBoerData.map(p => p['项目']).filter(p => p))];
+        renderWordList('deBoer', uniqueProjects);
+      } catch (error) {
+        document.getElementById('deBoer').innerHTML = '<li style="text-align:center; color:#2c2c2c; border:none;">暂无数据</li>';
+      }
     }
-  }
+
+    // ================= 新增：时间轴数据加载 =================
+    async function loadTimelineData() {
+      try {
+        const response = await fetch("timeline.csv");
+        const text = await response.text();
+        const lines = text.trim().split(/\r?\n/);
+        const headers = parseCSVLine(lines[0]);
+        window.timelineData = lines.slice(1).map(line => {
+          if (!line.trim()) return null;
+          const values = parseCSVLine(line);
+          const obj = {};
+          headers.forEach((header, idx) => obj[header] = values[idx] || '');
+          return obj;
+        }).filter(item => item !== null);
+
+        // 提取唯一的“项目”填充下拉框
+        const projects = [...new Set(window.timelineData.map(item => item['项目']).filter(p => p))];
+        const select = document.getElementById('timelineSelect');
+        projects.forEach(p => {
+          const option = document.createElement('option');
+          option.value = p;
+          option.textContent = p;
+          select.appendChild(option);
+        });
+      } catch (error) {
+        console.error("Timeline 数据加载失败:", error);
+      }
+    }
 
     // ================= 4. GIS 空间分析 =================
     function generateIsoglossAndHull(points) {
@@ -1043,16 +1312,16 @@
     }
 
     function showWordOnMap(word) {
-        // 清除所有旧图层
-        if (isoglossLayer) map.removeLayer(isoglossLayer);
-        if (convexHullLayer) map.removeLayer(convexHullLayer);
-        if (markerLayer) map.removeLayer(markerLayer);
+      // 清除所有旧图层
+      if (isoglossLayer) map.removeLayer(isoglossLayer);
+      if (convexHullLayer) map.removeLayer(convexHullLayer);
+      if (markerLayer) map.removeLayer(markerLayer);
 
-        // 重新初始化图层组
-        isoglossLayer = L.layerGroup();
-        convexHullLayer = L.layerGroup();
-        markerLayer = L.layerGroup();
-        currentPoints = [];
+      // 重新初始化图层组
+      isoglossLayer = L.layerGroup();
+      convexHullLayer = L.layerGroup();
+      markerLayer = L.layerGroup();
+      currentPoints = [];
 
       // 查找 JLDB 数据
       if (window.dialectForms[word]) {
@@ -1123,6 +1392,122 @@
       else map.setView([currentPoints[0].lat, currentPoints[0].lng], 8);
     }
 
+    // ================= 新增：时间轴地图打点 =================
+    function showTimelineOnMap(project, time) {
+      if (isoglossLayer) map.removeLayer(isoglossLayer);
+      if (convexHullLayer) map.removeLayer(convexHullLayer);
+      if (markerLayer) map.removeLayer(markerLayer);
+      isoglossLayer = L.layerGroup(); convexHullLayer = L.layerGroup(); markerLayer = L.layerGroup();
+      currentPoints = [];
+
+      const filtered = window.timelineData.filter(item => item['项目'] === project && item['时间'] === time);
+      filtered.forEach(item => {
+        const rawLoc = item['地点'];
+
+        // 【修改】通过清洗映射表获取标准地点名，如果映射表中没有，则兜底使用原名
+        const cleanLoc = (window.locationCleanMap && window.locationCleanMap[rawLoc]) ? window.locationCleanMap[rawLoc] : rawLoc;
+
+        // 复用原有的 locationCoords 映射 (必须使用 cleanLoc 作为键去查找)
+        if (cleanLoc && window.locationCoords[cleanLoc]) {
+          currentPoints.push({
+            name: cleanLoc, // 【修改】输出经过规范清洗的地点名称
+            lng: window.locationCoords[cleanLoc].lng,
+            lat: window.locationCoords[cleanLoc].lat,
+            form: item['说明'] || '时间线数据'
+          });
+        }
+      });
+
+      if (currentPoints.length === 0) { alert(`时间点 "${time}" 暂无地理分布数据`); return; }
+
+      // 复用原有的打点和 GIS 逻辑
+      generateIsoglossAndHull(currentPoints);
+      const groupedPoints = {};
+      currentPoints.forEach(p => {
+        const key = `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`;
+        if (!groupedPoints[key]) groupedPoints[key] = { lat: p.lat, lng: p.lng, locations: [] };
+        groupedPoints[key].locations.push({ name: p.name, form: p.form });
+      });
+
+      Object.values(groupedPoints).forEach(group => {
+        const isMultiple = group.locations.length > 1;
+        const marker = L.circleMarker([group.lat, group.lng], {
+          radius: isMultiple ? 8 : 6, fillColor: isMultiple ? '#ff9800' : '#007bff', color: '#fff', weight: 2, opacity: 1, fillOpacity: 0.85,
+          className: 'dialect-marker-anim'
+        }).addTo(markerLayer);
+
+        let tooltipContent = '<div style="text-align:left; max-width: 400px;">';
+        group.locations.forEach((loc, index) => {
+          const marginTop = index > 0 ? 'margin-top: 8px; border-top: 1px dashed #ccc; padding-top: 8px;' : '';
+          // 此时 loc.name 已经是清洗后的规范名称了
+          tooltipContent += `<div style="${marginTop}"><span style="color:${isMultiple ? '#ff9800' : '#007bff'}; font-weight:bold;">${loc.name}</span><span style="color:#333; margin-left: 6px;"> ${stripParentheses(loc.form)}</span></div>`;
+        });
+        tooltipContent += '</div>';
+        marker.bindTooltip(tooltipContent, { className: 'custom-tooltip', direction: 'right', offset: [10, 0] });
+        marker.on('click', function () { this.openTooltip(); });
+      });
+      markerLayer.addTo(map);
+      if (currentPoints.length > 1) map.fitBounds(currentPoints.map(p => [p.lat, p.lng]), { padding: [50, 50] });
+      else map.setView([currentPoints[0].lat, currentPoints[0].lng], 8);
+    }
+
+    // ================= 新增：时间轴渲染与控制逻辑 =================
+    function renderTimeline(project) {
+      currentTimelineProject = project;
+      const times = [];
+      const seen = new Set();
+      // 保持 CSV 中的出现顺序去重
+      window.timelineData.forEach(item => {
+        if (item['项目'] === project && item['时间'] && !seen.has(item['时间'])) {
+          times.push(item['时间']);
+          seen.add(item['时间']);
+        }
+      });
+
+      currentTimelinePoints = times;
+      currentTimelineIndex = 0;
+
+      const pointsContainer = document.getElementById('timelinePoints');
+      pointsContainer.innerHTML = '';
+
+      times.forEach((time, index) => {
+        const point = document.createElement('div');
+        point.className = `timeline-point ${index === 0 ? 'active' : ''}`;
+        point.innerHTML = `<div class="dot"></div><div class="label">${time}</div>`;
+        point.addEventListener('click', () => setTimelineIndex(index));
+        pointsContainer.appendChild(point);
+      });
+
+      updateTimelineUI();
+      if (times.length > 0) showTimelineOnMap(project, times[0]);
+    }
+
+    function setTimelineIndex(index) {
+      if (index < 0 || index >= currentTimelinePoints.length) return;
+      currentTimelineIndex = index;
+      updateTimelineUI();
+      showTimelineOnMap(currentTimelineProject, currentTimelinePoints[index]);
+    }
+
+    function updateTimelineUI() {
+      const points = document.querySelectorAll('.timeline-point');
+      points.forEach((p, i) => {
+        if (i === currentTimelineIndex) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+
+      const progressBar = document.getElementById('timelineProgressBar');
+      if (currentTimelinePoints.length > 1) {
+        const pct = (currentTimelineIndex / (currentTimelinePoints.length - 1)) * 100;
+        progressBar.style.width = pct + '%';
+      } else {
+        progressBar.style.width = '0%';
+      }
+
+      document.querySelector('.prev-btn').disabled = currentTimelineIndex === 0;
+      document.querySelector('.next-btn').disabled = currentTimelineIndex === currentTimelinePoints.length - 1;
+    }
+
     // ================= 6. 搜索与防抖 =================
     let searchTimeout;
     document.getElementById('searchInput').addEventListener("input", () => {
@@ -1165,12 +1550,38 @@
       if (this.checked && convexHullLayer) convexHullLayer.addTo(map); else if (convexHullLayer) map.removeLayer(convexHullLayer);
     });
 
+    // ================= 新增：时间卷轴事件绑定 =================
+    document.getElementById('timelineSelect').addEventListener('change', function () {
+        const container = document.getElementById('timelineContainer');
+
+        if (this.value) {
+          // 选择了具体的时间线（如"时间线1"），显示时间轴并渲染
+          container.style.display = 'block';
+          renderTimeline(this.value);
+        } else {
+          // 选择了默认的“时间卷轴”，隐藏时间轴并清除地图上的时间轴打点
+          container.style.display = 'none';
+          if (isoglossLayer) map.removeLayer(isoglossLayer);
+          if (convexHullLayer) map.removeLayer(convexHullLayer);
+          if (markerLayer) map.removeLayer(markerLayer);
+
+          // 重置为空图层组
+          isoglossLayer = L.layerGroup();
+          convexHullLayer = L.layerGroup();
+          markerLayer = L.layerGroup().addTo(map);
+        }
+      });
+
+      document.querySelector('.prev-btn').addEventListener('click', () => setTimelineIndex(currentTimelineIndex - 1));
+      document.querySelector('.next-btn').addEventListener('click', () => setTimelineIndex(currentTimelineIndex + 1));
+
     // ================= 7. 页面初始化与 URL 传参 =================
     window.addEventListener('load', async function () {
       initMap();
       await loadJLDBData();
       await loadfpjdData();
-      await loadDeBoerData(); 
+      await loadDeBoerData();
+      await loadTimelineData(); // 新增：加载时间轴数据 
       document.getElementById('loading').style.display = 'none';
 
       const urlParams = new URLSearchParams(window.location.search);

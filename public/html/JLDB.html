@@ -51,14 +51,14 @@
             </div>
             <!-- 词族搜索框组合 -->
             <div class="filter-combo">
-		<!-- 新增的下拉框 - 修改为带搜索功能的结构 -->
+		<!-- 新增的下拉框 - 带搜索功能的结构 -->
 		<div class="filter-container">
 			<!-- 隐藏原生select保留数据绑定 -->
 			<select id="wd_fFilter" style="display:none">
 			  <option value="">词族选择 ...</option>
 			</select>
 			
-			<!-- 修改为带搜索功能的下拉框 -->
+			<!-- 为带搜索功能的下拉框 -->
             <div class="filter-input-container">
                 <input type="text" id="wd_fSearchInput" placeholder="查阅​词族宝典 ..." autocomplete="off">
                 <div class="dropdown-button" id="customSelectTrigger">
@@ -723,14 +723,14 @@ function closeIfOutside(e) {
         // 2. 渲染词根基础溯源信息 (恢复蓝色胶囊样式，一行两个，去掉左侧蓝边)
         let detailsHTML = '';
         if (rootInfo) {
-            if (rootInfo.mn) detailsHTML += `<p class="root-detail"><strong>核心语义</strong> ${rootInfo.mn}</p>`;
+            if (rootInfo.mn) detailsHTML += `<p class="root-detail"><strong>主要含义</strong> ${rootInfo.mn}</p>`;
           if (rootInfo.pjr) detailsHTML += `<p class="root-detail"><strong>日琉祖语</strong> ${rootInfo.pjr}</p>`;
-          if (rootInfo.poj) detailsHTML += `<p class="root-detail"><strong>日本祖语</strong> ${rootInfo.poj}</p>`;
-          if (rootInfo.pr) detailsHTML += `<p class="root-detail"><strong>琉球祖语</strong> ${rootInfo.pr}</p>`;
+          //if (rootInfo.poj) detailsHTML += `<p class="root-detail"><strong>日本祖语</strong> ${rootInfo.poj}</p>`;
+          //if (rootInfo.pr) detailsHTML += `<p class="root-detail"><strong>琉球祖语</strong> ${rootInfo.pr}</p>`;
           if (rootInfo.wd_cl) detailsHTML += `<p class="root-detail"><strong>词　　性</strong> ${rootInfo.wd_cl}</p>`;
-          if (rootInfo.ac_r) detailsHTML += `<p class="root-detail"><strong>声　　调</strong> ${rootInfo.ac_r}</p>`;
-          if (rootInfo.era) detailsHTML += `<p class="root-detail"><strong>初　　出</strong> ${rootInfo.era}</p>`;
-          if (rootInfo.lg_c) detailsHTML += `<p class="root-detail" style="grid-column: span 2;"><strong>地域分布</strong> ${rootInfo.lg_c}</p>`;
+          //if (rootInfo.ac_r) detailsHTML += `<p class="root-detail"><strong>中古声调</strong> ${rootInfo.ac_r}</p>`;
+          if (rootInfo.era) detailsHTML += `<p class="root-detail"><strong>时　　代</strong> ${rootInfo.era}</p>`;
+          if (rootInfo.lg_c) detailsHTML += `<p class="root-detail" style="grid-column: span 2;"><strong>层　　次</strong> ${rootInfo.lg_c}</p>`;
           detailsHTML += `</div>`;
         } else {
           if (subtitle) subtitle.textContent = `Japonic Lexical DataBase (JLDB)`;
@@ -738,7 +738,7 @@ function closeIfOutside(e) {
         }
         document.getElementById('root-details').innerHTML = detailsHTML;
 
-                // 3. 筛选同词族单词并生成树状演化列表 (支持 wd_f_2 下位词族层级)
+                // 3. 筛选同词族单词并生成真正的树状演化列表 (支持 prior 派生、重复/复合虚拟节点，并增强容错匹配)
         const familyWords = wordData.filter(item => {
           if (!item.wd_f) return false;
           const families = item.wd_f.split(/\||｜/).map(f => f.trim());
@@ -748,60 +748,177 @@ function closeIfOutside(e) {
         let treeHTML = '';
         if (familyWords.length > 0) {
           treeHTML += `<h4 style="color: #2c3e50; border-left: 3px solid #007bff; padding-left: 10px; margin-bottom: 15px; font-size: 18px;">同源词表（本典共收 ${familyWords.length} 词）</h4>`;
-          treeHTML += `<div style="font-family: 'Microsoft YaHei', monospace; font-size: 15px; background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 20px; line-height: 1.8;">`;
-          treeHTML += `<div style="font-weight: bold; color: #007bff; margin-bottom: 5px;">${rootName}</div>`;
 
-          // 将单词分为“直接归属”和“下位词族”两类
-          const directWords = [];
-          const subFamilyMap = {};
+          // 【修改】去掉了 white-space: pre; 改为默认，防止长文本撑开容器
+          treeHTML += `<div style="font-family: 'Microsoft YaHei', monospace; font-size: 15px; background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 20px; line-height: 1.8;">`;
+
+          // 1. 找出所有作为“父节点”的词
+          const parentWordsSet = new Set();
+          familyWords.forEach(item => {
+            if (item.prior && item.prior.trim() !== "") {
+              parentWordsSet.add(item.prior.trim());
+            }
+          });
+
+          // 辅助函数：提取核心词干 (去除首尾的 * 号及空格，用于容错匹配)
+          function getCoreStem(str) {
+            if (!str) return '';
+            return str.replace(/^\*+|\*+$/g, '').trim();
+          }
+
+          // 2. 分类单词
+          const repeatWords = [];
+          const orphanCompositeWords = [];
+          const treeWords = [];
 
           familyWords.forEach(item => {
-            // 检查是否存在下位词族 (wd_f_2)
-            if (item.wd_f_2 && item.wd_f_2.trim() !== "") {
-              const subs = item.wd_f_2.split(/\||｜/).map(f => f.trim()).filter(f => f !== "");
-              if (subs.length > 0) {
-                // 支持一个词属于多个下位词族
-                subs.forEach(sub => {
-                  if (!subFamilyMap[sub]) subFamilyMap[sub] = [];
-                  subFamilyMap[sub].push(item);
-                });
-                return; // 已归类，跳过直接归属
+            const hasPrior = item.prior && item.prior.trim() !== "";
+            const priorValue = hasPrior ? item.prior.trim() : "";
+
+            const isPriorRepeat = hasPrior && priorValue.includes('重复');
+            const isPriorComposite = hasPrior && priorValue.includes('复合');
+            const isCompositeField = item.cp && item.cp.trim() !== "";
+
+            let isParent = false;
+            const itemStem = getCoreStem(item.word);
+            for (const p of parentWordsSet) {
+              if (getCoreStem(p) === itemStem) {
+                isParent = true;
+                break;
               }
             }
-            directWords.push(item);
+
+            if (isParent) {
+              treeWords.push(item);
+            } else if (isPriorRepeat) {
+              repeatWords.push(item);
+            } else if (isPriorComposite || (!hasPrior && isCompositeField)) {
+              orphanCompositeWords.push(item);
+            } else {
+              treeWords.push(item);
+            }
           });
 
-          // 计算顶层节点总数（直接单词数 + 下位词族数），用于判断最后一个节点的 └─ 符号
-          const totalTopLevelNodes = directWords.length + Object.keys(subFamilyMap).length;
-          let currentIndex = 0;
+          // 3. 构建父子关系映射表 (引入 ROOT: 和 WORD: 前缀以区分词族和同名词)
+          const childrenMap = {};
+          const rootKey = `ROOT:${rootName}`;
+          childrenMap[rootKey] = [];
+          const existingWords = new Set(familyWords.map(w => w.word));
 
-          // 1. 渲染直接归属的单词
-          directWords.forEach(item => {
-            currentIndex++;
-            const isLast = currentIndex === totalTopLevelNodes;
-            const prefix = isLast ? '└─ ' : '├─ ';
-            treeHTML += `<div>${prefix}<span class="family-word-link" data-word="${item.word}" style="color: #007bff; cursor: pointer; text-decoration: none; transition: all 0.2s;">${item.word}</span></div>`;
+          treeWords.forEach(item => {
+            if (item.prior && item.prior.trim() !== "") {
+              const parentRaw = item.prior.trim();
+              let matchedParentWord = null;
+              if (existingWords.has(parentRaw)) {
+                matchedParentWord = parentRaw;
+              } else {
+                const parentStem = getCoreStem(parentRaw);
+                for (const w of existingWords) {
+                  if (getCoreStem(w) === parentStem) {
+                    matchedParentWord = w;
+                    break;
+                  }
+                }
+              }
+
+              if (matchedParentWord) {
+                const wordKey = `WORD:${matchedParentWord}`;
+                if (!childrenMap[wordKey]) childrenMap[wordKey] = [];
+                childrenMap[wordKey].push(item);
+              } else {
+                childrenMap[rootKey].push(item);
+              }
+            } else {
+              childrenMap[rootKey].push(item);
+            }
           });
 
-          // 2. 渲染下位词族及其包含的单词
-          Object.keys(subFamilyMap).forEach(subName => {
-            currentIndex++;
-            const isLastSub = currentIndex === totalTopLevelNodes;
-            const subPrefix = isLastSub ? '└─ ' : '├─ ';
-
-            // 渲染下位词族节点
-            treeHTML += `<div>${subPrefix}<span style="color: #007bff; font-weight: bold; font-style: bold;">${subName}</span></div>`;
-
-            // 渲染该下位词族下的单词
-            const words = subFamilyMap[subName];
-            words.forEach((item, wIdx) => {
-              const isLastWord = wIdx === words.length - 1;
-              const wordPrefix = isLastWord ? '└─ ' : '├─ ';
-              // 缩进对齐：父节点前缀占3个字符宽度，子节点缩进 24px 完美对齐
-              treeHTML += `<div style="margin-left: 24px;">${wordPrefix}<span class="family-word-link" data-word="${item.word}" style="color: #007bff; cursor: pointer; text-decoration: none; transition: all 0.2s;">${item.word}</span></div>`;
+          // 4. 将“重复”和“复合”作为虚拟节点
+          if (repeatWords.length > 0) {
+            repeatWords.sort((a, b) => (a.word || '').localeCompare(b.word || '', 'ja'));
+            childrenMap[rootKey].push({
+              word: '重复',
+              isVirtualGroup: true,
+              items: repeatWords
             });
-          });
+          }
 
+          if (orphanCompositeWords.length > 0) {
+            orphanCompositeWords.sort((a, b) => (a.word || '').localeCompare(b.word || '', 'ja'));
+            childrenMap[rootKey].push({
+              word: '复合',
+              isVirtualGroup: true,
+              items: orphanCompositeWords
+            });
+          }
+
+                    // 5. 递归渲染树状结构的函数 (使用 Flex 布局分离前缀和内容，完美支持长词换行且不断线)
+          function renderTree(nodeKey, currentPrefix, visited = new Set()) {
+            if (visited.has(nodeKey)) return '';
+
+            const currentVisited = new Set(visited);
+            currentVisited.add(nodeKey);
+
+            let html = '';
+            const children = childrenMap[nodeKey] || [];
+
+            const normalChildren = children.filter(c => !c.isVirtualGroup).sort((a, b) => (a.word || '').localeCompare(b.word || '', 'ja'));
+            const virtualGroups = children.filter(c => c.isVirtualGroup).sort((a, b) => {
+              const order = { '重复': 1, '复合': 2 };
+              return (order[a.word] || 99) - (order[b.word] || 99);
+            });
+
+            const sortedChildren = [...normalChildren, ...virtualGroups];
+
+            sortedChildren.forEach((child, index) => {
+              const isLast = index === sortedChildren.length - 1;
+              const branch = isLast ? '└─ ' : '├─ ';
+
+              // 【加法缩进】：确保每层严格增加 6 个字符宽度，绝对对齐不偏移
+              const nextPrefix = currentPrefix + (isLast ? '      ' : '│    ');
+
+              // 使用 Flex 布局：左侧前缀固定不换行，右侧内容允许换行
+              html += `<div style="display: flex; align-items: flex-start;">`;
+
+              // 前缀部分：保持等宽字体和 pre 格式，加粗让线条更清晰
+              html += `<span style="white-space: pre; flex-shrink: 0; font-family: 'Microsoft YaHei', monospace; font-weight: bold; color: #000;">${currentPrefix}${branch}</span>`;
+
+              if (child.isVirtualGroup) {
+                // 虚拟组标题
+                html += `<span style="color: #007bff; font-weight: bold; word-break: break-all; flex: 1;">${child.word}</span>`;
+                html += `</div>`; // 闭合当前行的 flex div
+
+                // 递归渲染虚拟组内的词
+                child.items.forEach((item, idx) => {
+                  const isLastItem = idx === child.items.length - 1;
+                  const itemBranch = isLastItem ? '└─ ' : '├─ ';
+
+                  html += `<div style="display: flex; align-items: flex-start;">`;
+                  html += `<span style="white-space: pre; flex-shrink: 0; font-family: 'Microsoft YaHei', monospace; font-weight: bold; color: #000;">${nextPrefix}${itemBranch}</span>`;
+                  html += `<span class="family-word-link" data-word="${item.word}" style="color: #007bff; cursor: pointer; text-decoration: none; transition: all 0.2s; word-break: break-all; flex: 1;">${item.word}</span>`;
+                  html += `</div>`;
+
+                  // 递归子项的子节点
+                  html += renderTree(`WORD:${item.word}`, nextPrefix + '      ', currentVisited);
+                });
+
+              } else {
+                // 普通词
+                html += `<span class="family-word-link" data-word="${child.word}" style="color: #007bff; cursor: pointer; text-decoration: none; transition: all 0.2s; word-break: break-all; flex: 1;">${child.word}</span>`;
+                html += `</div>`; // 闭合当前行的 flex div
+
+                // 递归子节点
+                html += renderTree(`WORD:${child.word}`, nextPrefix, currentVisited);
+              }
+            });
+
+            return html;
+          }
+
+          // 6. 统一入口
+          treeHTML += `<div style="font-weight: bold; color: #007bff;  font-size: 16px;">${rootName}</div>`;
+          // 从空字符串前缀开始渲染，传入 ROOT 前缀防止同名冲突
+          treeHTML += renderTree(`ROOT:${rootName}`, '', new Set());
           treeHTML += `</div>`;
         } else {
           treeHTML = '<p style="color: #999; text-align: center; margin-top: 20px; font-style: italic;">该词族下暂未收录其他同源词。</p>';
@@ -895,6 +1012,8 @@ function closeIfOutside(e) {
         'da': '分解',
         'pr': '琉球祖语',
         'pjr': '日琉祖语',
+        'postoj': 'post-OJ',
+        'loan': '借词',
         'pf': '前缀',
         'if': '中缀',
         'sf': '后缀',
@@ -926,7 +1045,7 @@ function closeIfOutside(e) {
           field !== 'as' && field !== 'kt' && field !== 'ie' &&
           field !== 'te' && field !== 'ol' && field !== 'or' &&
           field !== 'wd_f_2' && field !== 'if_o' && field !== 'rd_o' &&
-          field !== 'woj_2' && field !== 'ej' && field !== 'wj' && field !== 'itj' && field !== 'kj' && field !== 'am' && field !== 'ok' && field !== 'mi' && field !== 'ya'
+          field !== 'woj_2' && field !== 'ej' && field !== 'wj' && field !== 'itj' && field !== 'kj' && field !== 'am' && field !== 'ok' && field !== 'mi' && field !== 'ya' && field !== 'prior'
         );
 
         // 4. 合并常规字段和大区字段
@@ -1315,7 +1434,7 @@ function closeIfOutside(e) {
         if (info.lg_c && info.lg_c.trim() !== "") {
           infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">地域分布</strong> ${info.lg_c}</p>`;
         }
-        // 修改词族显示为可点击链接（支持多词族拆分显示）
+        // 显示词族为可点击链接（支持多词族拆分显示）
       if (info.wd_f && info.wd_f.trim() !== "") {
         // 1. 将 "A|B" 拆分为独立的词族数组
         const families = info.wd_f.split(/\||｜/).map(f => f.trim()).filter(f => f !== "");
@@ -1345,6 +1464,15 @@ function closeIfOutside(e) {
         if (info.pjr && info.pjr.trim() !== "") {
           infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">日琉祖语</strong> ${info.pjr}</p>`;
         }
+        if (info.postoj && info.postoj.trim() !== "") {
+        infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">post-OJ</strong> ${info.postoj}</p>`;
+      }
+      if (info.loan && info.loan.trim() !== "") {
+        infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">借词</strong> ${info.loan}</p>`;
+      }
+      if (info.prior && info.prior.trim() !== "") {
+        infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">派生自</strong> ${info.prior}</p>`;
+      }
         if (info.pf && info.pf.trim() !== "") {
           infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">前缀</strong> ${info.pf}</p>`;
         }
@@ -1773,59 +1901,64 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-  // ================= 词族卡片截图引擎 =================
-    document.addEventListener('click', function (e) {
-      const btn = e.target.closest('#saveRootCardBtn');
-      if (btn) {
-        const modalShell = document.querySelector('.root-modal-content');
-        const icon = btn.querySelector('i');
-        const originalIconClass = icon.className;
+    // ================= 词族卡片截图引擎 =================
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('#saveRootCardBtn');
+        if (btn) {
+          const modalShell = document.querySelector('.root-modal-content');
+          const icon = btn.querySelector('i');
+          const originalIconClass = icon.className;
 
-        // 保存原始内联样式
-        const originalStyles = {
-          maxHeight: modalShell.style.maxHeight,
-          overflow: modalShell.style.overflow
-        };
+          // 保存原始内联样式
+          const originalStyles = {
+            maxHeight: modalShell.style.maxHeight,
+            overflow: modalShell.style.overflow,
+            transition: modalShell.style.transition // 保存原始过渡效果
+          };
 
-        // 解除高度限制
-        modalShell.style.maxHeight = 'none';
-        modalShell.style.overflow = 'visible';
+          // 解除高度限制
+          modalShell.style.maxHeight = 'none';
+          modalShell.style.overflow = 'visible';
 
-        // 添加截图专用类，强制加深所有颜色
-        modalShell.classList.add('capturing');
+          // 添加截图专用类，强制加深所有颜色
+          modalShell.classList.add('capturing');
 
-        icon.className = 'fa fa-spinner fa-spin';
-        btn.disabled = true;
+          // 【关键修复 1】临时禁用过渡动画，确保颜色瞬间生效，不捕获中间状态
+          modalShell.style.transition = 'none';
 
-        // 延迟 200ms，确保浏览器完成样式重绘
-        setTimeout(() => {
-          html2canvas(modalShell, {
-            backgroundColor: '#ffffff',
-            scale: 2,
-            useCORS: true,
-            logging: false,
-            windowWidth: modalShell.scrollWidth,
-            windowHeight: modalShell.scrollHeight
-          }).then(canvas => {
-            const link = document.createElement('a');
-            const rootName = document.querySelector('#root-name .highlight-root').textContent;
-            link.download = `JPRoots_词族卡片_${rootName}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-          }).catch(err => {
-            console.error('截图失败:', err);
-          }).finally(() => {
-            // 恢复原始状态
-            modalShell.style.maxHeight = originalStyles.maxHeight;
-            modalShell.style.overflow = originalStyles.overflow;
-            modalShell.classList.remove('capturing'); // 移除截图类，恢复正常浅色
+          icon.className = 'fa fa-spinner fa-spin';
+          btn.disabled = true;
 
-            icon.className = originalIconClass;
-            btn.disabled = false;
-          });
-        }, 200);
-      }
-    });
+          // 【关键修复 2】延迟从 200ms 增加到 600ms，给浏览器充足的渲染时间
+          setTimeout(() => {
+            html2canvas(modalShell, {
+              backgroundColor: '#ffffff', // 强制纯白背景，防止透明层导致变淡
+              scale: 2, // 保持高分辨率
+              useCORS: true,
+              logging: false,
+              windowWidth: modalShell.scrollWidth,
+              windowHeight: modalShell.scrollHeight
+            }).then(canvas => {
+              const link = document.createElement('a');
+              const rootName = document.querySelector('#root-name .highlight-root').textContent;
+              link.download = `JPRoots_词族卡片_${rootName}.png`;
+              link.href = canvas.toDataURL('image/png');
+              link.click();
+            }).catch(err => {
+              console.error('截图失败:', err);
+            }).finally(() => {
+              // 恢复原始状态
+              modalShell.style.maxHeight = originalStyles.maxHeight;
+              modalShell.style.overflow = originalStyles.overflow;
+              modalShell.style.transition = originalStyles.transition; // 【关键修复 3】恢复过渡动画
+              modalShell.classList.remove('capturing'); // 移除截图类，恢复正常浅色
+
+              icon.className = originalIconClass;
+              btn.disabled = false;
+            });
+          }, 600); // 这里的 600 是实际生效的代码，不是注释
+        }
+      });
   // =========================================================
 
   // ================= 全局地图拖拽调整高度逻辑 =================
@@ -2519,6 +2652,15 @@ button#randomBtn.btn.btn-primary, button#advancedSearchBtn.btn.btn-primary {
     .card-footer{
       background-color: #ffffff08;
     }
+
+    /* ================= 截图专用强制样式 ================= */
+.root-modal-content.capturing {
+    background-color: #ffffff !important; /* 强制纯白背景，覆盖原有的 rgba 透明度 */
+    backdrop-filter: none !important; /* 移除毛玻璃效果，这是导致 html2canvas 变灰的常见原因 */
+    -webkit-backdrop-filter: none !important;
+    opacity: 1 !important; /* 强制完全不透明 */
+    filter: none !important; /* 移除任何可能的滤镜干扰 */
+}
     
 
 	</style>

@@ -1832,225 +1832,251 @@
         });
     }
 
-        // ================= 补全丢失的 processData 函数 =================
-          function processData(data) {
-            const firstRow = data[0];
-            let rootCol = 'wd_f';
-            let wordCol = 'word';
+                            // ================= 数据处理函数 (基于 prior 派生逻辑重构，修复复合词处理) =================
+                function processData(data) {
+                  const firstRow = data[0];
+                  let rootCol = 'wd_f';
+                  let wordCol = 'word';
 
-            if (!firstRow.hasOwnProperty('wd_f')) {
-              const keys = Object.keys(firstRow);
-              rootCol = keys.find(k => k.toLowerCase().includes('root')) || keys[0];
-            }
-            if (!firstRow.hasOwnProperty('word')) {
-              const keys = Object.keys(firstRow);
-              wordCol = keys.find(k => k.toLowerCase().includes('word')) || keys[1] || keys[0];
-            }
-
-            // 清空旧数据（防止重复加载）
-            allRoots = []; rootToWords = {}; rootWordCount = {};
-            rootToSubRoots = {}; subRootToWords = {}; wordToSubRoots = {};
-
-                        data.forEach(d => {
-              const rootStr = d[rootCol]?.trim();
-              const word = d[wordCol]?.trim();
-              const subRootStr = d['wd_f_2']?.trim() || '';
-
-              if (!word) return;
-              const roots = rootStr ? rootStr.split('|').map(r => r.trim()).filter(r => r !== '') : [];
-              const subRoots = subRootStr ? subRootStr.split('|').map(r => r.trim()).filter(r => r !== '') : [];
-
-              // 1. 建立 root -> words 映射
-              roots.forEach(root => {
-                if (!rootToWords[root]) { rootToWords[root] = []; allRoots.push(root); rootWordCount[root] = 0; }
-                if (!rootToWords[root].includes(word)) { rootToWords[root].push(word); rootWordCount[root]++; }
-              });
-
-              // 2. 下位词族只挂载到第一个主词族 (roots[0]) 下，避免在 A|B 情况下，把 a 同时挂在 A 和 B 下导致收起逻辑死锁
-              if (subRoots.length > 0 && roots.length > 0) {
-                const primaryRoot = roots[0];
-                subRoots.forEach(subRoot => {
-                  if (!rootToSubRoots[primaryRoot]) rootToSubRoots[primaryRoot] = [];
-                  if (!rootToSubRoots[primaryRoot].includes(subRoot)) rootToSubRoots[primaryRoot].push(subRoot);
-
-                  if (!subRootToWords[subRoot]) subRootToWords[subRoot] = [];
-                  if (!subRootToWords[subRoot].includes(word)) subRootToWords[subRoot].push(word);
-                });
-              }
-            });
-
-            const sortedRoots = allRoots.sort((a, b) => rootWordCount[b] - rootWordCount[a]);
-            top100Roots = new Set(sortedRoots.slice(0, 100));
-
-            updateLoadingProgress(90, "初始化可视化...");
-            setTimeout(() => {
-              document.getElementById("loading-progress").style.display = "none";
-              initGraph();
-              initColorPicker();
-              applyColorScheme("泡沫之夏");
-            }, 300);
-          }
-
-        function toggleRoot(rootNode) {
-            const root = rootNode.label;
-            const rootId = rootNode.id;
-
-            if (expandedRoots.has(root)) {
-            // ================= 收起逻辑 (彻底修复版) =================
-
-            // 1. 找出所有属于该 root 的 subroot 的 ID
-            const relatedSubRootIds = (rootToSubRoots[root] || []).map(s => `subroot_${s}`);
-
-            // 2. 删除所有相关连线：包括 root->subroot, root->word, 以及 subroot->word
-            links = links.filter(l => {
-              const sId = typeof l.source === 'object' ? l.source.id : l.source;
-              const tId = typeof l.target === 'object' ? l.target.id : l.target;
-
-              // 删除直接连接到当前 root 的连线
-              if (sId === rootId || tId === rootId) return false;
-
-              // 删除由属于该 root 的 subroot 发出的连线 (subroot -> word)
-              if (relatedSubRootIds.includes(sId)) return false;
-
-              return true;
-            });
-
-            // 3. 找出所有因为展开该 root 而存在的候选节点 (subroots 和 words)
-            const candidateNodes = nodes.filter(n => {
-              if (n.type === 'subroot') return rootToSubRoots[root]?.includes(n.label);
-              if (n.type === 'word') return rootToWords[root]?.includes(n.label);
-              return false;
-            });
-
-            // 4. 检查这些候选节点是否还有任何物理连线
-              const nodesToRemoveIds = new Set();
-              candidateNodes.forEach(node => {
-                const hasAnyLink = links.some(l => {
-                  const sId = typeof l.source === 'object' ? l.source.id : l.source;
-                  const tId = typeof l.target === 'object' ? l.target.id : l.target;
-                  return sId === node.id || tId === node.id;
-                });
-
-                // 如果彻底没有任何连线，说明它成了孤例，应该删除
-                if (!hasAnyLink) {
-                  nodesToRemoveIds.add(node.id);
-                }
-              });
-
-            // 5. 缩小淡出动画
-            const nodesToAnimate = mainG.selectAll(".node-word, .node-subroot").filter(d => nodesToRemoveIds.has(d.id));
-            const labelsToAnimate = mainG.selectAll(".label-word, .label-subroot").filter(d => nodesToRemoveIds.has(d.id));
-            const overlaysToAnimate = mainG.selectAll(".subroot-overlay").filter(d => nodesToRemoveIds.has(d.id));
-
-            if (nodesToAnimate.size() > 0) {
-              nodesToAnimate.transition().duration(300).ease(d3.easeCubicIn).attr("r", 0);
-              overlaysToAnimate.transition().duration(300).ease(d3.easeCubicIn).attr("r", 0);
-              labelsToAnimate.transition().duration(300).ease(d3.easeCubicIn).style("opacity", 0)
-                .on("end", function (d, i) {
-                  if (i === 0) {
-                    nodes = nodes.filter(n => !nodesToRemoveIds.has(n.id));
-                    expandedRoots.delete(root);
-                    updateGraph();
+                  if (!firstRow.hasOwnProperty('wd_f')) {
+                    const keys = Object.keys(firstRow);
+                    rootCol = keys.find(k => k.toLowerCase().includes('root')) || keys[0];
                   }
-                });
-            } else {
-              expandedRoots.delete(root);
-              updateGraph();
-            }
+                  if (!firstRow.hasOwnProperty('word')) {
+                    const keys = Object.keys(firstRow);
+                    wordCol = keys.find(k => k.toLowerCase().includes('word')) || keys[1] || keys[0];
+                  }
 
-          } else {
-              // ================= 展开逻辑 =================
-              let hasNewNodes = false;
+                  // 清空旧数据（防止重复加载）
+                  allRoots = []; rootToWords = {}; rootWordCount = {};
+                  rootToSubRoots = {}; subRootToWords = {}; wordToSubRoots = {};
 
-              // 1. 处理直接单词 (在当前 root 下没有 subroot 的单词)
-              const directWords = (rootToWords[root] || []).filter(w => {
-                // 判断 w 在当前 root 下是否属于某个 subroot
-                return !(rootToSubRoots[root] || []).some(sub => subRootToWords[sub]?.includes(w));
-              });
+                  // 第一遍遍历：建立 root -> words 的基础映射
+                  data.forEach(d => {
+                    const rootStr = d[rootCol]?.trim();
+                    const word = d[wordCol]?.trim();
+                    if (!word) return;
+                    const roots = rootStr ? rootStr.split('|').map(r => r.trim()).filter(r => r !== '') : [];
 
-              directWords.forEach(word => {
-                const wordId = `word_${word}`;
-                if (!nodes.find(n => n.id === wordId)) {
-                  const angle = Math.random() * 2 * Math.PI;
-                  const distance = rootNode.radius + 5;
-                  nodes.push({
-                    id: wordId, label: word, type: "word", radius: 18,
-                    x: rootNode.x + Math.cos(angle) * distance, y: rootNode.y + Math.sin(angle) * distance,
-                    vx: Math.cos(angle) * 8, vy: Math.sin(angle) * 8, isNew: true
-                  });
-                  hasNewNodes = true;
-                }
-                if (!links.some(l => (l.source === rootId || l.source.id === rootId) && (l.target === wordId || l.target.id === wordId))) {
-                  links.push({ source: rootId, target: wordId });
-                }
-              });
-
-              // 2. 处理下位词族 (subroots) 及其包含的单词
-              const subRoots = rootToSubRoots[root] || [];
-              subRoots.forEach(subRoot => {
-                const subRootId = `subroot_${subRoot}`;
-
-                // 创建下位词族节点
-                if (!nodes.find(n => n.id === subRootId)) {
-                  const angle = Math.random() * 2 * Math.PI;
-                  const distance = rootNode.radius + 5;
-                  nodes.push({
-                    id: subRootId, label: subRoot, type: "subroot", radius: 18,
-                    x: rootNode.x + Math.cos(angle) * distance, y: rootNode.y + Math.sin(angle) * distance,
-                    vx: Math.cos(angle) * 8, vy: Math.sin(angle) * 8, isNew: true
-                  });
-                  hasNewNodes = true;
-                }
-                // 连线: 主词族 -> 下位词族
-                if (!links.some(l => (l.source === rootId || l.source.id === rootId) && (l.target === subRootId || l.target.id === subRootId))) {
-                  links.push({ source: rootId, target: subRootId });
-                }
-
-                // 3. 处理该下位词族下的单词
-                const wordsInSubRoot = subRootToWords[subRoot] || [];
-                wordsInSubRoot.forEach(word => {
-                  const wordId = `word_${word}`;
-                  if (!nodes.find(n => n.id === wordId)) {
-                    const angle = Math.random() * 2 * Math.PI;
-                    const distance = 18 + 5; // 从 subroot 节点向外扩散
-                    // 获取 subroot 节点当前坐标作为中心
-                    const subNode = nodes.find(n => n.id === subRootId);
-                    const cx = subNode ? subNode.x : rootNode.x;
-                    const cy = subNode ? subNode.y : rootNode.y;
-
-                    nodes.push({
-                      id: wordId, label: word, type: "word", radius: 18,
-                      x: cx + Math.cos(angle) * distance, y: cy + Math.sin(angle) * distance,
-                      vx: Math.cos(angle) * 8, vy: Math.sin(angle) * 8, isNew: true
+                    roots.forEach(root => {
+                      if (!rootToWords[root]) { rootToWords[root] = []; allRoots.push(root); rootWordCount[root] = 0; }
+                      if (!rootToWords[root].includes(word)) { rootToWords[root].push(word); rootWordCount[root]++; }
                     });
-                    hasNewNodes = true;
+                  });
+
+                  // 第二遍遍历：处理 prior (派生) 关系
+                  data.forEach(d => {
+                    const rootStr = d[rootCol]?.trim();
+                    const word = d[wordCol]?.trim();
+                    const priorRaw = d['prior']?.trim() || '';
+
+                    if (!word) return;
+                    const roots = rootStr ? rootStr.split('|').map(r => r.trim()).filter(r => r !== '') : [];
+                    if (roots.length === 0) return;
+
+                    const primaryRoot = roots[0]; // 同样只挂载到第一个主词族，避免多词族死锁
+
+                    // 【核心修复】：无论是否是复合词，只要有 prior 字段，都要处理派生关系！
+                    // 之前错误地写了 if (!cpStr && priorRaw)，导致所有复合词都被跳过
+                    if (priorRaw) {
+                      // 支持 prior 字段包含多个父词（用 | 分隔）
+                      const priorCandidates = priorRaw.split('|').map(p => p.trim()).filter(p => p !== '');
+                      const wordsInRoot = rootToWords[primaryRoot] || [];
+
+                      priorCandidates.forEach(priorStr => {
+                        // 1. 优先尝试完全匹配
+                        let matchedParent = wordsInRoot.find(w => w === priorStr);
+
+                        // 2. 智能边界前缀匹配
+                        if (!matchedParent) {
+                          matchedParent = wordsInRoot.find(w => {
+                            if (w.startsWith(priorStr)) {
+                              const nextChar = w[priorStr.length];
+                              // 允许紧接着的是：空格、逗号、全角/半角左括号，或者是字符串结尾
+                              return nextChar === ' ' || nextChar === ',' || nextChar === '（' || nextChar === '(' || nextChar === '『' || nextChar === undefined;
+                            }
+                            return false;
+                          });
+                        }
+
+                        if (matchedParent) {
+                          // prior 存在于当前词族，建立 prior(父) -> word(子) 的层级关系
+                          if (!rootToSubRoots[primaryRoot]) rootToSubRoots[primaryRoot] = [];
+                          if (!rootToSubRoots[primaryRoot].includes(matchedParent)) {
+                            rootToSubRoots[primaryRoot].push(matchedParent);
+                          }
+
+                          if (!subRootToWords[matchedParent]) subRootToWords[matchedParent] = [];
+                          if (!subRootToWords[matchedParent].includes(word)) {
+                            subRootToWords[matchedParent].push(word);
+                          }
+                        } else {
+                          // 调试信息
+                          console.warn(`[Stella] 未找到父词: "${priorStr}" 对应子词: "${word}" 在词族: "${primaryRoot}" 中`);
+                        }
+                      });
+                    }
+                  });
+
+                  const sortedRoots = allRoots.sort((a, b) => rootWordCount[b] - rootWordCount[a]);
+                  top100Roots = new Set(sortedRoots.slice(0, 100));
+
+                  updateLoadingProgress(90, "初始化可视化...");
+                  setTimeout(() => {
+                    document.getElementById("loading-progress").style.display = "none";
+                    initGraph();
+                    initColorPicker();
+                    applyColorScheme("泡沫之夏");
+                  }, 300);
+                }
+
+                function toggleRoot(rootNode) {
+                    const root = rootNode.label;
+                    const rootId = rootNode.id;
+
+                    if (expandedRoots.has(root)) {
+                      // ================= 收起逻辑 =================
+
+                      // 1. 找出所有作为“父节点”的词的 ID (现在统一使用 word_ 前缀)
+                      const relatedParentIds = (rootToSubRoots[root] || []).map(p => `word_${p}`);
+
+                      // 2. 删除所有相关连线：包括 root->word, 以及 父词->子词
+                      links = links.filter(l => {
+                        const sId = typeof l.source === 'object' ? l.source.id : l.source;
+                        const tId = typeof l.target === 'object' ? l.target.id : l.target;
+
+                        if (sId === rootId || tId === rootId) return false; // 删除直接连接到 root 的连线
+                        if (relatedParentIds.includes(sId)) return false;   // 删除由父节点发出的连线 (父词 -> 子词)
+                        return true;
+                      });
+
+                      // 3. 找出所有因为展开该 root 而存在的候选节点 (现在父词和子词都是 word 类型)
+                      const candidateNodes = nodes.filter(n => {
+                        if (n.type === 'word') return rootToWords[root]?.includes(n.label);
+                        return false;
+                      });
+
+                      // 4. 检查这些候选节点是否还有任何物理连线
+                      const nodesToRemoveIds = new Set();
+                      candidateNodes.forEach(node => {
+                        const hasAnyLink = links.some(l => {
+                          const sId = typeof l.source === 'object' ? l.source.id : l.source;
+                          const tId = typeof l.target === 'object' ? l.target.id : l.target;
+                          return sId === node.id || tId === node.id;
+                        });
+                        if (!hasAnyLink) nodesToRemoveIds.add(node.id); // 彻底无连线则标记删除
+                      });
+
+                      // 5. 缩小淡出动画
+                      const nodesToAnimate = mainG.selectAll(".node-word").filter(d => nodesToRemoveIds.has(d.id));
+                      const labelsToAnimate = mainG.selectAll(".label-word").filter(d => nodesToRemoveIds.has(d.id));
+
+                      if (nodesToAnimate.size() > 0) {
+                        nodesToAnimate.transition().duration(300).ease(d3.easeCubicIn).attr("r", 0);
+                        labelsToAnimate.transition().duration(300).ease(d3.easeCubicIn).style("opacity", 0)
+                          .on("end", function (d, i) {
+                            if (i === 0) {
+                              nodes = nodes.filter(n => !nodesToRemoveIds.has(n.id));
+                              expandedRoots.delete(root);
+                              updateGraph();
+                            }
+                          });
+                      } else {
+                        expandedRoots.delete(root);
+                        updateGraph();
+                      }
+
+                    } else {
+                      // ================= 展开逻辑 =================
+                      let hasNewNodes = false;
+
+                      // 1. 找出所有作为“父节点”的词 (即被其他词 prior 指向的词)
+                      const parentWords = rootToSubRoots[root] || [];
+
+                      // 2. 处理直接单词 (既不是子词，也不是父词的单词，包含复合词)
+                      const directWords = (rootToWords[root] || []).filter(w => {
+                        const isChild = parentWords.some(p => subRootToWords[p]?.includes(w));
+                        const isParent = parentWords.includes(w);
+                        return !isChild && !isParent; // 排除已纳入派生树的词
+                      });
+
+                      directWords.forEach(word => {
+                        const wordId = `word_${word}`;
+                        if (!nodes.find(n => n.id === wordId)) {
+                          const angle = Math.random() * 2 * Math.PI;
+                          const distance = rootNode.radius + 5;
+                          nodes.push({
+                            id: wordId, label: word, type: "word", radius: 18,
+                            x: rootNode.x + Math.cos(angle) * distance, y: rootNode.y + Math.sin(angle) * distance,
+                            vx: Math.cos(angle) * 8, vy: Math.sin(angle) * 8, isNew: true
+                          });
+                          hasNewNodes = true;
+                        }
+                        if (!links.some(l => (l.source === rootId || l.source.id === rootId) && (l.target === wordId || l.target.id === wordId))) {
+                          links.push({ source: rootId, target: wordId });
+                        }
+                      });
+
+                      // 3. 处理派生树 (prior 关系)
+                      parentWords.forEach(parentWord => {
+                        const parentId = `word_${parentWord}`; // 保持为 word 类型，确保点击可交互
+
+                        // 创建父词节点 (如果不存在)
+                        if (!nodes.find(n => n.id === parentId)) {
+                          const angle = Math.random() * 2 * Math.PI;
+                          const distance = rootNode.radius + 5;
+                          nodes.push({
+                            id: parentId, label: parentWord, type: "word", radius: 18,
+                            x: rootNode.x + Math.cos(angle) * distance, y: rootNode.y + Math.sin(angle) * distance,
+                            vx: Math.cos(angle) * 8, vy: Math.sin(angle) * 8, isNew: true
+                          });
+                          hasNewNodes = true;
+                        }
+                        // 连线: 主词族 -> 父词
+                        if (!links.some(l => (l.source === rootId || l.source.id === rootId) && (l.target === parentId || l.target.id === parentId))) {
+                          links.push({ source: rootId, target: parentId });
+                        }
+
+                        // 4. 处理该父词派生出的子词
+                        const childWords = subRootToWords[parentWord] || [];
+                        childWords.forEach(childWord => {
+                          const childId = `word_${childWord}`;
+                          if (!nodes.find(n => n.id === childId)) {
+                            const angle = Math.random() * 2 * Math.PI;
+                            const distance = 18 + 5;
+                            const parentNode = nodes.find(n => n.id === parentId);
+                            const cx = parentNode ? parentNode.x : rootNode.x;
+                            const cy = parentNode ? parentNode.y : rootNode.y;
+
+                            nodes.push({
+                              id: childId, label: childWord, type: "word", radius: 18,
+                              x: cx + Math.cos(angle) * distance, y: cy + Math.sin(angle) * distance,
+                              vx: Math.cos(angle) * 8, vy: Math.sin(angle) * 8, isNew: true
+                            });
+                            hasNewNodes = true;
+                          }
+                          // 连线: 父词 -> 子词 (添加 isDerivation 标记用于物理引擎间距控制)
+                          if (!links.some(l => (l.source === parentId || l.source.id === parentId) && (l.target === childId || l.target.id === childId))) {
+                            links.push({ source: parentId, target: childId, isDerivation: true });
+                          }
+                        });
+                      });
+
+                      expandedRoots.add(root);
+                      updateGraph();
+
+                      // 放大淡入动画
+                      if (hasNewNodes) {
+                        const newNodes = mainG.selectAll(".node-word").filter(d => d.isNew);
+                        const newLabels = mainG.selectAll(".label-word").filter(d => d.isNew);
+
+                        newNodes.attr("r", 0).transition().duration(300).ease(d3.easeBackOut).attr("r", 18);
+                        newLabels.style("opacity", 0).transition().duration(300).ease(d3.easeCubicOut).style("opacity", 1);
+
+                        nodes.forEach(n => n.isNew = false);
+                      }
+                    }
                   }
-                  // 连线: 下位词族 -> 单词
-                  if (!links.some(l => (l.source === subRootId || l.source.id === subRootId) && (l.target === wordId || l.target.id === wordId))) {
-                    links.push({ source: subRootId, target: wordId });
-                  }
-                });
-              });
-
-              expandedRoots.add(root);
-              updateGraph();
-
-              // 放大淡入动画
-              if (hasNewNodes) {
-                const newNodes = mainG.selectAll(".node-word, .node-subroot").filter(d => d.isNew);
-                const newLabels = mainG.selectAll(".label-word, .label-subroot").filter(d => d.isNew);
-                // 获取新生成的覆盖层
-                const newOverlays = mainG.selectAll(".subroot-overlay").filter(d => d.isNew);
-
-                newNodes.attr("r", 0).transition().duration(300).ease(d3.easeBackOut).attr("r", 18);
-                // 覆盖层同步从 0 弹性放大到目标半径
-                newOverlays.attr("r", 0).transition().duration(300).ease(d3.easeBackOut).attr("r", d => d.radius * 0.85);
-                newLabels.style("opacity", 0).transition().duration(300).ease(d3.easeCubicOut).style("opacity", 1);
-
-                nodes.forEach(n => n.isNew = false);
-              }
-            }
-          }
 
     function useMockData() {
       allRoots = [];
@@ -2240,14 +2266,15 @@
       const chargeStrength = performanceMode ? -40 : -80;
       const alphaDecay = performanceMode ? 0.12 : 0.04;
 
-      mainSimulation = d3.forceSimulation(nodes)
+            mainSimulation = d3.forceSimulation(nodes)
         .force("link", d3.forceLink(links).id(d => d.id).distance(d => {
           const r1 = d.source.radius || 30;
           const r2 = d.target.radius || 18;
-          // 如果是 下位词族<->单词 的连线，基础间隙缩小为 15，让它们聚集成小星系
-          const isSubWordLink = (d.source.type === 'subroot' && d.target.type === 'word') ||
-            (d.target.type === 'subroot' && d.source.type === 'word');
-          const baseGap = isSubWordLink ? 15 : 30;
+
+          // 核心修改：如果是 派生词(父词) <-> 派生词(子词) 的连线，基础间隙缩小为 15，让它们聚集成小星系
+          const isDerivationLink = d.isDerivation === true;
+          const baseGap = isDerivationLink ? 15 : 30;
+
           return r1 + r2 + baseGap;
         }).strength(0.6))
         .force("charge", d3.forceManyBody().strength(chargeStrength).distanceMin(40).distanceMax(400))
@@ -2255,7 +2282,7 @@
         .force("collision", d3.forceCollide().radius(d => d.radius + 6))
         .alphaDecay(alphaDecay)
         .velocityDecay(0.5)
-        .on("tick", updatePositions); // 【核心】绑定每帧更新函数
+        .on("tick", updatePositions); // 绑定每帧更新函数
     }
 
     function updateGraph() {
