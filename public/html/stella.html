@@ -2715,16 +2715,11 @@
     }
 
     function jumpToJLDB() {
-      const win = window.open(JLDB_URL, "_blank");
-      setTimeout(() => {
-        if (win && win.document) {
-          const searchInput = win.document.getElementById('searchInput');
-          if (searchInput) {
-            searchInput.value = currentWord;
-            win.document.getElementById('searchBtn')?.click();
-          }
-        }
-      }, 1000);
+      // 瞬时把查询词通过 URL 参数交给 JLDB：JLDB 数据就绪后会自动切回「单词」模式并搜索。
+      // 不再用固定 1 秒延时去注入 DOM —— 那样既慢，又可能赶在 JLDB 数据加载完成前搜索得到空结果。
+      const word = (typeof currentWord === "string" && currentWord) ? currentWord : "";
+      const url = JLDB_URL + "?from=stella&word=" + encodeURIComponent(word);
+      window.open(url, "_blank");
     }
 
     document.getElementById("searchBtn").addEventListener("click", performSearch);
