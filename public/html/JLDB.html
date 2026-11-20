@@ -50,7 +50,7 @@
     <div class="crystal-panel title-panel header-container">
       <img class="brand-logo" src="../images/logo.png" alt="JPRoots" width="38" height="38">
       <div class="title-text">
-        <h3 class="text-primary" lang="zh-Hant">東瀛球陽辭林</h3>
+        <h3 class="text-primary" lang="zh-Hant">东瀛球阳辞林</h3>
         <h5 class="text-primary" lang="en">Japonic Lexical DataBase</h5>
       </div>
       <button id="appearanceBtn" class="crystal-icon-btn gear-btn" title="外观设置" type="button" aria-label="外观设置">
@@ -92,7 +92,7 @@
         <!-- 搜索框内右侧的小下拉 -->
         <div class="mode-select-wrap" title="选择查询模式：单词 / 词族宝典">
           <select id="searchMode" aria-label="搜索范围" title="选择查询模式">
-            <option value="word">单词</option>
+            <option value="word">词汇</option>
             <option value="root">词族</option>
           </select>
           <span class="mode-caret" aria-hidden="true">▼</span>
@@ -140,7 +140,7 @@
     <section class="crystal-panel wordlist-panel" id="listPanel" data-tab="words">
       <div class="list-tabbar">
         <div class="list-tabs" role="tablist">
-          <button type="button" class="list-tab is-active" id="tabWordList" data-target="words" role="tab" aria-selected="true" title="显示全部词条；↑ ↓ 键移动高亮词条，Enter 键查看详情，Esc 键退出高亮状态">词表</button>
+          <button type="button" class="list-tab is-active" id="tabWordList" data-target="words" role="tab" aria-selected="true" title="显示全部词条；↑ / ↓ 键移动高亮词条，Enter ↵‌ 键查看详情，Esc 键退出高亮状态">词表</button>
           <button type="button" class="list-tab" id="tabResults" data-target="results" role="tab" aria-selected="false" title="显示查询结果">结果</button>
           <button type="button" class="list-tab" id="tabFav" data-target="fav" role="tab" aria-selected="false" title="查看收藏词条">★</button>
         </div>
@@ -2453,7 +2453,7 @@ function closeIfOutside(e) {
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <div class="dialect-map-title" style="font-weight: bold; color: #007bff; font-size: 16px; margin: 0;">ATLAS Mini</div>
             <a href="JLDB_ATLAS.html?word=${encodeURIComponent(word)}" target="_blank"
-               class="standalone-btn" title="东瀛球阳舆图 ATLAS">进入 🗺︎ ATALS</a>
+               class="standalone-btn" title="东瀛球阳舆图 ATLAS">进入 🗺︎ ATLAS</a>
         </div>
         
         <!-- 2. 开关组独立成行 (解决窄屏换行与对齐问题) -->
@@ -3391,7 +3391,7 @@ a{color:var(--accent-deep);}
    字号按标题文本框实际宽度自适应（4.8cqw≈文本宽度/20），宽屏封顶 12px 保持用户设定；
    字距用 0.2em 随字号等比缩放（12px 时为 2.4px，等于用户原设定）；颜色不变。 */
 .header-container h5.text-primary{
-  margin:3px 0 0;font-family:var(--serif-font) !important;
+  margin:3px 0 0;font-family:var(--body-font) !important;
   font-weight:600 !important;font-size:clamp(6px,4.8cqw,12px) !important;
   letter-spacing:0.2em !important;text-transform:uppercase;
   color:#3a4d63 !important;text-decoration:none;white-space:nowrap;

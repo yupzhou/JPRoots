@@ -331,6 +331,14 @@
       cursor: pointer;
     }
 
+    /* 下拉：收起框保持白字（深色底）；展开的所有选项（含选中项）黑字白底。
+       蓝底高亮行的白字由浏览器自绘，CSS 管不到，故不再给 option:checked 设白字。 */
+    #searchType option,
+    #searchType option:checked {
+      color: #000;
+      background: #fff;
+    }
+
     input {
       flex: 1;
       min-width: 50px;
