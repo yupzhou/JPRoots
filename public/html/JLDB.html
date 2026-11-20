@@ -65,13 +65,13 @@
        <div class="search-row">
 
         <!-- 左侧只是一个放大镜标志，不再是按钮 -->
-        <span class="search-glass" id="searchBtn" title="搜索" aria-label="搜索">
+        <span class="search-glass" id="searchBtn" title="查询（也可输入右斜杠 / ）" aria-label="查询">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 L21 21"/></svg>
         </span>
 
         <div class="search-input-zone">
           <!-- 模式一：单词 -->
-          <input type="search" id="searchInput" class="search-field" name="search" placeholder="寻觅 ..." autocomplete="off"/>
+          <input type="search" id="searchInput" class="search-field" name="search" placeholder="查询单词或词族 ..." autocomplete="off"/>
           <!-- 清空查询框（叉号）：单词模式紧跟输入框；词族模式由脚本移到三角按钮左侧 -->
           <button type="button" class="search-clear" id="searchClear" title="清空查询" aria-label="清空查询">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -140,14 +140,18 @@
     <section class="crystal-panel wordlist-panel" id="listPanel" data-tab="words">
       <div class="list-tabbar">
         <div class="list-tabs" role="tablist">
-          <button type="button" class="list-tab is-active" id="tabWordList" data-target="words" role="tab" aria-selected="true" title="显示全部词条">词表</button>
-          <button type="button" class="list-tab" id="tabResults" data-target="results" role="tab" aria-selected="false" title="显示查询结果">查询结果</button>
+          <button type="button" class="list-tab is-active" id="tabWordList" data-target="words" role="tab" aria-selected="true" title="显示全部词条；↑ ↓ 键移动高亮词条，Enter 键查看详情，Esc 键退出高亮状态">词表</button>
+          <button type="button" class="list-tab" id="tabResults" data-target="results" role="tab" aria-selected="false" title="显示查询结果">结果</button>
+          <button type="button" class="list-tab" id="tabFav" data-target="fav" role="tab" aria-selected="false" title="查看收藏词条">★</button>
         </div>
         <div class="list-tools">
           <span class="panel-count for-words" id="wordListCount"></span>
           <span class="panel-count for-results" id="resultsCount">0 词</span>
           <button id="wordListReset" class="panel-mini-btn for-words" type="button" title="复原全部词条" hidden>复原</button>
           <button id="clearResults" class="panel-mini-btn for-results" type="button" title="复原查询结果">复原</button>
+          <button id="favExportBtn" class="panel-mini-btn for-fav" type="button" title="导出收藏为 JSON 文件" hidden>导出</button>
+          <button id="favImportBtn" class="panel-mini-btn for-fav" type="button" title="从 JSON 文件导入收藏" hidden>导入</button>
+          <input type="file" id="favImportFile" accept="application/json,.json" hidden>
         </div>
       </div>
       <div class="panel-scroll list-pane" id="paneWords"><ul id="wordList"></ul></div>
@@ -177,16 +181,19 @@
     <!-- 右：词族宝典（独占整列，占据原「查询结果」窗口的空间） -->
     <div class="right-col">
 
-      <!-- 词族宝典：由原弹窗改为常驻面板 -->
-      <section class="crystal-panel root-panel" id="root-info-modal">
-        <div class="panel-head">
-          <span class="panel-title">词族宝典 JPRoots</span>
-          <div class="window-controls">
-            <button id="rootBadge" class="panel-mini-btn" type="button" title="复原词族宝典" hidden>复原</button>
-            <button id="saveRootCardBtn" class="win-ctrl-btn" title="导出词族卡片" type="button" aria-label="导出词族卡片">
+      <!-- 词族宝典 / 词族星系：同一窗口内的两个标签（外观复刻左侧「词表 / 查询结果」） -->
+      <section class="crystal-panel root-panel" id="root-info-modal" data-tab="root">
+        <div class="list-tabbar">
+          <div class="list-tabs" role="tablist">
+            <button type="button" class="list-tab is-active" id="tabRootInfo" data-target="root" role="tab" aria-selected="true" title="词族宝典 JPRoots">词族宝典</button>
+            <button type="button" class="list-tab" id="tabStella" data-target="stella" role="tab" aria-selected="false" title="词族星系 STELLA">词族星系</button>
+          </div>
+          <div class="list-tools">
+            <button id="rootBadge" class="panel-mini-btn for-root" type="button" title="复原词族宝典" hidden>复原</button>
+            <button id="saveRootCardBtn" class="win-ctrl-btn for-root" title="导出词族卡片" type="button" aria-label="导出词族卡片">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
             </button>
-            <button class="win-ctrl-btn root-close-btn" title="关闭" type="button" style="display:none"><i class="fa fa-times"></i></button>
+            <a id="stellaStandalone" class="panel-mini-btn for-stella" href="stella.html" target="_blank" rel="noopener" title="词族星系">进入 🪐 STELLA</a>
           </div>
         </div>
 
@@ -210,11 +217,24 @@
             </div>
           </div>
         </div>
+
+        <!-- 词族星系：stella 的 mini 版（iframe 懒加载，只在首次切到本标签时创建） -->
+        <div class="stella-pane" id="stellaPane" hidden></div>
       </section>
     </div>
   </main>
 
-  <footer class="copyright">© Nanasi 七梨子 - <a class="index" href="https://yupzhou.github.io/JPRoots/">JPRoots : 日琉语之道</a></footer>
+  <!-- 词表首字母气泡：拖动滚动条时显示，点它定位到该字母第一个词 -->
+  <div id="letterBubble" aria-hidden="true"></div>
+  <footer class="copyright">
+    <!-- 左半胶囊托盘：复刻「复原」按钮的透明白底 + 白描边 + 内高光，托住版权文字；
+         右端一直伸到音变工坊下面，那颗按钮悬停上移 1px 时仍有底。托盘本身不响应悬停。 -->
+    <span class="footer-tray"><span class="copy-txt">© Nanasi 七梨子 - <a class="index" href="https://yupzhou.github.io/JPRoots/">JPRoots : 日琉语之道</a></span>
+      <!-- 音变工坊（Reflex LAB）入口：目标文件尚未公开，发布前点开是站点的 404。
+           发布后若改了文件名，只改这里的 href 即可。 -->
+      <a class="lab-link" id="labLink" href="RFX_LAB.html" target="_blank" rel="noopener"
+         title="音变工坊"><span class="lab-ico" aria-hidden="true">🧬</span><span class="lab-txt">音变工坊</span></a></span>
+  </footer>
 </div>
 
 <!-- ============ 外观设置 ============ -->
@@ -1017,6 +1037,9 @@ function closeIfOutside(e) {
     });
 
     console.log("Loaded JLDB.csv:", wordData);
+    // 供界面辅助脚本（悬停预览 / 收藏）读取词条详情；只读映射，不改动原数据
+    window.JLDB_wordIndex = wordIndex;
+    window.JLDB_allWords = wordData.map(function (it) { return it.word; });
     // 重复词条检查只依赖 JLDB.csv，页面每次加载都固定输出一次（含 0 条的情况）
     checkDuplicateWords(wordData);
     
@@ -1374,14 +1397,55 @@ function closeIfOutside(e) {
         else if (window.JLDBUI && window.JLDBUI.showRootInfo) window.JLDBUI.showRootInfo(item.t);
       } else {
         if (modeSel) modeSel.value = 'word';
-        // 若当前处于词族模式，需切回单词显示态，否则重放的词填进了隐藏的输入框
-        if (window.JLDBUI && window.JLDBUI.applyMode) window.JLDBUI.applyMode('word', true);
-        var si = document.getElementById('searchInput');
-        if (si) si.value = item.t;
-        searchWord(true);
+        // 记录里的词就是当初在正文里点开过的词条：直接显示正文。
+        // 与「词族星系」里点词球一致，不再搜索后等着用户从结果里再点一次。
+        openWordOrSearch(item.t);
       }
     }
     if (qhReset) qhReset.addEventListener('click', qhClear);
+    /* 三颗蓝墨胶囊（音变工坊 + 两颗 STANDALONE）共用悬停绽开。
+       用事件委托而不是逐个绑定——左侧 ATLAS Mini 那颗是切词时动态生成的。
+       :hover 与 --bx/--by 同帧变会让圆心一起过渡，所以先写圆心 → 读一次 offsetWidth
+       把 circle(0% at 落点) 记成「过渡前样式」→ 再加 .is-hover，只剩 scale 在动。
+       键盘 focus 没有指针坐标，只有 :focus-visible（真键盘操作）才回落到中心。 */
+    (function () {
+      var SEL = '.lab-link, #stellaStandalone, .standalone-btn';
+      function findBtn(el) { return el && el.closest ? el.closest(SEL) : null; }
+      function setOrigin(el, e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--bx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--by', (e.clientY - r.top) + 'px');
+        void el.offsetWidth;
+      }
+      document.addEventListener('pointerover', function (e) {
+        var el = findBtn(e.target);
+        if (!el || el.contains(e.relatedTarget)) return;
+        setOrigin(el, e);
+        el.classList.add('is-hover');
+      });
+      document.addEventListener('pointerout', function (e) {
+        var el = findBtn(e.target);
+        if (!el || el.contains(e.relatedTarget)) return;
+        el.classList.remove('is-hover');
+      });
+      document.addEventListener('pointerdown', function (e) {
+        var el = findBtn(e.target);
+        if (el) setOrigin(el, e);
+      }, true);
+      document.addEventListener('focusin', function (e) {
+        var el = findBtn(e.target);
+        if (!el) return;
+        if (e.target.matches && e.target.matches(':focus-visible')) {
+          el.style.removeProperty('--bx');
+          el.style.removeProperty('--by');
+        }
+        el.classList.add('is-hover');
+      });
+      document.addEventListener('focusout', function (e) {
+        var el = findBtn(e.target);
+        if (el) el.classList.remove('is-hover');
+      });
+    })();
     /* 拖拽 / 滚轮横向滚动：鼠标或手指抓取左右移动词条 */
     if (qhScroll) {
       var qhDown = false, qhStartX = 0, qhStartLeft = 0, qhMoved = false;
@@ -1423,6 +1487,29 @@ function closeIfOutside(e) {
       displayWordInfo(word);
       const infoPanel = document.getElementById('wordInfo');
       if (infoPanel) infoPanel.scrollTop = 0;
+    }
+    // 供外部（词族星系 iframe 点词球）调用：本函数在闭包内，必须显式挂到 window
+    window.JLDB_selectWord = selectWord;
+
+    // 「给一个词，直接看到正文」：查询记录重放、stella 跳转都走这里。
+    // 词库里确有这一条时直接显示词条，不再「先搜索、再让人从结果里点一次」；
+    // 词库没有（比如只是个模糊查询词）才退化成搜索，结果仍在「查询结果」里。
+    function openWordOrSearch(term) {
+      term = (term || '').trim();
+      if (!term) return false;
+      const si = document.getElementById('searchInput');
+      if (si) si.value = term;
+      if (window.JLDBUI && window.JLDBUI.applyMode) window.JLDBUI.applyMode('word', true);
+      if (wordIndex.get(term)) {
+        selectWord(term);
+        // 上一轮查询把左栏停在「查询结果」上，而这个词其实已在「词表」里被定位并高亮，
+        // 不切回去就要用户自己再点一下标签。先选词再切：setActiveTab('words') 会按
+        // 新的 currentWord 把词表滚到该行，而 selectWord 里的滚动在面板隐藏时是空转的。
+        if (window.JLDBUI && window.JLDBUI.setActiveTab) window.JLDBUI.setActiveTab('words');
+        return true;
+      }
+      searchWord(true);
+      return false;
     }
 
     // 「查询结果」标签页列表（单词搜索、高级搜索、词族筛选共用此区）
@@ -1633,7 +1720,9 @@ function closeIfOutside(e) {
         checkMissingRootPjr(wordData, rootData);
         
         // 添加全局事件监听器（关闭按钮）
-        document.querySelector('.root-close-btn').addEventListener('click', closeRootModal);
+        // .root-close-btn 已在常驻面板改造中移除，元素可能为 null；仅在存在时绑定，避免误报 CSV 加载失败。
+        const rootCloseBtn = document.querySelector('.root-close-btn');
+        if (rootCloseBtn) rootCloseBtn.addEventListener('click', closeRootModal);
         document.getElementById('root-info-modal').addEventListener('click', function(event) {
             if (event.target === this) closeRootModal();
         });
@@ -1847,6 +1936,8 @@ function closeIfOutside(e) {
           window.JLDBUI.currentRoot = rootName;
           window.JLDBUI.showRoot(true);
           window.JLDBUI.highlightRootLinks(rootName);
+          // 词族星系标签已加载时，跟着定位到这个词族
+          if (window.JLDBUI.syncStella) window.JLDBUI.syncStella();
         }
       }
 
@@ -1935,7 +2026,8 @@ function closeIfOutside(e) {
         wordData.forEach(item => { if (item) Object.keys(item).forEach(k => fieldSet.add(k)); });
         const dropFields = new Set([
           'class1','class2','class3','class4','class5','class6','lg_c','ai','st','as','kt','ie','te','ol','or',
-          'wd_f_2','if_o','rd_o','woj_2','ej','wj','itj','kj','am','ok','mi','ya','prior','方言概述'
+          'wd_f_2','if_o','rd_o','woj_2','ej','wj','itj','kj','am','ok','mi','ya','prior','方言概述',
+          'no','end_h','mora_c'
         ]);
         const normalFields = Array.from(fieldSet).filter(field => !dropFields.has(field));
 
@@ -2360,12 +2452,8 @@ function closeIfOutside(e) {
         <!-- 1. 标题与独立地图按钮 -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
             <div class="dialect-map-title" style="font-weight: bold; color: #007bff; font-size: 16px; margin: 0;">ATLAS Mini</div>
-            <a href="JLDB_ATLAS.html?word=${encodeURIComponent(word)}" target="_blank" 
-               style="font-size: 12px; color: white; background: linear-gradient(135deg, #007bff, #0056b3); padding: 5px 12px; border-radius: 15px; text-decoration: none; font-weight: bold; transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,123,255,0.3);" 
-               onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 8px rgba(0,123,255,0.4)'" 
-               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 5px rgba(0,123,255,0.3)'" title="东瀛球阳舆图">
-               ➤ STANDALONE
-            </a>
+            <a href="JLDB_ATLAS.html?word=${encodeURIComponent(word)}" target="_blank"
+               class="standalone-btn" title="东瀛球阳舆图 ATLAS">进入 🗺︎ ATALS</a>
         </div>
         
         <!-- 2. 开关组独立成行 (解决窄屏换行与对齐问题) -->
@@ -2615,6 +2703,27 @@ function closeIfOutside(e) {
             const isoglossLayer = L.layerGroup();   // 存放同言线 (Voronoi)
             const convexHullLayer = L.layerGroup(); // 存放自然方言区 (Convex Hull)
 
+            // 把一个词形的所有 Voronoi 单元合成一块。不逐个累加（那是 O(n) 次
+            // 「大几何 ∪ 小几何」，和 JLDB_ATLAS 里同一个写法，实测最重的词 130 ms），
+            // 改成树状配对：每轮两两合并，中间结果体量相近，同样的数据约 16 ms。
+            // 合不上的退化单元单独留着按原样画，面积不丢，数组也严格变短。
+            function dissolveByForm(cells) {
+              let arr = cells.filter(c => c && c.geometry);
+              const rest = [];
+              while (arr.length > 1) {
+                const next = [];
+                for (let i = 0; i < arr.length; i += 2) {
+                  if (i + 1 >= arr.length) { next.push(arr[i]); continue; }
+                  let m = null;
+                  try { m = turf.union(arr[i], arr[i + 1]); } catch (e) { m = null; }
+                  if (m && m.geometry) next.push(m);
+                  else rest.push(arr[i], arr[i + 1]);
+                }
+                arr = next;
+              }
+              return { merged: arr[0] || null, rest };
+            }
+
             if (points.length >= 2 && typeof turf !== 'undefined') {
               try {
                 // 1. 颜色映射
@@ -2682,7 +2791,11 @@ function closeIfOutside(e) {
                       // 1. 为每个多边形分配词形并分组
                       voronoiPolygons.features.forEach(feature => {
                         let form = '';
+                        // 先用单元外框剔掉绝大多数候选点，再逐点做「点在多边形内」判定
+                        const fb = turf.bbox(feature);
                         for (let pt of uniqueVoronoiPoints) {
+                          const c = pt.geometry.coordinates;
+                          if (c[0] < fb[0] || c[0] > fb[2] || c[1] < fb[1] || c[1] > fb[3]) continue;
                           if (turf.booleanPointInPolygon(pt, feature)) {
                             form = pt.properties.form;
                             break;
@@ -2700,19 +2813,15 @@ function closeIfOutside(e) {
                         if (features.length === 1) {
                           dissolvedFeatures.push(features[0]);
                         } else {
-                          try {
-                            // 循环调用 turf.union 将多个多边形合并为一个 MultiPolygon
-                            let merged = features[0];
-                            for (let i = 1; i < features.length; i++) {
-                              merged = turf.union(merged, features[i]);
-                            }
+                          const { merged, rest } = dissolveByForm(features);
+                          if (merged && merged.geometry) {
+                            merged.properties = merged.properties || {};
                             merged.properties.form = form;
                             dissolvedFeatures.push(merged);
-                          } catch (e) {
-                            // 防崩溃护盾：若遇到极端拓扑错误导致融合失败，降级保留原多边形
-                            console.warn(`词形 ${form} 拓扑融合失败，降级显示:`, e);
-                            features.forEach(f => dissolvedFeatures.push(f));
                           }
+                          // 极端拓扑错误下合不上的那几块，降级按原样显示（面积不丢）
+                          if (rest.length) console.warn(`词形 ${form} 有 ${rest.length} 块拓扑融合失败，降级显示`);
+                          rest.forEach(f => { f.properties = f.properties || {}; f.properties.form = form; dissolvedFeatures.push(f); });
                         }
                       }
 
@@ -2967,8 +3076,9 @@ function closeIfOutside(e) {
           return setTimeout(run, 20); // 最多等约 1s，确保辅助层就绪
         }
         if (window.JLDBUI && window.JLDBUI.applyMode) window.JLDBUI.applyMode('word', true);
-        var input = document.getElementById('searchInput');
-        if (input) { input.value = term; searchWord(); }
+        // 直接显示词条正文：stella 里点的本来就是一个具体的词，
+        // 不该再停在「查询结果」上等人手动点一次（与 stella mini 的行为一致）
+        openWordOrSearch(term);
         // 清理参数，避免刷新时重复触发
         try { history.replaceState(null, '', location.pathname); } catch (e) {}
       })();
@@ -3202,7 +3312,7 @@ a{color:var(--accent-deep);}
   grid-template-columns:var(--left-col) minmax(0,1fr);
   gap:var(--grid-gap);align-items:stretch;height:104px;flex:0 0 auto;
 }
-.topbar-tools{display:flex;align-items:stretch;gap:8px;min-width:0;}
+.topbar-tools{display:flex;align-items:stretch;gap:var(--grid-gap);min-width:0;}
 .main-grid{
   flex:1;min-height:0;
   display:grid;
@@ -3211,7 +3321,16 @@ a{color:var(--accent-deep);}
 }
 /* 查询结果已并入左侧「词表」窗口的标签页，右列由词族宝典独占整列高度 */
 .right-col{display:grid;grid-template-rows:minmax(0,1fr);gap:var(--grid-gap);min-height:0;}
-.copyright{flex:0 0 auto;text-align:center;font-size:12px;color:#8494a8;margin:0;padding:0;letter-spacing:.04em;}
+.copyright{flex:0 0 auto;min-height:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  text-align:center;font-size:12px;color:#4d5760;margin:0;padding:0;letter-spacing:.04em;}
+/* 版权文字的托盘：左半胶囊 + 一直延伸到右侧按钮，样式同 .panel-mini-btn（复原）。
+   纯装饰容器，没有 hover 规则；里面那颗按钮自己有绽开效果。 */
+.footer-tray{
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  padding:0px 0px 0px 9px;border-radius:10px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(46,70,98,.12);
+}
 .copyright a{text-decoration:none;}
 .index{color:var(--accent-deep);text-decoration:none;}
 
@@ -3389,6 +3508,67 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 .qh-edge-right{right:0;background:linear-gradient(to left,rgba(40,62,86,.18),rgba(40,62,86,0));}
 /* 没有任何查询记录时隐藏左右阴影，避免空白行出现两条突兀的暗边 */
 .query-history.is-empty .qh-edge{display:none;}
+/* ---------- 蓝墨绽开胶囊：音变工坊 + 两颗 ➤ STANDALONE 共用 ----------
+   静息态复刻 .panel-mini-btn（透明白底 + 白描边 + 内高光 + 11px 常规字重）；
+   悬停换成蓝渐变 + 白字 700 + 上移 1px，蓝墨从指针落点绽开。
+   三颗按钮共用同一套 CSS；JS 走事件委托，动态生成的左侧 ATLAS Mini 按钮也生效。 */
+.lab-link,
+#stellaStandalone,
+.standalone-btn{
+  /* position:relative 必须有：::before 是 absolute，靠它把圆心钉在按钮内；
+     否则离开悬停时 transform 归 none，圆心会跳到最近的定位祖先（右栏面板左上角），
+     蓝墨缩小时的最后一帧就会在面板角上闪出一颗蓝点。overflow:hidden 也只在此时才真正裁住伪元素。 */
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;
+  padding:3px 9px;border-radius:9px;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:400;letter-spacing:.06em;white-space:nowrap;
+  color:var(--title-ink);background:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.9);text-decoration:none;
+  box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(46,70,98,.12);
+  /* 字色晚 0.1s 再变白：那时蓝墨已铺到字底，不会出现「白字压白底」的闪帧 */
+  transition:color .16s ease .12s,border-color .18s ease .06s,
+             transform .22s ease,box-shadow .22s ease;
+}
+/* 右栏那颗原来从 .panel-mini-btn 继承 6px 左间距，这里补回来；
+   #root-info-modal .list-tools .panel-mini-btn（1,2,0）会把 padding 压成 3px 7px，
+   这里用更高特异性把它拉回和另外两颗一致的 3px 9px。 */
+#root-info-modal .list-tools #stellaStandalone{margin-left:6px;padding:3px 9px;font-size:11px;}
+/* 页脚那颗在托盘里：静息态不再画自己的白胶囊，避免「大胶囊套小胶囊」的双描边；
+   1px 透明边框只用来占位，悬停时 .is-hover 会把描边、阴影和蓝墨一起带回来。 */
+.footer-tray .lab-link{background:transparent;border-color:transparent;box-shadow:none;}
+.lab-link .lab-ico{font-style:normal;font-weight:400;font-size:13px;line-height:1;}
+/* 蓝墨是固定直径（240px，半径 120 > 110px 宽按钮从最角落落点到最远角的 114px）的圆，
+   圆心钉在指针落点，只靠 transform:scale(0→1) 长大——整段动画只有一个合成属性，
+   不重排也不插值坐标，所以「从落点绽开」是精确的，且带起来不掉帧。
+   父级 overflow:hidden 裁成胶囊形状。 */
+.lab-link::before,
+#stellaStandalone::before,
+.standalone-btn::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:var(--bx,50%);top:var(--by,50%);
+  width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;
+  background:linear-gradient(135deg,#1a8cff,#0a63c4);
+  transform:scale(0);
+  transition:transform .5s cubic-bezier(.22,.61,.36,1);
+}
+.lab-link.is-hover,
+#stellaStandalone.is-hover,
+.standalone-btn.is-hover{
+  color:#fff;font-weight:700;
+  border-color:rgba(0,86,179,.85);transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 3px 7px rgba(0,86,179,.4);
+}
+.lab-link.is-hover::before,
+#stellaStandalone.is-hover::before,
+.standalone-btn.is-hover::before{transform:scale(1);}
+/* 全局有 a:hover{text-decoration:underline}（0,1,1），会赢过类选择器；
+   悬停态本身走 .is-hover（见 JS 注释），下划线必须在这里单独压掉 */
+.lab-link:hover,
+#stellaStandalone:hover,
+.standalone-btn:hover{text-decoration:none;}
+.lab-link:focus-visible,
+#stellaStandalone:focus-visible,
+.standalone-btn:focus-visible{outline:2px solid rgba(0,86,179,.5);outline-offset:2px;}
 /* 胶囊：复用查询框叉号/三角按钮的质感，悬停只提亮、不上移不加影 */
 .qh-pill{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
   max-width:240px;height:28px;padding:0 4px 0 11px;border-radius:8px;cursor:pointer;
@@ -3408,20 +3588,29 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 .custom-options{
   position:absolute;top:calc(100% + 8px);left:0;width:100%;
   max-height:290px;overflow-y:auto;display:none;z-index:1400;
-  background:#fff;border:1px solid #ddd;border-radius:10px;
-  box-shadow:0 4px 8px rgba(0,0,0,.1),0 14px 30px rgba(46,70,98,.18);
+  /* 与全站玻璃面板一致：半透明白渐变 + 白色描边 + 浮雕阴影 + 背景模糊 */
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:linear-gradient(142deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.68) 42%,rgba(255,255,255,.8) 100%);
+  border:1px solid rgba(255,255,255,.96);border-radius:var(--radius);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,1),
+    inset 0 -2px 3px rgba(126,156,184,.16),
+    0 0 0 1px rgba(130,160,190,.3),
+    0 14px 32px var(--shadow);
   padding:2px 0;font-family:var(--body-font) !important;
 }
 .custom-option{
-  padding:4px 6px;border-top:1px solid #ccc;border-bottom:1px solid #f5f5f5;
+  padding:4px 6px;border-top:1px solid rgba(126,156,184,.18);border-bottom:1px solid rgba(255,255,255,.5);
   margin:0 5px;cursor:pointer;font-size:14px;color:#212529;
   font-family:var(--body-font) !important;
-  transition:padding-left .2s ease,font-weight .15s ease,color .2s ease;
+  transition:padding-left .2s ease,font-weight .15s ease,color .2s ease,background .2s ease;
 }
-.custom-option:hover{padding-left:11px;font-weight:700;color:var(--orig-blue);}
+.custom-option:hover{padding-left:11px;font-weight:700;color:var(--orig-blue);background:rgba(255,255,255,.5);border-radius:6px;}
+/* 词族下拉项复刻词表的 » 前缀：仅真正的词族项(data-root非空)显示，「欢迎查阅…」提示行不加 */
+.custom-option[data-root]:not([data-root=""])::before{content:"»";margin-right:5px;padding:3px;color:inherit;}
 
 /* ---------- 高级 / 随机：宽屏「图标+文字」长按钮，窄屏恢复方形图标 ---------- */
-.action-stack{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;width:auto;}
+.action-stack{flex:0 0 auto;display:flex;flex-direction:column;gap:10px;width:auto;}
 .square-action{
   flex:1;min-height:0;min-width:0;padding:0 14px;gap:7px;border-radius:11px;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
@@ -3441,22 +3630,24 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 
 /* ---------- 面板通用头 / 滚动区 ---------- */
 .wordlist-panel,.entry-panel,.results-panel,.root-panel{display:flex;flex-direction:column;min-height:0;overflow:hidden;}
-.panel-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:14px 18px 10px;}
+.panel-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:14px 18px 10px 12px;}
 .panel-head .panel-title,.panel-head .panel-count{flex:0 0 auto;}
 .entry-panel .panel-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .panel-title{
   font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--title-ink);
   font-family:var(--body-font);
-  position:relative;padding-left:11px;
+  position:relative;padding-left:17px;
 }
 .panel-title::before{
-  content:"";position:absolute;left:0;top:12%;height:76%;width:4px;border-radius:2px;
+  content:"";position:absolute;left:6px;top:12%;height:76%;width:4px;border-radius:2px;
   background:linear-gradient(180deg,#a8c6e2,#6f93b8);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 6px rgba(255,255,255,.9);
 }
-/* 正文标题因文字过长需 overflow:hidden，会裁掉竖杠外发光；用内高光补偿，视觉粗细与另两处一致 */
+/* 正文标题竖杠与标签竖杠用同一套（4px + 外发光），不再用内高光削细；
+   竖杠内移 left:6px 给外发光留白，即使标题 overflow:hidden 也不会裁掉光晕 */
 .entry-panel .panel-title::before{
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 3px rgba(255,255,255,.7);
+  left:6px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 6px rgba(255,255,255,.9);
 }
 .panel-count{
   margin-left:auto;font-size:12px;font-weight:400;color:var(--title-ink);
@@ -3498,7 +3689,7 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
    上抬 3px 使标签文字与相邻面板小标题处在同一水平线 */
 .list-tabs{display:flex;align-items:flex-end;gap:2px;min-width:0;flex:0 0 auto;transform:translateY(-3px);}
 .list-tab{
-  position:relative;flex:0 0 auto;height:34px;padding:0 22px 0 17px;
+  position:relative;z-index:1;flex:0 0 auto;height:34px;padding:0 16px 0 17px;
   display:inline-flex;align-items:center;justify-content:center;
   border:0;outline:none;cursor:pointer;white-space:nowrap;
   font-family:var(--body-font);font-size:16px;font-weight:700;letter-spacing:.08em;
@@ -3506,8 +3697,8 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
   /* 未选中：背景更通透，露出面板纹理，弱化存在感 */
   background:linear-gradient(142deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.26) 100%);
   /* 形状：左边竖直 + 顶边 + 右侧斜坡，斜坡上下端带圆角 */
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 7 Q0 0 7 0 L82 0 Q86 0 87.5 3 L98 34 Q100 40 93 40 Z' fill='white'/%3E%3C/svg%3E") no-repeat center/100% 100%;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 7 Q0 0 7 0 L82 0 Q86 0 87.5 3 L98 34 Q100 40 93 40 Z' fill='white'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 9 Q0 0 9 0 L66 0 Q76 0 79 5 L97 29 Q100 38 100 40 L88 40 Z' fill='white'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 9 Q0 0 9 0 L66 0 Q76 0 79 5 L97 29 Q100 38 100 40 L88 40 Z' fill='white'/%3E%3C/svg%3E") no-repeat center/100% 100%;
   box-shadow:inset 0 2px 2px rgba(255,255,255,.9),inset 0 -2px 3px rgba(126,156,184,.12);
   transition:background .18s ease,color .18s ease;
 }
@@ -3519,15 +3710,21 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
   background:linear-gradient(180deg,#a8c6e2,#6f93b8);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 6px rgba(255,255,255,.9);
 }
+/* 文件夹页签层叠：后一标签左移，被前一标签的右下斜角压住；
+   激活标签 z-index 抬高，保证斜角盖在后标签之上 */
+.list-tab + .list-tab{margin-left:-11px;}
 .list-tab:hover{color:var(--title-ink);}
 /* 点击后不出现浏览器默认外缘焦点框，也不叠加任何描边 */
 .list-tab:focus,.list-tab:focus-visible{outline:none;}
 /* 未选中文字更淡，与选中态形成明显对比 */
 .list-tab:not(.is-active){color:rgba(58,77,99,.6);}
 .list-tab.is-active{
+  z-index:2;
   color:var(--title-ink);
-  /* 选中：背景更实（不透明度更高），像被「抬起」的文件夹标签 */
-  background:linear-gradient(142deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.82) 42%,rgba(255,255,255,.94) 100%);
+  /* 选中：不透明白 + 更实的投影，与前标签的斜边形成明确的文件夹层叠感；
+     filter 而非 box-shadow——mask 会裁掉普通外阴影，drop-shadow 沿斜边轮廓投射 */
+  background:linear-gradient(142deg,#fff 0%,rgba(218,236,252,.95) 52%,rgba(238,246,255,.92) 100%);
+  filter:drop-shadow(0 2px 3px rgba(70,100,140,.32));
 }
 .list-tools{display:flex;align-items:center;gap:4px;margin-left:auto;padding-bottom:7px;min-width:0;}
 .list-tools .panel-count{margin-left:0;}
@@ -3538,6 +3735,41 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 .panel-scroll::-webkit-scrollbar-thumb,.cmp-col::-webkit-scrollbar-thumb,.root-modal-body::-webkit-scrollbar-thumb,.custom-options::-webkit-scrollbar-thumb,.advanced-body::-webkit-scrollbar-thumb{
   background:rgba(140,168,196,.38);border-radius:8px;border:1px solid rgba(255,255,255,.6);}
 .panel-scroll::-webkit-scrollbar-track,.root-modal-body::-webkit-scrollbar-track,.advanced-body::-webkit-scrollbar-track{background:transparent;}
+
+/* ============ 词表首字母气泡（仅 PC ≥1025px） ============
+   原生滚动条收不到 pointerdown，故在其上盖一层透明拖拽条接管按下/拖动；
+   按下/拖动只滚动并预览大写首字母（气泡停在鼠标左侧），松手后气泡变为可点，
+   点它才定位到该字母的第一个词——拖动预览与跳转分离，不抢用户控制权。 */
+.word-scrub-strip{display:none;}
+@media (min-width:1025px){
+  /* 拖拽条挂在 #listPanel（不滚动的定位父级）上，由 JS 按 #paneWords 的位置和
+     高度绝对定位；若放进滚动表格自身会随内容滚走。 */
+  .word-scrub-strip{
+    display:block;position:absolute;z-index:5;right:0;width:14px;
+    cursor:grab;touch-action:none;background:transparent;
+  }
+  .word-scrub-strip:active,.word-scrub-strip.is-dragging{cursor:grabbing;}
+}
+#letterBubble{
+  position:fixed;z-index:1200;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  min-width:37px;height:37px;padding:0 12px;box-sizing:border-box;
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(232,242,255,.92));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(126,156,184,.18),0 6px 18px rgba(40,80,130,.28);
+  color:#0056b3;font-family:var(--body-font);font-size:20px;font-weight:600;line-height:1;
+  opacity:0;transform:translateY(6px) scale(.9) translateZ(0);
+  transition:opacity .14s ease,transform .16s cubic-bezier(.2,.75,.3,1);
+}
+#letterBubble.is-visible{opacity:1;transform:translateY(0) scale(1) translateZ(0);}
+#letterBubble.can-click{pointer-events:auto;cursor:pointer;}
+#letterBubble.can-click::after{
+  content:"定位";position:absolute;left:50%;top:100%;translate:-50% 4px;
+  white-space:nowrap;font-size:10px;font-weight:600;letter-spacing:.04em;color:#5b6b80;
+  padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 2px 7px rgba(40,80,130,.2);
+}
 
 /* ================================================================
    原版词表 / 查询结果样式（逐条迁移自 JLDB.html）
@@ -3671,16 +3903,39 @@ strong.bordered-text{
 
 /* ---------- 右下：词族宝典 ---------- */
 .root-placeholder{
-  position:absolute;inset:44px 10px 10px;display:flex;flex-direction:column;
+  position:absolute;inset:46px 10px 10px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;pointer-events:none;
 }
 .root-placeholder p{padding:0 18px;}
 /* 原版只有一层半透明卡片；这里不再额外叠一层白底/描边，
    内容直接落在水晶面板上，毛玻璃质感不再被打折扣 */
-.root-modal-content{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;min-height:0;
+.root-modal-content{position:absolute;inset:46px 0 0;display:flex;flex-direction:column;min-height:0;
   background:transparent;border:0;border-radius:0;box-shadow:none;}
 .root-panel::before{display:none;}
-.root-modal-body{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 16px;}
+.root-modal-body{flex:1;min-height:0;overflow-y:auto;padding:2px 16px 16px;}
+
+/* ---------- 词族窗口的第二个标签：词族星系（stella mini） ----------
+   外观直接复用 .list-tabbar / .list-tab，只把字号与内边距压低，
+   好让「词族宝典 / 词族星系」两枚四字标签 + 右侧小按钮挤进 255–295px 的窄栏。 */
+#root-info-modal .list-tabbar{padding:10px 8px 0 12px;gap:4px;}
+#root-info-modal .list-tab{padding:0 16px 0 17px;font-size:16px;letter-spacing:.08em;height:34px;}
+#root-info-modal .list-tab::before{left:6px;height:18.2344px;width:4px;}
+#root-info-modal .list-tools{padding-bottom:7px;gap:4px;}
+#root-info-modal .list-tools .panel-mini-btn{padding:3px 7px;font-size:11px;}
+/* 窄栏（右列 255–295px）里两枚四字标签 + 按钮挤不下，降一档字号；
+   1024px 以下右列变整行，空间足够，保持 16px 与左栏一致 */
+@media (min-width:1025px) and (max-width:1280px){
+  #root-info-modal .list-tab{padding:0 13px 0 12px;font-size:14px;letter-spacing:.04em;height:34px;}
+  #root-info-modal .list-tab::before{left:5px;height:18.2344px;width:4px;}
+  #root-info-modal .list-tools .panel-mini-btn{padding:3px 6px;font-size:10.5px;}
+}
+#root-info-modal[data-tab="root"] .for-stella{display:none;}
+#root-info-modal[data-tab="stella"] .for-root{display:none !important;}
+#root-info-modal[data-tab="stella"] .root-placeholder,
+#root-info-modal[data-tab="stella"] .root-modal-content{display:none !important;}
+.stella-pane{position:absolute;inset:46px 0 0;}
+.stella-pane[hidden]{display:none;}
+.stella-pane iframe{width:100%;height:100%;border:0;display:block;background:#caf0f8;}
 .window-controls{display:flex;align-items:center;gap:6px;margin-left:auto;}
 #rootBadge{margin:0 6px 0 0;white-space:nowrap;}
 /* #rootBadge 现在是「复原」按钮，用 hidden 属性控制显隐 */
@@ -3895,7 +4150,7 @@ strong.bordered-text{
 /* 左列收窄（721–1280px）时：标签保留小竖杠与黑体，仅收紧内边距、字距，
    并略微缩小统计/复原，保证两个标签与工具区都完整、不互相挤压。 */
 @media (min-width:721px) and (max-width:1280px){
-  .list-tab{font-size:14px;letter-spacing:.04em;padding:0 14px 0 12px;}
+  .list-tab{font-size:14px;letter-spacing:.04em;padding:0 13px 0 12px;}
   .list-tab::before{left:5px;}
   .list-tools .panel-count{font-size:11px;padding:2px 6px;}
   /* 与正文/词族宝典「复原」统一 11px，不再单独缩小 */
@@ -4040,8 +4295,28 @@ strong.bordered-text{
           }
         }
       },
-      count: function () { return items.length; }
+      count: function () { return items.length; },
+      itemAt: function (i) { return items[i]; },
+      findIndex: function (pred) {
+        for (var i = 0; i < items.length; i++) if (pred(items[i], i)) return i;
+        return -1;
+      },
+      scrollToIndex: function (i) {
+        var y = Math.max(0, Math.min(items.length - 1, i)) * ROW_H;
+        scroller.scrollTop = y;
+        lastFirst = -1; paint();
+      }
     };
+  }
+
+  /* 词首字母：罗马词取第一个拉丁字母转大写；=nu 这类前缀跳过 = 取 n；
+     测试 / 〇 这类无拉丁字母的词取首字符本身。气泡显示与字母定位共用，保证一致。 */
+  function firstLetter(word) {
+    var s = String(word == null ? '' : word).replace(/^\s+/, '');
+    var m = s.match(/[A-Za-z]/);
+    if (m) return m[0].toUpperCase();
+    var c = s.charAt(0);
+    return c ? c.toUpperCase() : '#';
   }
 
   /* ---------------- 面板状态 ---------------- */
@@ -4063,6 +4338,21 @@ strong.bordered-text{
     mountWords: function (words) {
       if (!wordVL) wordVL = createVirtualList({ host: $('wordList'), rowTag: 'li', activeClass: 'active' });
       wordVL.setItems(words);
+    },
+
+    /* 首字母气泡用：给定滚动位置，求该处可见词的首字母 */
+    letterAtScroll: function (scrollTop) {
+      if (!wordVL || !wordVL.count()) return '#';
+      var i = Math.max(0, Math.min(wordVL.count() - 1, Math.round(scrollTop / ROW_H)));
+      return firstLetter(wordVL.itemAt(i));
+    },
+    /* 点气泡：滚到词表中第一个该字母开头的词（只定位视口，不改当前词条） */
+    locateLetter: function (letter) {
+      if (!wordVL) return null;
+      var i = wordVL.findIndex(function (w) { return firstLetter(w) === letter; });
+      if (i < 0) return null;
+      wordVL.scrollToIndex(i);
+      return wordVL.itemAt(i);
     },
 
     mountResults: function (words) {
@@ -4153,9 +4443,88 @@ strong.bordered-text{
       } else if (t === 'results' && UI.currentWord && resultVL) {
         resultVL.setActive(UI.currentWord, false);
       }
+    },
+
+    /* 右侧「词族宝典 / 词族星系」两个标签，逻辑与左栏 setActiveTab 同构。
+       星系是 iframe（懒加载）：第一次切过去才创建，不拖慢首屏。 */
+    setRightTab: function (tab) {
+      var t = tab === 'stella' ? 'stella' : 'root';
+      var panel = $('root-info-modal');
+      if (panel) panel.setAttribute('data-tab', t);
+      var sp = $('stellaPane');
+      if (sp) sp.hidden = (t !== 'stella');
+      var tr = $('tabRootInfo'), ts = $('tabStella');
+      if (tr) {
+        tr.classList.toggle('is-active', t === 'root');
+        tr.setAttribute('aria-selected', t === 'root' ? 'true' : 'false');
+      }
+      if (ts) {
+        ts.classList.toggle('is-active', t === 'stella');
+        ts.setAttribute('aria-selected', t === 'stella' ? 'true' : 'false');
+      }
+      if (t === 'stella') { ensureStellaPane(); UI.syncStella(); }
+      try { window.dispatchEvent(new Event('resize')); } catch (e) { /* noop */ }
     }
   };
   window.JLDBUI = UI;
+
+  /* ---------------- 词族星系（stella mini） ----------------
+     懒加载 iframe；父页只做两件事：把「当前词族 / 当前词」推给星图，
+     以及接收星图里点中的词球（打开对应词条）。 */
+  function ensureStellaPane() {
+    var sp = $('stellaPane');
+    if (!sp || sp.dataset.loaded === '1') return;
+    sp.dataset.loaded = '1';
+    var f = document.createElement('iframe');
+    f.id = 'stellaFrame';
+    f.title = '词族星系';
+    f.src = 'stella.html?mini=1';
+    sp.appendChild(f);
+    f.addEventListener('load', function () { UI.syncStella(); });
+  }
+  UI.syncStella = function () {
+    var f = $('stellaFrame');
+    var root = UI.currentRoot || '';
+    var word = UI.currentWord || '';
+    var a = $('stellaStandalone');
+    if (a) {
+      // 「进入 🪐 STELLA」把当前选中项带给独立版：word + root 都传，
+      // standalone 加载后据此自动定位到词族（见 stella.html 的 URL 深链）。
+      var q = [];
+      if (word) q.push('word=' + encodeURIComponent(word));
+      if (root) q.push('root=' + encodeURIComponent(root));
+      a.href = 'stella.html' + (q.length ? '?' + q.join('&') : '');
+    }
+    // 面板不在前面时不推：星图在后台重新居中纯属白烧帧
+    var sp = $('stellaPane');
+    if (sp && sp.hidden) return;
+    if (!f || !f.contentWindow || (!root && !word)) return;
+    f.contentWindow.postMessage({ type: 'stella-focus', root: root, word: word }, '*');
+  };
+  /* 点「进入」的一刻再算一次地址：即便选词后没触发 syncStella，也能带上最新选中项 */
+  (function () {
+    var a = $('stellaStandalone');
+    if (!a) return;
+    a.addEventListener('click', function () {
+      var root = UI.currentRoot || '', word = UI.currentWord || '';
+      var q = [];
+      if (word) q.push('word=' + encodeURIComponent(word));
+      if (root) q.push('root=' + encodeURIComponent(root));
+      a.href = 'stella.html' + (q.length ? '?' + q.join('&') : '');
+    });
+  })();
+  /* 星图里点词球 → 在词库里打开该词条（会顺带把词族同步回星图） */
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (!d || d.type !== 'stella-pick' || !d.word) return;
+    var open = window.JLDB_selectWord || (typeof selectWord === 'function' ? selectWord : null);
+    if (open) open(d.word);
+  });
+
+  ['tabRootInfo', 'tabStella'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('click', function () { UI.setRightTab(el.getAttribute('data-target')); });
+  });
 
   /* ---------------- 标签点击 ---------------- */
   ['tabWordList', 'tabResults'].forEach(function (id) {
@@ -4221,8 +4590,6 @@ strong.bordered-text{
     if (rootWrap) rootWrap.style.display = isRoot ? 'block' : 'none';
     placeClearX(isRoot);
     if (modeSel) modeSel.value = mode;
-    var sBtn = $('searchBtn');
-    if (sBtn) sBtn.title = isRoot ? '展开词族备选' : '搜索';
     if (!isRoot) closeDropdown();
     if (!silent) {
       // 切换「单词 / 词族」模式时，把当前查询框里已输入的文字带到切换后显示的那个查询框，
@@ -4441,6 +4808,586 @@ strong.bordered-text{
 
   // 初始空态：右下角显示词族占位图，导出按钮暂不可用
   UI.showRoot(false);
+
+  /* ============ 词表首字母气泡（仅 PC）：拖动预览 + 点击定位 ============
+     原生滚动条不派发 pointerdown，故覆盖一条透明拖拽条接管按下/拖动。
+     拖动 = 只滚动 + 气泡预览首字母；松手 = 气泡变可点；点气泡 = 定位到该字母第一个词。
+     全流程不自动改选词条，用户始终掌控。 */
+  (function () {
+    var pane = document.getElementById('paneWords');
+    var panel = document.getElementById('listPanel');
+    var bubble = document.getElementById('letterBubble');
+    if (!pane || !panel || !bubble) return;
+
+    var strip = document.createElement('div');
+    strip.className = 'word-scrub-strip';
+    panel.appendChild(strip);
+
+    var dragging = false, shown = false, letter = '';
+    var mq = window.matchMedia('(min-width:1025px)');
+
+    function layout() {
+      if (!mq.matches) { strip.style.display = 'none'; return; }
+      if (pane.hidden || pane.offsetParent === null) { strip.style.display = 'none'; return; }
+      var pr = pane.getBoundingClientRect(), lr = panel.getBoundingClientRect();
+      strip.style.display = '';
+      strip.style.top = (pr.top - lr.top) + 'px';
+      strip.style.height = pr.height + 'px';
+      strip.style.right = (lr.right - pr.right) + 'px';
+    }
+
+    function maxScroll() { return Math.max(0, pane.scrollHeight - pane.clientHeight); }
+
+    function scrollFromY(clientY) {
+      var r = pane.getBoundingClientRect();
+      var f = (clientY - r.top) / r.height;
+      f = Math.max(0, Math.min(1, f));
+      // 拖拽条顶端对应第 0 行、底端对应最后一行；线性映射即可，无需模拟滑块长度
+      pane.scrollTop = f * maxScroll();
+      return f;
+    }
+
+    function updateBubble(clientX, clientY) {
+      letter = window.JLDBUI.letterAtScroll(pane.scrollTop);
+      bubble.textContent = letter;
+      if (!shown) { shown = true; bubble.classList.add('is-visible'); }
+      var w = bubble.offsetWidth, h = bubble.offsetHeight;
+      var x = clientX - w - 14;              // 气泡停在鼠标左侧
+      var y = clientY - h / 2;
+      x = Math.max(6, Math.min(x, window.innerWidth - w - 6));
+      y = Math.max(6, Math.min(y, window.innerHeight - h - 6));
+      bubble.style.left = x + 'px';
+      bubble.style.top = y + 'px';
+    }
+
+    function hideBubble() {
+      if (!shown) return;
+      shown = false; dragging = false;
+      bubble.classList.remove('is-visible', 'can-click');
+      strip.classList.remove('is-dragging');
+    }
+
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || !mq.matches) return;
+      e.preventDefault();
+      dragging = true;
+      strip.classList.add('is-dragging');
+      strip.setPointerCapture(e.pointerId);
+      bubble.classList.remove('can-click');
+      scrollFromY(e.clientY);
+      updateBubble(e.clientX, e.clientY);
+    });
+    strip.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      e.preventDefault();
+      scrollFromY(e.clientY);
+      updateBubble(e.clientX, e.clientY);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      strip.classList.remove('is-dragging');
+      if (strip.hasPointerCapture && strip.hasPointerCapture(e.pointerId)) strip.releasePointerCapture(e.pointerId);
+      bubble.classList.add('can-click');     // 松手后气泡可点，才执行定位
+    }
+    strip.addEventListener('pointerup', endDrag);
+    strip.addEventListener('pointercancel', endDrag);
+
+    bubble.addEventListener('click', function (e) {
+      if (!bubble.classList.contains('can-click') || !letter) return;
+      e.preventDefault(); e.stopPropagation();
+      window.JLDBUI.locateLetter(letter);
+      hideBubble();
+    });
+
+    // 点击别处 / 滚轮滚动 / 切标签：收起气泡，避免残留
+    document.addEventListener('pointerdown', function (e) {
+      if (shown && !strip.contains(e.target) && e.target !== bubble && !bubble.contains(e.target)) hideBubble();
+    }, true);
+    pane.addEventListener('scroll', function () { if (shown && !dragging) hideBubble(); }, { passive: true });
+    window.addEventListener('resize', layout);
+    window.addEventListener('resize', hideBubble);
+
+    var tabs = document.querySelectorAll('.list-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () { setTimeout(function () { layout(); hideBubble(); }, 0); });
+    }
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(layout).observe(pane); } catch (err) { /* noop */ }
+    }
+    layout();
+  })();
+
+})();
+</script>
+
+<!-- ============================================================
+     界面实用功能增强：① 悬停预览卡  ② 键盘查词  ③ 收藏星标
+     独立脚本，全部走事件委托 / MutationObserver，兼容虚拟列表的行复用，
+     不改动任何既有逻辑。数据经 window.JLDB_wordIndex / JLDB_allWords 读取。
+     ============================================================ -->
+<style>
+/* 预览卡：玻璃拟态，与 crystal-panel 同款蓝墨配色 */
+.jldb-preview{
+  position:fixed;z-index:3000;min-width:230px;max-width:340px;pointer-events:none;
+  border-radius:12px;padding:13px 15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(235,244,252,.96));
+  border:1px solid rgba(0,123,255,.28);
+  box-shadow:0 8px 28px rgba(46,70,98,.22),inset 0 1px 0 #fff;
+  font-family:var(--body-font);color:#212529;
+  opacity:0;transform:translateY(6px);transition:opacity .14s ease,transform .14s ease;
+}
+.jldb-preview.is-on{opacity:1;transform:none;}
+.jldb-preview .pv-w{font-size:18px;font-weight:700;color:var(--orig-blue);line-height:1.25;word-break:break-all;}
+.jldb-preview .pv-sub{font-size:12px;color:#8b9db1;margin-top:2px;}
+.jldb-preview .pv-row{display:flex;gap:9px;margin-top:9px;line-height:1.5;font-size:13px;}
+.jldb-preview .pv-k{flex:0 0 auto;color:#fff;background:var(--orig-blue);border-radius:5px;padding:0 7px;font-size:11px;font-weight:700;height:19px;line-height:19px;}
+.jldb-preview .pv-v{flex:1;color:#33414f;word-break:break-word;}
+/* 词族：每个词族一枚圆角矩形 chip，彼此并列，不再用顿号 */
+.jldb-preview .pv-fams{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0;}
+.jldb-preview .pv-fam{
+  display:inline-flex;align-items:center;max-width:100%;
+  padding:1px 8px;border-radius:6px;
+  background:rgba(0,123,255,.1);border:1px solid rgba(0,123,255,.22);
+  color:var(--orig-blue);font-size:12px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.jldb-preview .pv-foot{margin-top:10px;padding-top:7px;border-top:1px dashed #cfe0f1;font-size:11px;color:#9aabbb;}
+/* ★收藏 标签：激活时用金黄色，与星标同色（含左侧小竖杠） */
+#tabFav.is-active{color:#e59500;}
+#tabFav.is-active::before{background:linear-gradient(180deg,#ffd98a,#e59500);}
+/* 收藏星标：词表行 / 结果行 / 词族树行通用，排在对比按钮之前 */
+.fav-star{
+  flex:0 0 auto;box-sizing:border-box;width:20px;height:20px;padding:0;margin-left:3px;
+  display:inline-flex;align-items:center;justify-content:center;
+  appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:#c2ccd8;cursor:pointer;font-size:15px;line-height:1;font-family:inherit;
+  transition:color .15s ease,transform .15s ease;
+}
+.fav-star:focus{outline:none;}
+.fav-star:hover{color:#f5a623;transform:scale(1.12);}
+.fav-star.is-fav{color:#f5a623;}
+.fav-star .fav-glyph{display:block;pointer-events:none;}
+/* 键盘光标：当前高亮行 */
+#wordList li.is-kb,#searchResults .result-item.is-kb{
+  background:rgba(0,123,255,.12);box-shadow:inset 3px 0 0 var(--orig-blue);
+}
+/* 快捷键提示（仅 ★收藏 标签下的一行提示，默认隐藏） */
+#listPanel[data-tab="fav"] .for-words{display:none;}
+</style>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var FAV_KEY = 'jldb_favorites_v1';
+
+  /* ---------- 收藏集 ---------- */
+  var favs = new Set();
+  try {
+    var saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if (Array.isArray(saved)) saved.forEach(function(w){ if (typeof w === 'string') favs.add(w); });
+  } catch(e){}
+  function saveFavs(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favs))); } catch(e){} }
+
+  function index(){ return window.JLDB_wordIndex || null; }
+  function detail(w){ var ix = index(); return ix ? ix.get(w) : null; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function clean(s){ return String(s == null ? '' : s).replace(/\*\*/g,'').trim(); }
+
+  /* ---------- ① 悬停预览卡 ---------- */
+  var pv = null;
+  function ensurePv(){
+    if (pv) return pv;
+    pv = document.createElement('div');
+    pv.className = 'jldb-preview';
+    pv.setAttribute('role','tooltip');
+    document.body.appendChild(pv);
+    return pv;
+  }
+  function formCount(w){
+    var m = window.dialectForms;
+    var a = (m && (m[w] || m[clean(w)])) || null;
+    return Array.isArray(a) ? a.length : 0;
+  }
+  function showPv(w, anchor){
+    var d = detail(w);
+    if (!d) return;
+    var box = ensurePv();
+    var h = '<div class="pv-w">' + esc(w) + '</div>';
+    var bits = [];
+    /*if (clean(d.hb)) bits.push('平文 ' + clean(d.hb));
+    if (clean(d.kz)) bits.push('汉字 ' + clean(d.kz));*/
+    if (bits.length) h += '<div class="pv-sub">' + esc(bits.join(' · ')) + '</div>';
+    function row(k,v){ if (v && String(v).trim()) h += '<div class="pv-row"><span class="pv-k">'+k+'</span><span class="pv-v">'+esc(v)+'</span></div>'; }
+    row('词性', clean(d.wd_cl));
+    var mn = clean(d.mn); if (mn.length > 78) mn = mn.slice(0,78) + '…';
+    row('释义', mn);
+    var fams = clean(d.wd_f).split(/[|｜]/).map(function(s){return s.trim();}).filter(Boolean);
+    if (fams.length){
+      var famHtml = fams.map(function(f){ return '<span class="pv-fam" title="'+esc(f)+'">'+esc(f)+'</span>'; }).join('');
+      h += '<div class="pv-row"><span class="pv-k">词族</span><span class="pv-fams">'+famHtml+'</span></div>';
+    }
+    var fc = formCount(w);
+    row('分布', clean(d.lg_c));
+    /*h += '<div class="pv-row"><span class="pv-k">方言</span><span class="pv-v">'
+       + (fc ? fc + ' 条方言形态记载' : '暂无方言形态记载') + '</span></div>';
+    h += '<div class="pv-foot">单击打开词条 · 点 ☆ 收藏</div>';*/
+    box.innerHTML = h;
+    box.classList.add('is-on');
+    // 定位：贴着行右侧，避免遮住词表
+    var r = anchor.getBoundingClientRect();
+    var bw = box.offsetWidth, bh = box.offsetHeight;
+    var left = r.right + 14;
+    if (left + bw > window.innerWidth - 10) left = Math.max(10, r.left - bw - 14);
+    var top = r.top + r.height/2 - bh/2;
+    top = Math.max(10, Math.min(top, window.innerHeight - bh - 10));
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+  }
+  function hidePv(){ if (pv) pv.classList.remove('is-on'); }
+
+  /* ---------- ③ 收藏星标注入（虚拟列表行复用 → 委托 + 观察） ---------- */
+  function decorateRow(row){
+    if (!row || !row.getAttribute) return;
+    var w = row.getAttribute('data-word');
+    if (!w) return;
+    var btn = row.querySelector ? row.querySelector('.fav-star') : null;
+    if (!btn){
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fav-star';
+      btn.innerHTML = '<span class="fav-glyph">☆</span>';
+      var cmp = row.querySelector('.cmp-add');
+      if (cmp) row.insertBefore(btn, cmp); else row.appendChild(btn);
+    }
+    var on = favs.has(w);
+    // 全部幂等：仅在值真的变化时写 DOM，避免 MutationObserver 自激死循环
+    if (btn.classList.contains('is-fav') !== on) btn.classList.toggle('is-fav', on);
+    var want = on ? '★' : '☆';
+    var g = btn.querySelector('.fav-glyph');
+    if (g && g.textContent !== want) g.textContent = want;
+    var t = on ? '取消收藏' : '收藏此词';
+    if (btn.title !== t){ btn.title = t; btn.setAttribute('aria-label', t); }
+  }
+  function refreshStars(){
+    ['wordList','searchResults'].forEach(function(id){
+      var host = $(id); if (!host) return;
+      var rows = host.querySelectorAll('[data-word]');
+      for (var i=0;i<rows.length;i++) decorateRow(rows[i]);
+    });
+    // 词族树的同源词行
+    var treeRows = document.querySelectorAll('.root-tree-row[data-word]');
+    for (var j=0;j<treeRows.length;j++) decorateRow(treeRows[j]);
+  }
+  function watch(host){
+    if (!host || !window.MutationObserver) return;
+    var pending = false;
+    var mo = new MutationObserver(function(){
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function(){ pending = false; refreshStars(); });
+    });
+    // 行复用靠 data-word 变化；词族树靠 innerHTML 重建（childList）
+    mo.observe(host, {childList:true, subtree:true, attributes:true, attributeFilter:['data-word']});
+  }
+  function initStars(){
+    ['wordList','searchResults'].forEach(function(id){ watch($(id)); });
+    watch($('rootModalContent'));
+    refreshStars();
+  }
+
+  // 星标点击：捕获阶段拦截，避免触发选词 / 对比
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('.fav-star');
+    if (!btn) return;
+    var row = btn.closest('[data-word]');
+    var w = row && row.getAttribute('data-word');
+    if (!w) return;
+    e.preventDefault(); e.stopPropagation();
+    if (favs.has(w)) favs.delete(w); else favs.add(w);
+    saveFavs();
+    refreshStars();
+    if (isFavView()) mountFav(); // 在收藏列表里取消收藏 → 即时移除
+  }, true);
+
+  /* ---------- ★收藏标签 ---------- */
+  function favWords(){
+    var all = window.JLDB_allWords || [];
+    return all.filter(function(w){ return favs.has(w); });
+  }
+  // 词表当前是否显示「收藏子集」——用独立状态追踪，不能看 ★ 标签高亮：
+  // 收藏→结果 会清掉 ★ 高亮，但词表内容仍是收藏子集，之后点词表必须据此复原全量。
+  var wordsAreFav = false;
+  function isFavView(){
+    var tf = $('tabFav');
+    return !!(tf && tf.classList.contains('is-active'));
+  }
+  function setTabHighlight(name){
+    var map = {words:'tabWordList', results:'tabResults', fav:'tabFav'};
+    Object.keys(map).forEach(function(k){
+      var el = $(map[k]); if (!el) return;
+      var on = (k === name);
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    // 收藏视图：把「复原」（点了只是跳回全量，没意义）换成「导出 / 导入」
+    setFavTools(name === 'fav');
+  }
+  function setFavTools(visible){
+    var ex = $('favExportBtn'), im = $('favImportBtn'), rst = $('wordListReset');
+    if (ex) ex.hidden = !visible;
+    if (im) im.hidden = !visible;
+    if (rst && visible) rst.hidden = true;
+  }
+  function mountFav(){
+    var UI = window.JLDBUI; if (!UI || !UI.mountWords) return;
+    wordsAreFav = true;
+    UI.mountWords(favWords());
+    var c = $('wordListCount');
+    if (c) c.textContent = favs.size + ' 词';
+    var rst = $('wordListReset'); if (rst) rst.hidden = true;
+    var panel = $('listPanel'); if (panel) panel.setAttribute('data-tab','words');
+    var pw = $('paneWords'), pr = $('paneResults');
+    if (pw) pw.hidden = false; if (pr) pr.hidden = true;
+    setTabHighlight('fav');
+    try { window.dispatchEvent(new Event('resize')); } catch(e){}
+  }
+  function mountFullWords(){
+    var UI = window.JLDBUI; if (!UI || !UI.mountWords) return;
+    wordsAreFav = false;
+    var all = window.JLDB_allWords || [];
+    UI.mountWords(all);
+    var c = $('wordListCount'); if (c) c.textContent = all.length + ' 词';
+    var rst = $('wordListReset'); if (rst) rst.hidden = true;
+    try { window.dispatchEvent(new Event('resize')); } catch(e){}
+  }
+
+  // 三标签点击（捕获）：fav 走自定义挂载；words/results 同步高亮（既有冒泡监听只认两个标签）
+  ['tabWordList','tabResults','tabFav'].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('click', function(){
+      clearKb(); hidePv();
+      var t = el.getAttribute('data-target');
+      if (t === 'fav'){ mountFav(); }
+      else {
+        // 词表当前是否为收藏子集，要用独立状态 wordsAreFav 判断，不能看 ★ 高亮：
+        // 收藏→结果 时 ★ 高亮被清，但词表内容仍是收藏子集，点回词表必须复原全量。
+        var fromFav = wordsAreFav;
+        setTabHighlight(t);
+        if (t === 'words' && fromFav) mountFullWords();
+      }
+    }, true);
+  });
+  // 「复原」按钮在收藏视图下应回到全量词表
+  var rstBtn = $('wordListReset');
+  if (rstBtn) rstBtn.addEventListener('click', function(){
+    if (wordsAreFav) { setTabHighlight('words'); mountFullWords(); }
+  }, true);
+
+  /* ---------- ★收藏 导出 / 导入 ---------- */
+  function toastFav(msg){
+    var t = $('favToast');
+    if (!t){
+      t = document.createElement('div'); t.id = 'favToast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translateX(-50%);'
+        + 'z-index:99999;padding:9px 18px;border-radius:10px;font-size:13px;'
+        + 'background:rgba(255,255,255,.95);color:#33465e;border:1px solid rgba(255,255,255,.95);'
+        + 'box-shadow:0 3px 14px rgba(46,70,98,.22);pointer-events:none;transition:opacity .25s;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = '1';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.style.opacity = '0'; }, 2600);
+  }
+  var favExBtn = $('favExportBtn'), favImBtn = $('favImportBtn'), favFile = $('favImportFile');
+  if (favExBtn) favExBtn.addEventListener('click', function(){
+    var list = favWords();
+    if (!list.length){ toastFav('收藏列表为空，无可导出词条'); return; }
+    var blob = new Blob([JSON.stringify(list, null, 2)], {type:'application/json;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var d = new Date();
+    var stamp = d.getFullYear() + ('0'+(d.getMonth()+1)).slice(-2) + ('0'+d.getDate()).slice(-2);
+    a.href = url; a.download = 'JLDB收藏_' + favs.size + '词_' + stamp + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    toastFav('已导出 ' + list.length + ' 条收藏');
+  });
+  if (favImBtn && favFile) favImBtn.addEventListener('click', function(){ favFile.click(); });
+  if (favFile) favFile.addEventListener('change', function(){
+    var file = favFile.files && favFile.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var arr;
+      try { arr = JSON.parse(String(reader.result)); }
+      catch(e){ toastFav('导入失败：文件不是有效的 JSON'); return; }
+      if (!Array.isArray(arr)){ toastFav('导入失败：格式应为词条数组'); return; }
+      var known = window.JLDB_wordIndex || null;
+      var added = 0, skipped = 0;
+      arr.forEach(function(w){
+        if (typeof w !== 'string' || !w.trim()){ skipped++; return; }
+        w = w.trim();
+        // 只导入词库中确实存在的词，避免脏数据进入收藏
+        if (known && !known.has(w)){ skipped++; return; }
+        if (!favs.has(w)){ favs.add(w); added++; }
+      });
+      saveFavs();
+      refreshStars();
+      if (isFavView()) mountFav();
+      toastFav('导入完成：新增 ' + added + ' 条' + (skipped ? '，跳过 ' + skipped + ' 条' : ''));
+    };
+    reader.onerror = function(){ toastFav('导入失败：无法读取文件'); };
+    reader.readAsText(file, 'utf-8');
+    favFile.value = '';
+  });
+
+  // 【bug 修复】查询/筛选等脚本内部会直接调 setActiveTab('results')，
+  // 绕过标签点击监听，导致 ★收藏 仍高亮。包装它，任何来源都同步三标签高亮。
+  (function wrapSetActiveTab(){
+    var UI = window.JLDBUI;
+    if (!UI || !UI.setActiveTab || UI.__tabWrapped) return;
+    var orig = UI.setActiveTab;
+    UI.__tabWrapped = true;
+    UI.setActiveTab = function(tab){
+      var r = orig.apply(this, arguments);
+      // 查询确实切到结果面板时，清掉 ★收藏 高亮（否则两个标签同时亮）
+      var t = (tab === 'results') ? 'results' : 'words';
+      // 只有在收藏标签当前高亮、且面板已确实切到 results 时才纠正，
+      // 避免点击 ★收藏 自身流程（它不调本函数）被误伤
+      var panel = $('listPanel');
+      var paneRes = $('paneResults');
+      var showingResults = panel && panel.getAttribute('data-tab') === 'results'
+                        && paneRes && !paneRes.hidden;
+      if (isFavView() && showingResults && t === 'results') setTabHighlight('results');
+      return r;
+    };
+  })();
+
+  /* ---------- ② 键盘查词 ---------- */
+  var kbIndex = -1;
+  function currentList(){
+    var panel = $('listPanel');
+    var tab = panel && panel.getAttribute('data-tab');
+    if (tab === 'results') return {host:$('searchResults'), scroller:$('paneResults')};
+    return {host:$('wordList'), scroller:$('paneWords')};
+  }
+  function visibleRows(host){
+    if (!host) return [];
+    var out = [];
+    var rows = host.querySelectorAll('[data-word]');
+    for (var i=0;i<rows.length;i++) if (rows[i].style.display !== 'none') out.push(rows[i]);
+    return out;
+  }
+  function clearKbMark(){
+    ['wordList','searchResults'].forEach(function(id){
+      var host = $(id); if (!host) return;
+      var rows = host.querySelectorAll('.is-kb');
+      for (var i=0;i<rows.length;i++) rows[i].classList.remove('is-kb');
+    });
+  }
+  function markKb(){
+    clearKbMark();
+    var p = currentList(), rows = visibleRows(p.host);
+    if (kbIndex < 0 || !rows.length) return;
+    if (kbIndex >= rows.length) kbIndex = rows.length - 1;
+    var row = rows[kbIndex];
+    row.classList.add('is-kb');
+    // 滚入视野
+    if (p.scroller){
+      var rt = row.getBoundingClientRect(), st = p.scroller.getBoundingClientRect();
+      if (rt.top < st.top || rt.bottom > st.bottom){
+        p.scroller.scrollTop += (rt.top + rt.height/2) - (st.top + st.height/2);
+      }
+    }
+    showPv(row.getAttribute('data-word'), row);
+  }
+  function moveKb(d){
+    var p = currentList(), rows = visibleRows(p.host);
+    if (!rows.length) return;
+    if (kbIndex < 0){
+      // 首次按键：从「当前选中的词」出发，而不是视窗顶部第一行。
+      // 在当前列表可见行里找 currentWord；找到则从它 +d，找不到则退回首/末行。
+      var cur = window.JLDBUI && window.JLDBUI.currentWord;
+      var at = -1;
+      for (var i=0;i<rows.length;i++){
+        if (rows[i].getAttribute('data-word') === cur){ at = i; break; }
+      }
+      // 当前词不在可视行（词表被手动滚走）：按全量词表顺序算位置，滚过去再找
+      if (at < 0 && cur){
+        var all = window.JLDB_allWords || [];
+        var wi = all.indexOf(cur);
+        if (wi >= 0){
+          var sc = p.scroller;
+          if (sc) sc.scrollTop = Math.max(0, wi*30 - sc.clientHeight/2 + 15);
+          rows = visibleRows(p.host);
+          for (var j=0;j<rows.length;j++){
+            if (rows[j].getAttribute('data-word') === cur){ at = j; break; }
+          }
+        }
+      }
+      kbIndex = at >= 0 ? Math.max(0, Math.min(rows.length-1, at + d))
+                        : (d > 0 ? 0 : rows.length - 1);
+    } else {
+      kbIndex = Math.max(0, Math.min(rows.length - 1, kbIndex + d));
+    }
+    markKb();
+  }
+  function openKb(){
+    var p = currentList(), rows = visibleRows(p.host);
+    if (kbIndex < 0 || !rows[kbIndex]) return;
+    var w = rows[kbIndex].getAttribute('data-word');
+    kbIndex = -1; clearKbMark(); hidePv();
+    if (w && window.JLDB_selectWord) window.JLDB_selectWord(w);
+  }
+  function clearKb(){ kbIndex = -1; clearKbMark(); }
+
+  document.addEventListener('keydown', function(e){
+    var t = e.target, tag = t && t.tagName;
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable);
+    if (e.key === '/' && !typing){
+      var si = $('searchInput');
+      if (si){ e.preventDefault(); si.focus(); si.select(); }
+      return;
+    }
+    if (e.key === 'Escape'){ hidePv(); clearKb(); return; }
+    if (typing) return;
+    if (e.key === 'ArrowDown'){ e.preventDefault(); moveKb(1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); moveKb(-1); }
+    else if (e.key === 'Enter' && kbIndex >= 0){ e.preventDefault(); openKb(); }
+  });
+
+  /* ---------- 悬停预览：词表 + 结果，事件委托 ---------- */
+  ['wordList','searchResults'].forEach(function(id){
+    var host = $(id); if (!host) return;
+    host.addEventListener('mouseover', function(e){
+      if (kbIndex >= 0) return; // 键盘导航时用键盘高亮，不被鼠标覆盖
+      var row = e.target.closest && e.target.closest('[data-word]');
+      if (!row || row.parentElement !== host) return;
+      var w = row.getAttribute('data-word');
+      if (!w || !detail(w)) return;
+      showPv(w, row);
+    });
+    host.addEventListener('mouseleave', hidePv);
+  });
+
+  /* ---------- 初始化（等数据就绪） ---------- */
+  function boot(){
+    initStars();
+    var pane = $('paneWords');
+    if (pane) pane.addEventListener('scroll', function(){ hidePv(); }, {passive:true});
+    var pres = $('paneResults');
+    if (pres) pres.addEventListener('scroll', function(){ hidePv(); }, {passive:true});
+  }
+  var tries = 0;
+  (function wait(){
+    if (window.JLDB_allWords && window.JLDB_wordIndex) return boot();
+    if (++tries < 400) return setTimeout(wait, 25); // 最多 ~10s
+    boot(); // 超时也初始化，保证星标快捷键可用（预览会随数据到达自然生效）
+  })();
 })();
 </script>
 </body>

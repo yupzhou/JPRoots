@@ -1,4 +1,5 @@
 era,lg_c,pjr,root,wd_cl,ac_r,mn
+PJR,Native,*kani,蟹.k,名,2.1,蟹。
 PJR,Native,*ama,甘.a,形,A (?2.1),甜的。
 PJR,Native,*ama,余.a,副,B (?2.3),众多。
 PJR,Native,*ama,天.a,名,2.5,天、雨。
@@ -68,6 +69,8 @@ MdJ+PR,Native,*ibi,苛.i.2,动,,欺负。
 PJR,Native,*i,何.i,副,?1.2,如何。
 DialR (Northern),Native,*ek[o],木斛.e.1,名,,厚皮香。
 PJR,Native,*i,息.i,名,?1.3b,气息。引申为呼吸、存活。
+DialR (Okinawa),Native,*imakiziri,今帰仁.i,名,,地名。
+PJ,Native,*imo,妹.i,名,?2.4/5,（男性称）姐妹。
 PJR,Native,*im(a),忌.i,动,?B,忌讳。
 DialR (Amami),Native,*enku,小.e.1,形,,小的。
 DialR (Miyako),Native,*enmara,淋巴腺.e,名,,（大腿根部的）淋巴腺。
@@ -75,20 +78,25 @@ PJR,Native,*ino,犬.i,名,2.3,狗。
 PJ,Native,*i,去.i,动,A,移动。
 DialR (Okinawa),Native,*ipeya,伊平屋.i,名,,岛名。
 EMJ+PR,Native,*ira,刺.i,名,2.3,刺。
+PJ,Native,*ira ~ *iri,郎.i,形,,令人敬爱的。
+PJ,Native,*irǝ,同母.i,形,,同母的。
 EMJ,Native,*iro,弄.i,动,A,干涉、触摸、玩弄。
 PJR,Native,*wǝ,居.w,动,A,在、坐。
 PJ,Native,*isa,勇.i,名?,?A,勇气。西日本、九州也指「船灵在渔业丰收或海上有暴风雨的时候发出铃铛般的声音」。
 PJR,Mimetic,*iso,急.i,拟态,B,急于…。
 PJR,Native,*ita,痛.i,形,B,痛的。
+PJ,Native,*itati,鼬.i,名,3.4,黄鼬。
 PJR,Native,*itǝ,糸.i,名,2.4,丝线。进一步的词根可能是 i（蜘蛛丝），但后部不明，i 也可能是缩减形式；暂且归类到同一个词族。
+PJ,Native,*ito,従兄弟.i,名,,从兄弟。
+PJR,Native,*itu,五.i,数,?2.3,五。
 MdJ+PR,Native,*idi,苛.i.1,动,?A,责备、折磨。
 DialR (Yaeyama),Native,*izo,木斛.e.2,名,,厚皮香。
 PJ?,Native,*ka,鹿.k,名,1.3a,鹿。
 DialR (Yaeyama),Native,*kama(C)e,猪.k,名,,猪。
 PJR,Native,*kam(a),噛.k,动,B,咀嚼。
-PJR,Native,*kani,蟹.k,名,2.1,蟹。
 EMJ,Mimetic,*kisi,軋.k,拟声,?B,硬物摩擦声。
 PJ?,Native,*kita ?< *ki+ta,北.k,名,,北。
+LMJ+PR,Loan (Sino-Japanese),*kon.do,今度.k,名,?3.7b,这次。引申义为下次、最近、今年。虽然是汉字音拼接，却不等同于汉语原义（现在），应为和制汉语。
 PJR,Native,*koso,樟.k,名,?2.4,樟。
 EMJ,Native,*masi,猿.m,名,?2.3/4,猿猴。
 PJR,Native,*mato,松.m,名,2.4,松树。
@@ -251,3 +259,4 @@ EMJ,Loan (Sino-Japanese),*tai.setu,大雪.t,名,,大雪（也指二十四节气�
 PJR,Loan (Sino-Japanese),*toũ.zi < *toũ.si,冬至.t,名,,冬至（二十四节气之一）。
 EMJ+PR,Loan (Sino-Japanese),*seu.kan,小寒.s,名,,小寒（二十四节气之一）。
 EMJ+PR,Loan (Sino-Japanese),*dai.kan,大寒.d,名,,大寒（二十四节气之一）、非常寒冷（也指这样的季节）。
+需要人为输入,需要人为输入,需要人为输入,需要人为输入,需要人为输入,需要人为输入,需要人为输入

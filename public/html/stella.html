@@ -7,6 +7,13 @@
   <title>JPRoots STELLA 词族星系</title>
   <meta name="description" content="日琉语综合知识站：词族星系">
   <link rel="icon" type="image/x-icon" href="../images/logo.png">
+  <!-- mini 嵌入模式：JLDB「词族星系」标签以 iframe 打开本页时带 ?mini=1。
+       只保留星图本体 + 右下角小星图 + 缩放钮；粒子背景、换肤、涟漪、搜索框一律不启用。
+       这段必须早于样式与主体，否则会先闪一下完整版界面。 -->
+  <script>
+    window.STELLA_MINI = /(?:^|[?&])mini=1(?:&|$)/.test(location.search);
+    if (window.STELLA_MINI) document.documentElement.classList.add('mini');
+  </script>
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <script>
     var _hmt = _hmt || [];
@@ -757,6 +764,14 @@
       margin-top: 10px;
     }
 
+    .loading-title {
+      color: var(--text-light);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0 0 12px;
+    }
+
     /* ================= 提示框 ================= */
     #queryTip {
       position: absolute;
@@ -841,6 +856,83 @@
   text-decoration: none;
   font-weight: bold;
 }
+
+/* ============================================================
+   mini 嵌入模式（JLDB「词族星系」标签内，约 300×500 的窄窗）
+   保留：星图本体、左下角小星图、右下角缩放钮
+   关掉：粒子背景、换肤面板、性能面板、搜索框、悬停提示、涟漪
+   —— 全部靠 html.mini 提权，不影响完整版任何表现
+   ============================================================ */
+html.mini, html.mini body { overflow: hidden; }
+html.mini #starfield { display: none !important; }
+html.mini #color-picker-panel,
+html.mini #performance-panel,
+html.mini #searchBox,
+html.mini #queryTip,
+html.mini #searchResults { display: none !important; }
+
+/* 加载态：窄窗里收窄、收紧。原来 padding 只有左右（上下是 0），文字贴着边框，
+   而标题/进度条/状态文字之间各留 15px，看着就是「框边挤、里面松」——改成有内边距、
+   组件之间 7–8px，贴近进度条 */
+html.mini #loading-progress {
+  padding: 13px 18px;
+  min-width: 240px;
+  max-width: calc(100% - 32px);
+  border-radius: 10px;
+}
+html.mini .loading-title { font-size: 13px; margin-bottom: 8px; }
+html.mini #loading-progress .progress-bar { height: 4px; margin: 0; }
+html.mini #loading-text { font-size: 11.5px; line-height: 1.3; margin-top: 7px; }
+
+/* 缩放钮：固定在右下，与完整版同形——胶囊底 + 圆形按钮，只是尺寸收小。
+   原样式带 !important，这里必须同样 !important（<768px 的媒体查询也会改这几个值） */
+html.mini #zoom-controls {
+  top: auto; left: auto; right: 8px; bottom: 8px;
+  padding: 4px 7px; gap: 5px !important; border-radius: 999px;
+}
+html.mini #zoom-controls button {
+  width: 22px !important; height: 22px !important;
+  /* 全局 button 带 10px 14px 内边距，border-box 下会把 22px 撑成 30×22，必须清零 */
+  padding: 0 !important;
+  font-size: 12px !important; line-height: 1 !important; border-radius: 50% !important;
+}
+html.mini #zoom-level { font-size: 10.5px; min-width: 30px !important; }
+
+/* 小星图：移到左下，给右下角的缩放钮腾位置。
+   折叠态刻意做成和缩放钮一模一样的胶囊（100×32、999 圆角），并排看才齐；
+   展开态回到 168×190 的圆角方框 */
+html.mini #minimap-wrapper {
+  top: auto; bottom: 8px; left: 8px; right: auto;
+  z-index: 1001;
+}
+html.mini #minimap-container {
+  width: 100px; height: 32px; border-radius: 999px;
+}
+html.mini #minimap-header {
+  height: 32px; padding: 0; font-size: 11px; gap: 3px;
+  justify-content: center; white-space: nowrap;
+}
+html.mini #minimap-container.expanded {
+  width: 168px; height: 190px; border-radius: 12px;
+}
+html.mini #minimap-container.expanded #minimap-header { padding: 0 9px; }
+html.mini #minimap-svg { height: calc(100% - 32px); }
+
+/* 标签跟随缩放显隐（沿用 LOD：currentScale ≥ LOD_THRESHOLD 才淡入）。
+   mini 里节点既有浅蓝也有深藏青，单色文字必然有一半看不清，所以用白字 + 深色描边
+   （.label 已设 paint-order: stroke fill，描边只压在外圈，不动字面） */
+html.mini .label {
+  fill: #ffffff;
+  stroke: rgba(10, 34, 52, 0.62);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  text-shadow: none;
+}
+html.mini .label-word { font-size: 11px; }
+html.mini #main-container { cursor: grab; }
+
+/* 迷你模式下不显示「探索 JLDB」气泡（点击节点直接交给父页） */
+html.mini #queryTip { display: none !important; }
   </style>
 
 
@@ -889,7 +981,7 @@
 
   <!-- 加载进度条 -->
   <div id="loading-progress">
-    <div style="color: var(--text-light); font-size: 18px; margin-bottom: 10px;">🪐 正在加载词族数据</div>
+    <div class="loading-title">🪐 正在加载词族数据</div>
     <div class="progress-bar">
       <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
     </div>
@@ -1706,7 +1798,10 @@
     const CSV_FILE = "JLDB.csv";
     const JLDB_URL = "JLDB.html";
     const BASE_SIZE = 4000;
-    const MINIMAP_SCALE = 0.05;
+    const MINIMAP_SCALE = 0.05;          // 仅作初值，实际比例由 miniFit 按节点范围算
+    // 小星图的世界 → 像素映射：px = world * k + t。以前直接 world * MINIMAP_SCALE，
+    // 节点坐标在 0..4000 之间，于是整张星图挤在左上角、视口框也跟着偏到框外。
+    let miniFit = { k: MINIMAP_SCALE, tx: 0, ty: 0 };
     const PERFORMANCE_THRESHOLD = 300;
     const LOD_THRESHOLD = 0.6;
 
@@ -1743,6 +1838,9 @@
     let fps = 60;
     let currentScale = 1;
     let labelsVisible = true;
+    // 上一次统一写 filter 时所处的档位（null = 还没写过）：只在跨过阈值时整批写一次，
+    // 不必每次缩放都给所有节点重设同样的属性值
+    let filtersOn = null;
 
     function createCSVWorker() {
       const workerCode = `
@@ -1925,8 +2023,8 @@
                   setTimeout(() => {
                     document.getElementById("loading-progress").style.display = "none";
                     initGraph();
-                    initColorPicker();
-                    applyColorScheme("泡沫之夏");
+                    if (!window.STELLA_MINI) initColorPicker();   // mini 不建换肤面板
+                    applyColorScheme("泡沫之夏");                  // 两版同一个默认主题
                   }, 300);
                 }
 
@@ -2110,6 +2208,7 @@
   // ================= 悬停引力波纹 =================
   function createRipple(event, d) {
 
+    if (window.STELLA_MINI) return;   // mini：纯装饰，窄窗里也最费帧
     if (currentScale < 0.6) return;
     
       // 参数调节面板
@@ -2187,22 +2286,40 @@
         if (performanceMode) {
           setTimeout(() => mainSimulation.stop(), 10000);
         }
+
+        // 父页在本页画完之前就发过 focus 请求：这里补上
+        if (window.STELLA_MINI && miniPending) {
+          const p = miniPending; miniPending = null;
+          setTimeout(() => miniFocus(p.root, p.word), 260);
+        }
+
+        // 独立版深链：JLDB「进入 🪐 STELLA」按钮带 ?word= / ?root= 过来，
+        // 数据画完后自动定位到对应词族（与 mini 的 stella-focus 走同一套 miniFocus）。
+        // mini 模式不处理：它只听父页 postMessage，避免与 stella-focus 打架。
+        if (!window.STELLA_MINI) {
+          try {
+            var _dlp = new URLSearchParams(location.search);
+            var _dw = _dlp.get('word') || '', _dr = _dlp.get('root') || '';
+            if (_dw || _dr) setTimeout(() => miniFocus(_dr, _dw), 260);
+          } catch (e) { /* 深链解析失败就保持默认全景，不影响正常打开 */ }
+        }
       }
 
       // 立即居中
         function immediateCenterView() {
-          const top100Nodes = nodes.filter(d => d.isTop100);
-          if (top100Nodes.length === 0) return;
+          // mini：空间只有 ~300×600，先给「整个星系」的全景（能看到内外圈）；完整版保持 top100 特写
+          const pool = window.STELLA_MINI ? nodes : nodes.filter(d => d.isTop100);
+          if (pool.length === 0) return;
 
           let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-          top100Nodes.forEach(node => {
+          pool.forEach(node => {
             if (node.x < minX) minX = node.x;
             if (node.x > maxX) maxX = node.x;
             if (node.y < minY) minY = node.y;
             if (node.y > maxY) maxY = node.y;
           });
 
-          const padding = 100;
+          const padding = window.STELLA_MINI ? 40 : 100;
           minX -= padding; maxX += padding; minY -= padding; maxY += padding;
           const graphWidth = maxX - minX;
           const graphHeight = maxY - minY;
@@ -2337,6 +2454,9 @@
 
         node.merge(nodeEnter);
 
+        // mini：标签已整体隐藏，用原生 <title> 让鼠标悬停还能看到词族名
+        if (window.STELLA_MINI) nodeEnter.append("title").text(d => d.label);
+
       // ================= 2.5 下位词族白色覆盖层 =================
       const overlay = mainG.selectAll(".subroot-overlay").data(nodes.filter(d => d.type === 'subroot'), d => d.id);
       overlay.exit().remove();
@@ -2363,6 +2483,13 @@
               self.append("tspan").attr("x", 0).attr("dy", "1.2em").text(secondLineDisplay);
             } else { self.text(displayLabel); }
           });
+
+        // 新建出来的标签默认 opacity 是 1，低缩放下会闪一下；这里立刻对齐当前 LOD
+        mainG.selectAll(".label").style("opacity", currentScale >= LOD_THRESHOLD ? 1 : 0);
+        // 低倍率下同时移出渲染树：只把 opacity 设 0 的话，成千上万个 <text>
+        // 仍然参与每次缩放的重绘（3000 个实测单次变换 60 ms）
+        mainG.selectAll(".label").style("display", currentScale >= LOD_THRESHOLD ? null : "none");
+        labelsVisible = currentScale >= LOD_THRESHOLD;
 
         // 重启力导向模拟
         mainSimulation.nodes(nodes);
@@ -2400,7 +2527,12 @@
         if (d.type === "root") {
           toggleRoot(d);
         } else if (d.type === "word") {
-          showQueryTip(event, d);
+          // mini：不弹「探索 JLDB」气泡，直接把词交给宿主页（JLDB）打开
+          if (window.STELLA_MINI && window.parent !== window) {
+            window.parent.postMessage({ type: "stella-pick", word: d.label }, "*");
+          } else {
+            showQueryTip(event, d);
+          }
         }
         // 如果是 subroot（下位词族），不执行任何操作，不弹出探索 JLDB 小窗口
       }
@@ -2425,10 +2557,18 @@
 
             // 原有 LOD 逻辑
             const isZoomedIn = currentScale >= 0.8;
-            mainG.selectAll(".node").attr("filter", isZoomedIn ? "url(#liquid-glass)" : null);
+            if (isZoomedIn !== filtersOn) {
+              filtersOn = isZoomedIn;
+              mainG.selectAll(".node").attr("filter", isZoomedIn ? "url(#liquid-glass)" : null);
+            }
             mainG.selectAll(".link").style("display", isZoomedIn ? "block" : "none");
 
             updateLabelsVisibility();
+            if (labelsVisible) {
+              // 缩放/平移停下来后再裁一次，把新进入视口的标签放回来
+              if (labelCullTimer) clearTimeout(labelCullTimer);
+              labelCullTimer = setTimeout(updateLabelCulling, 120);
+            }
             if (minimapContainer && minimapContainer.classList.contains("expanded")) {
               updateMinimapViewport();
             }
@@ -2440,12 +2580,43 @@
       const shouldShowLabels = currentScale >= LOD_THRESHOLD;
       if (shouldShowLabels !== labelsVisible) {
         labelsVisible = shouldShowLabels;
-        mainG.selectAll(".label")
+        const labels = mainG.selectAll(".label");
+        // 要显示时先把 display 放开，否则淡入的是一批不存在的元素；
+        // 放开后立刻按视口裁一次，只让看得见的那些参与淡入
+        if (labelsVisible) { labels.style("display", null); updateLabelCulling(); }
+        labels
           .transition()
           .duration(200)
-          .style("opacity", labelsVisible ? 1 : 0);
-        document.getElementById("perf-labels").textContent = labelsVisible ? "开" : "关";
+          .style("opacity", labelsVisible ? 1 : 0)
+          .on("end", function () {
+            // 淡出结束后彻底移出渲染树：opacity:0 的 <text> 仍在重绘队列里，
+            // 节点一多（3000 个词根）每次缩放都要多花几十毫秒。中途又放大回去时
+            // labelsVisible 已变回 true，这里不隐藏，避免把刚淡入的标签抹掉。
+            if (!labelsVisible) this.style.display = "none";
+          });
+        const perf = document.getElementById("perf-labels");
+        if (perf) perf.textContent = labelsVisible ? "开" : "关";
       }
+    }
+
+    // 放大后能看见标签时，把视口外的标签移出渲染树。3000 个词根下，全部标签留在树里
+    // 会让每次缩放多花 60 ms 左右；裁到视口内只剩几十个，基本回到 1–3 ms。
+    // 留一点外扩边距，避免平移进来时标签晚一拍出现。
+    let labelCullTimer = null;
+    function updateLabelCulling() {
+      if (!labelsVisible) return;
+      const t = d3.zoomTransform(mainSvg.node());
+      const k = t.k || 1;
+      const box = mainSvg.node().getBoundingClientRect();
+      const padX = 80 / k, padY = 60 / k;
+      const minX = (0 - t.x) / k - padX, maxX = (box.width - t.x) / k + padX;
+      const minY = (0 - t.y) / k - padY, maxY = (box.height - t.y) / k + padY;
+      mainG.selectAll(".label").each(function (d) {
+        if (!d) return;
+        const inside = d.x >= minX && d.x <= maxX && d.y >= minY && d.y <= maxY;
+        const want = inside ? "" : "none";
+        if (this.style.display !== want) this.style.display = want;
+      });
     }
 
     function fitToTop100() {
@@ -2486,9 +2657,16 @@
           minimapToggle.textContent = minimapContainer.classList.contains("expanded") ? "▲" : "▼";
           if (minimapContainer.classList.contains("expanded")) {
             setTimeout(() => {
+              miniFitTransform(true);   // 展开后 svg 才有尺寸，此时按节点范围重新居中
               updateMinimapNodes();
               updateMinimapViewport();
             }, 10);
+            // 容器有 0.3s 的尺寸过渡，展开瞬间量到的是折叠时的旧高度，过渡结束再兜一次
+            setTimeout(() => {
+              miniFitTransform(true);
+              updateMinimapNodes();
+              updateMinimapViewport();
+            }, 380);
           }
         });
 
@@ -2527,8 +2705,8 @@
 
           // 核心算法：小星图位移 -> 世界坐标位移 -> 屏幕像素位移
           // 视口框向右拖，相当于主画布内容向左移，取负号
-          const screenDx = -(dx / MINIMAP_SCALE) * currentScale;
-          const screenDy = -(dy / MINIMAP_SCALE) * currentScale;
+          const screenDx = -(dx / miniFit.k) * currentScale;
+          const screenDy = -(dy / miniFit.k) * currentScale;
 
           // 调用 D3 的平移方法
           mainSvg.call(zoomBehavior.translateBy, screenDx, screenDy);
@@ -2546,20 +2724,20 @@
           // 如果没有发生拖动，则视为点击，执行原有的跳转逻辑
           if (!hasDragged) {
             const rect = minimapSvgEl.getBoundingClientRect();
-            const ratioX = (e.clientX - rect.left) / rect.width;
-            const ratioY = (e.clientY - rect.top) / rect.height;
-            const targetX = ratioX * BASE_SIZE;
-            const targetY = ratioY * BASE_SIZE;
+            // 像素 → 世界坐标：走和小星图绘制完全同一套 miniFit，点哪就跳哪
+            const targetX = miniWorldX(e.clientX - rect.left);
+            const targetY = miniWorldY(e.clientY - rect.top);
             const transform = d3.zoomTransform(mainSvg.node());
             const scale = transform.k;
-            const viewportWidth = window.innerWidth;
-            const viewportHeight = window.innerHeight;
+            const mainBox = mainSvg.node().getBoundingClientRect();
+            const centerX = (mainBox.width || window.innerWidth) / 2;
+            const centerY = (mainBox.height || window.innerHeight) / 2;
 
             mainSvg.transition()
               .duration(750)
               .call(zoomBehavior.transform,
                 d3.zoomIdentity
-                  .translate(viewportWidth / 2 - targetX * scale, viewportHeight / 2 - targetY * scale)
+                  .translate(centerX - targetX * scale, centerY - targetY * scale)
                   .scale(scale)
               );
           }
@@ -2575,9 +2753,10 @@
           const scaleFactor = delta > 0 ? 1.1 : 0.9;
 
           const transform = d3.zoomTransform(mainSvg.node());
-          // 以主屏幕正中心为锚点进行缩放，视觉最稳定
-          const centerX = window.innerWidth / 2;
-          const centerY = window.innerHeight / 2;
+          // 以主画布正中心为锚点进行缩放，视觉最稳定
+          const mainBox = mainSvg.node().getBoundingClientRect();
+          const centerX = (mainBox.width || window.innerWidth) / 2;
+          const centerY = (mainBox.height || window.innerHeight) / 2;
 
           // 计算新缩放比，并限制在 [0.1, 5] 范围内
           let newScale = transform.k * scaleFactor;
@@ -2594,8 +2773,38 @@
         }, { passive: false });
       }
 
+    // ---------- 小星图的世界 ↔ 像素映射 ----------
+    // 只在小星图展开时才有意义：此时 svg 可见，clientWidth 才是真实尺寸。
+    function miniFitTransform(force) {
+        const el = minimapSvg && minimapSvg.node();
+        if (!el) return;
+        const w = el.clientWidth, h = el.clientHeight;
+        if (!w || !h || !nodes.length) return;
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        nodes.forEach(d => {
+            if (typeof d.x !== "number" || typeof d.y !== "number" || !isFinite(d.x) || !isFinite(d.y)) return;
+            if (d.x < x0) x0 = d.x; if (d.x > x1) x1 = d.x;
+            if (d.y < y0) y0 = d.y; if (d.y > y1) y1 = d.y;
+        });
+        if (!isFinite(x0)) return;
+        if (!force) {
+            // 只有当内容溢框、或者缩得太小（换了一棵树、展开/收起词族之后）才重算，
+            // 否则力导向每帧动一点，小星图会一直呼吸缩放。
+            const pxW = (x1 - x0) * miniFit.k, pxH = (y1 - y0) * miniFit.k;
+            if (pxW <= w - 2 && pxH <= h - 2 && pxW >= w * 0.55 && pxH >= h * 0.55) return;
+        }
+        const pad = 8;
+        const k = Math.min((w - pad * 2) / Math.max(x1 - x0, 1), (h - pad * 2) / Math.max(y1 - y0, 1));
+        miniFit = { k, tx: w / 2 - (x0 + x1) / 2 * k, ty: h / 2 - (y0 + y1) / 2 * k };
+    }
+    function miniPxX(worldX) { return worldX * miniFit.k + miniFit.tx; }
+    function miniPxY(worldY) { return worldY * miniFit.k + miniFit.ty; }
+    function miniWorldX(px) { return (px - miniFit.tx) / miniFit.k; }
+    function miniWorldY(py) { return (py - miniFit.ty) / miniFit.k; }
+
     function updateMinimapNodes() {
         if (!minimapG || !minimapContainer.classList.contains("expanded")) return;
+        miniFitTransform(false);
 
         // 获取当前激活的配色方案
         const scheme = COLOR_SCHEMES[currentColorScheme];
@@ -2606,8 +2815,8 @@
         miniNodes.enter().append("circle")
           .attr("class", "mini-node")
           .merge(miniNodes)
-          .attr("cx", d => d.x * MINIMAP_SCALE)
-          .attr("cy", d => d.y * MINIMAP_SCALE)
+          .attr("cx", d => miniPxX(d.x))
+          .attr("cy", d => miniPxY(d.y))
           .attr("r", d => {
             if (d.type === "root") { return d.isTop100 ? 6 : 3; }
             else { return 2; }
@@ -2631,28 +2840,38 @@
 
     function updateMinimapViewport() {
         if (!minimapViewport || !minimapContainer.classList.contains("expanded")) return;
+        const svgEl = minimapSvg && minimapSvg.node();
+        if (!svgEl) return;
+        const w = svgEl.clientWidth, h = svgEl.clientHeight;
+        if (!w || !h) return;
+
         const transform = d3.zoomTransform(mainSvg.node());
         const scale = transform.k;
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
+        // 视口尺寸取主画布自己的盒子（mini 在 iframe 里，window 尺寸不一定等于画布尺寸）
+        const mainBox = mainSvg.node().getBoundingClientRect();
         const viewX = -transform.x / scale;
         const viewY = -transform.y / scale;
-        const viewW = viewportWidth / scale;
-        const viewH = viewportHeight / scale;
-        const miniX = viewX * MINIMAP_SCALE;
-        const miniY = viewY * MINIMAP_SCALE;
-        const miniW = viewW * MINIMAP_SCALE;
-        const miniH = viewH * MINIMAP_SCALE;
+        const viewW = (mainBox.width || window.innerWidth) / scale;
+        const viewH = (mainBox.height || window.innerHeight) / scale;
 
-        // 获取 SVG 画布相对于容器的顶部偏移量（即 header 的高度 40px）
-        const svgOffsetTop = minimapSvg.node().offsetTop || 40;
+        // 世界 → 小星图像素，再夹到框内：缩得很小时视口框不会溢出小星图
+        let x1 = miniPxX(viewX), y1 = miniPxY(viewY);
+        let x2 = miniPxX(viewX + viewW), y2 = miniPxY(viewY + viewH);
+        x1 = Math.max(0, Math.min(x1, w)); x2 = Math.max(0, Math.min(x2, w));
+        y1 = Math.max(0, Math.min(y1, h)); y2 = Math.max(0, Math.min(y2, h));
+
+        // svg 在小星图容器里的垂直偏移（即 header 高度：完整版 40、mini 28）。
+        // SVG 元素没有 offsetTop，得用两个盒子相减，否则视口框会整体上移一个 header。
+        const boxTop = svgEl.getBoundingClientRect().top;
+        const contTop = minimapContainer.getBoundingClientRect().top;
+        const svgOffsetTop = Math.max(0, Math.round(boxTop - contTop));
 
         minimapViewport
-          .style("left", miniX + "px")
-          .style("top", (miniY + svgOffsetTop) + "px") // 加上偏移量
-          .style("width", miniW + "px")
-          .style("height", miniH + "px");
-      }
+          .style("left", x1 + "px")
+          .style("top", (y1 + svgOffsetTop) + "px")
+          .style("width", Math.max(8, x2 - x1) + "px")
+          .style("height", Math.max(8, y2 - y1) + "px");
+    }
 
     function updatePerformance() {
       frameCount++;
@@ -2718,6 +2937,11 @@
       // 瞬时把查询词通过 URL 参数交给 JLDB：JLDB 数据就绪后会自动切回「单词」模式并搜索。
       // 不再用固定 1 秒延时去注入 DOM —— 那样既慢，又可能赶在 JLDB 数据加载完成前搜索得到空结果。
       const word = (typeof currentWord === "string" && currentWord) ? currentWord : "";
+      // mini 嵌在 JLDB 里时不能再开新标签，交给宿主页在词库里打开
+      if (window.STELLA_MINI && window.parent !== window) {
+        window.parent.postMessage({ type: "stella-pick", word: word }, "*");
+        return;
+      }
       const url = JLDB_URL + "?from=stella&word=" + encodeURIComponent(word);
       window.open(url, "_blank");
     }
@@ -2920,6 +3144,15 @@
       starCanvas.height = window.innerHeight;
     }
     window.addEventListener('resize', () => {
+      if (window.STELLA_MINI) {
+        // mini 不跑粒子，但小星图尺寸会跟着面板变，展开时按新尺寸重新居中
+        if (minimapContainer && minimapContainer.classList.contains('expanded')) {
+          miniFitTransform(true);
+          updateMinimapNodes();
+          updateMinimapViewport();
+        }
+        return;
+      }
       resizeStarCanvas();
       initStarfield(); // 窗口大小改变时重新分布
     });
@@ -2972,9 +3205,11 @@
       requestAnimationFrame(animateStarfield);
     }
 
-    // 启动背景系统
-    initStarfield();
-    animateStarfield();
+    // 启动背景系统（mini 模式整块跳过：150 个粒子每帧重绘，窄窗里纯属浪费）
+    if (!window.STELLA_MINI) {
+      initStarfield();
+      animateStarfield();
+    }
 
     // 供 D3 Zoom 调用，施加增量视差
     function applyParallaxOffset(currentTransformX, currentTransformY) {
@@ -3001,6 +3236,30 @@
         if (star.y >= starCanvas.height) star.y -= starCanvas.height;
       });
     }
+
+    // ================= 与宿主页（JLDB「词族星系」标签）的双向通信 =================
+    //  父页 → 本页：{type:'stella-focus', root:'词族名'} 或 {word:'词条'}（词条会自动找所属词族）
+    //  本页 → 父页：{type:'stella-pick', word:'词条'}（点中词球，请父页打开该词条）
+    let miniPending = null;
+    let miniLastFocus = "";
+    function miniFocus(rootName, wordName) {
+      if (!nodes.length) { miniPending = { root: rootName, word: wordName }; return; }
+      let root = rootName;
+      if (!root && wordName) root = allRoots.find(r => (rootToWords[r] || []).includes(wordName));
+      if (!root) return;
+      const n = nodes.find(d => d.type === "root" && d.label === root);
+      if (!n) return;
+      // 父页每次刷新词条都会推一次同一条消息；不去重的话 1165 个节点的补间动画会被
+      // 反复打断重排，面板看着就像卡住了
+      const key = rootName + "|" + wordName;
+      if (key === miniLastFocus) return;
+      miniLastFocus = key;
+      centerOnNode(n);
+    }
+    window.addEventListener("message", function (e) {
+      const d = e.data || {};
+      if (d && d.type === "stella-focus") miniFocus(d.root || "", d.word || "");
+    });
 
     window.onload = loadDataWithWorker;
   </script>

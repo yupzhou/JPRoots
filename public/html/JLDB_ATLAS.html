@@ -76,11 +76,13 @@
     z-index: 1000;
 
     /* 液态玻璃 */
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.10);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.08),
+      8px 0 30px rgba(120, 180, 255, 0.12),
+      inset -1px 0 0 rgba(255, 255, 255, 0.45);
     padding: 15px;
     display: flex;
     flex-direction: column;
@@ -193,16 +195,20 @@
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
   }
 
-  /* 词表区域 */
+  /* 词表区域：白色薄玻璃 + 亮边。原来 0.15 的白底配 0.3 的边框，
+     叠在浅色地图上几乎融成一片，看不出这是一块独立卡片。 */
   .list-section {
     flex: 1;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.24);
     border-radius: 10px;
     padding: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 6px 18px rgba(46, 70, 98, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 0 0 1px rgba(120, 180, 255, 0.08);
   }
 
   .list-title {
@@ -246,9 +252,15 @@
     padding-left: 12px;
   }
 
+  /* 选中词条：只把文字与 » 刷成链接蓝并加粗，底色不动。
+     整条铺蓝底太重，和侧栏其他词条的排版重量不匹配。 */
   .word-list li.active {
     font-weight: bold;
-    color: #2c2c2c;
+    color: #007bff;
+  }
+
+  .word-list li.active::before {
+    color: #007bff;
   }
 
   /* 自定义滚动条 */
@@ -1245,6 +1257,27 @@
     }
 
     // ================= 4. GIS 空间分析 =================
+    // 把一个形的所有 Voronoi 单元合成一块。不逐个累加（那是 O(n) 次「大几何 ∪ 小几何」，
+    // 实测最重的词要 130 ms 左右），改成树状配对：每轮两两合并，中间结果体量相近，
+    // 同样的数据约 16 ms。合不上的（重复点之类退化成零面积的单元）不硬塞回去，
+    // 单独留着按原样画——面积不丢，颜色和 tooltip 由调用方统一补。
+    function dissolveByForm(cells) {
+      let arr = cells.filter(c => c && c.geometry);
+      const rest = [];
+      while (arr.length > 1) {
+        const next = [];
+        for (let i = 0; i < arr.length; i += 2) {
+          if (i + 1 >= arr.length) { next.push(arr[i]); continue; }
+          let m = null;
+          try { m = turf.union(arr[i], arr[i + 1]); } catch (e) { m = null; }
+          if (m && m.geometry) next.push(m);
+          else rest.push(arr[i], arr[i + 1]);
+        }
+        arr = next;
+      }
+      return { merged: arr[0] || null, rest };
+    }
+
     function generateIsoglossAndHull(points) {
       if (points.length < 2 || typeof turf === 'undefined') return;
       const uniqueForms = [...new Set(points.map(p => p.form))];
@@ -1273,7 +1306,13 @@
           const dissolvedFeatures = []; const voronoiFormsGroup = {};
           voronoiPolygons.features.forEach(feature => {
             let form = '';
-            for (let pt of voronoiPoints) { if (turf.booleanPointInPolygon(pt, feature)) { form = pt.properties.form; break; } }
+            // 先用单元外框剔掉绝大多数候选点，再逐点做「点在多边形内」判定（577 个单元从 12 ms 降到 2 ms）
+            const fb = turf.bbox(feature);
+            for (let pt of voronoiPoints) {
+              const c = pt.geometry.coordinates;
+              if (c[0] < fb[0] || c[0] > fb[2] || c[1] < fb[1] || c[1] > fb[3]) continue;
+              if (turf.booleanPointInPolygon(pt, feature)) { form = pt.properties.form; break; }
+            }
             feature.properties.form = form;
             if (!voronoiFormsGroup[form]) voronoiFormsGroup[form] = [];
             voronoiFormsGroup[form].push(feature);
@@ -1281,8 +1320,13 @@
           for (const [form, features] of Object.entries(voronoiFormsGroup)) {
             if (features.length === 1) dissolvedFeatures.push(features[0]);
             else {
-              try { let merged = features[0]; for (let i = 1; i < features.length; i++) merged = turf.union(merged, features[i]); merged.properties.form = form; dissolvedFeatures.push(merged); }
-              catch (e) { features.forEach(f => dissolvedFeatures.push(f)); }
+              const { merged, rest } = dissolveByForm(features);
+              if (merged && merged.geometry) {
+                merged.properties = merged.properties || {};
+                merged.properties.form = form;
+                dissolvedFeatures.push(merged);
+              }
+              rest.forEach(f => { f.properties = f.properties || {}; f.properties.form = form; dissolvedFeatures.push(f); });
             }
           }
           L.geoJSON({ type: "FeatureCollection", features: dissolvedFeatures }, {

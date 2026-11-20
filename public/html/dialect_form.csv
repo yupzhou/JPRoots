@@ -5284,8 +5284,6 @@ azusa（梓）,滋賀県,hansa
 "azisai 1, azusai 2（紫陽花）",秋田,ansɛ
 "azisai 1, azusai 2（紫陽花）",埼玉,"azisɛɛ, azisee"
 "azisai 1, azusai 2（紫陽花）",西表古見,acisai
-ra,滋賀県蒲生郡,raa
-ra,島根県隠岐島,ra
 raQko（海獺）,古琉球汉语对音,喇姑（借词）
 raQkuri,長野県上伊那郡,raQkura（安心、悠闲）
 raQkyou（辣韮）,埼玉,raQkyuu
@@ -11975,7 +11973,7 @@ irezumi（入墨）,奈良田,ileðumi
 irezumi（入墨）,水納,irizïn
 irezumi（入墨）,田皆,irezumi
 irezumi（入墨）,伊良部,irizïmi
-isozi（五十）,混効験集,itusoti（借词？）
+"isozi 1/2, itusoti* 3（五十）",混効験集,3 itusoti
 isogas-*（急）,波照間,isugasun
 isogas-*（急）,水納,isyugasï
 isogas-*（急）,与那覇,isugasï
@@ -12682,12 +12680,12 @@ oi（甥）,島原,uee
 oi（甥）,福井県池田町西角間,oiQko（~子）
 oi（甥）,甑島里,oinoko（~の子）
 oi（甥）,奈良田,oiQko（~子）
-oi（甥）,今帰仁,-ui（不独用）
+oi（甥）,今帰仁,#NAME?
 oi（甥）,首里,wii B（书面）
-oi（甥）,池間,-ui
-oi（甥）,大神,-uï
-oi（甥）,伊良部,-uï
-oi（甥）,多良間,-uï
+oi（甥）,池間,#NAME?
+oi（甥）,大神,#NAME?
+oi（甥）,伊良部,#NAME?
+oi（甥）,多良間,#NAME?
 oi（甥）,石垣,bui
 oi（甥）,小浜,bui
 oi（甥）,黒島,bui
@@ -13671,8 +13669,8 @@ ooi（大）,水納,"upu- BC, upusadu ai（多的）, gaaQfiisyadu ai（多的�
 ooi（大）,伊江島,"upusa, upoosa"
 ooi（大）,今帰仁,"fupoosen, poosen B"
 ooi（大）,済井出,"upuhan, upohan"
-ooi（大）,那覇,ohooku（很多，名词）
-ooi（大）,首里,ufusan B（多的）
+ooi（大）,那覇,ohooku（很多，名词。古风）
+ooi（大）,首里,"ufusan B（多的）, uhooku A（名词，很多）"
 ooi（大）,平良,"upokaï, upukaï, upufu naï（长大）"
 ooi（大）,狩俣,upuigan
 ooi（大）,池間,fuikai
@@ -15526,7 +15524,7 @@ ori（折）,奈良田,oli
 ori（折）,福井県大野市上打波,hori
 ori（折）,首里,wuui B
 ori（折）,伊江島,wui
-ori（折）,今帰仁,-wui
+ori（折）,今帰仁,#NAME?
 ori（折）,伊良部,uri
 ori（折）,石垣,booree
 omeru（怖）,福井県大飯郡,omeru
@@ -30371,3 +30369,65 @@ daikan（大寒）,伊江島,deekan
 daikan（大寒）,伊良部,daikan
 daikan（大寒）,石垣,daikan
 daikan（大寒）,鳩間,daikan
+kondo（今度）,八丈島末吉,kondo（今年）
+kondo（今度）,津軽,"koda, konda"
+kondo（今度）,山形,"kodo, konda"
+kondo（今度）,福島,"konta, konda, kondaa"
+kondo（今度）,富山県,"konta, konda"
+kondo（今度）,石川,konta
+kondo（今度）,静岡,"konta, konto"
+kondo（今度）,秋田,koⁿda
+kondo（今度）,埼玉,"koⁿda, kondaa"
+kondo（今度）,仙台,konda
+kondo（今度）,埼玉,konda
+kondo（今度）,千葉,konda
+kondo（今度）,山梨奈良田,konda
+kondo（今度）,信州上田,konda
+kondo（今度）,飛騨,konda
+kondo（今度）,紀州,konda
+kondo（今度）,鳥取,konda
+kondo（今度）,船浮,kundo
+kondo（今度）,金武,kundu C
+kondo（今度）,沖永良部国頭,hondo
+kondo（今度）,伊平屋,kundu C
+kondo（今度）,田名,kundu（也表示今年）
+kondo（今度）,荒木,kundu（也表示今年）
+kondo（今度）,湾,kundoo（也表示今年）
+kondo（今度）,小野津,kondo（也表示今年）
+kondo（今度）,川平,kundu
+kondo（今度）,水納,kundu
+kondo（今度）,与那覇,kundu
+kondo（今度）,渡久地,kunru（也表示今年）
+kondo（今度）,今帰仁,kundu
+kondo（今度）,伊良部,kundu
+kondo（今度）,石垣,kundu
+kondo（今度）,麦屋東区,kundu
+kondo（今度）,大和浜,kondo
+kondo（今度）,首里,kundu A（也表示今年）
+imaasaQte*,混効験集,naasate
+"imaatya* 1, imagatya* 2（翌日）",金武,naaca A
+"imaatya* 1, imagatya* 2（翌日）",上平川,"naaca, naaca"
+"imaatya* 1, imagatya* 2（翌日）",川平,naatsa
+"imaatya* 1, imagatya* 2（翌日）",砂川,nagatsa
+"imaatya* 1, imagatya* 2（翌日）",荒木,naaca
+"imaatya* 1, imagatya* 2（翌日）",上嘉鉄,naaca
+"imaatya* 1, imagatya* 2（翌日）",湾,naaca
+"imaatya* 1, imagatya* 2（翌日）",田皆,naaca
+"imaatya* 1, imagatya* 2（翌日）",沖永良部国頭,"naaca, naacaa, naQcaa"
+"imaatya* 1, imagatya* 2（翌日）",中里,naaca
+"imaatya* 1, imagatya* 2（翌日）",伊平屋,naaci
+"imaatya* 1, imagatya* 2（翌日）",与那覇,nagatsa
+"imaatya* 1, imagatya* 2（翌日）",混効験集,naatiya
+"imaatya* 1, imagatya* 2（翌日）",伊江島,"naaca, naacaa"
+"imaatya* 1, imagatya* 2（翌日）",麦屋東区,nagacaa
+"imaatya* 1, imagatya* 2（翌日）",伊良部,naatsa
+"imaatya* 1, imagatya* 2（翌日）",石垣,naatsa
+"imaatya* 1, imagatya* 2（翌日）",首里,naaca A
+"imaatya* 1, imagatya* 2（翌日）",西表古見,naatsa
+"imaatya* 1, imagatya* 2（翌日）",与那国,naats'aa HHHL（翌日）
+"imaatya* 1, imagatya* 2（翌日）",皆愛,nagatsa
+"imaatya* 1, imagatya* 2（翌日）",来間,nagaca
+"imaatya* 1, imagatya* 2（翌日）",黒島,naatsa
+"imaatya* 1, imagatya* 2（翌日）",大浜,naatsu
+"imaatya* 1, imagatya* 2（翌日）",宮良,naaza
+"imaatya* 1, imagatya* 2（翌日）",鳩間,naatsa
