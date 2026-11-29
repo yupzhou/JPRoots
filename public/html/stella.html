@@ -344,9 +344,55 @@
       min-width: 50px;
     }
 
+    /* 搜索框内右侧清空叉号（类似 liber）：有文字才显示，纯图标无按钮底色 */
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 50px;
+      display: flex;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      padding-right: 30px;
+    }
+    #searchClearBtn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      /* 抹掉通用 select,input,button 的按钮材质：无边框/底色/圆角/阴影/模糊 */
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      color: rgba(255, 255, 255, .7);
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #searchClearBtn:hover { color: #fff; }
+    #searchClearBtn[hidden] { display: none; }
+
     input:focus {
       border-color: var(--ui-accent);
       box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.2), var(--glass-inner-shadow);
+    }
+
+    /* 输入框默认提示文字改为白色 */
+    #searchInput::placeholder {
+      color: #fff;
+      opacity: .9;
     }
 
     button {
@@ -926,6 +972,24 @@ html.mini #minimap-container.expanded {
 html.mini #minimap-container.expanded #minimap-header { padding: 0 9px; }
 html.mini #minimap-svg { height: calc(100% - 32px); }
 
+/* mini 顶部标题：与 JLDB 正文「东瀛球阳舆图 ATLAS Mini」同款蓝字，
+   只占据 iframe 顶部那一条空白，不拦截星图的拖拽/点击。
+   默认隐藏，仅 html.mini 下显示；完整版 STELLA 完全不受影响。 */
+html.mini #miniTitle {
+  display: block;
+  position: absolute;
+  top: 12px; left: 14px;
+  z-index: 1002;
+  pointer-events: none;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #007bff;
+  text-shadow: 0 1px 0 #fff, 0 0 6px rgba(255,255,255,.9);
+}
+#miniTitle { display: none; }
+
 /* 标签跟随缩放显隐（沿用 LOD：currentScale ≥ LOD_THRESHOLD 才淡入）。
    mini 里节点既有浅蓝也有深藏青，单色文字必然有一半看不清，所以用白字 + 深色描边
    （.label 已设 paint-order: stroke fill，描边只压在外圈，不动字面） */
@@ -945,6 +1009,9 @@ html.mini #queryTip { display: none !important; }
 
 
 <body>
+  <!-- mini 嵌入模式专用标题（完整版由 CSS 隐藏） -->
+  <div id="miniTitle">STELLA Mini</div>
+
   <!-- 视差微粒深空背景 -->
   <canvas id="starfield"></canvas>
   <!-- SVG滤镜定义 - 用于液态玻璃效果 -->
@@ -1000,7 +1067,10 @@ html.mini #queryTip { display: none !important; }
   <div id="searchBox">
     <div class="search-header"><span>🪐 JPRoots STELLA 词族星系</span></div>
     <div class="search-row">
-      <input type="text" id="searchInput" placeholder="寻觅...">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="查询 ...">
+        <button type="button" id="searchClearBtn" title="清空查询文字" aria-label="清空查询文字" hidden>×</button>
+      </div>
       <select id="searchType">
         <option value="word">词汇</option>
         <option value="root">词族</option>
@@ -2955,7 +3025,21 @@ html.mini #queryTip { display: none !important; }
     }
 
     document.getElementById("searchBtn").addEventListener("click", performSearch);
-    document.getElementById("searchInput").addEventListener("keypress", e => e.key === "Enter" && performSearch());
+    const searchInputEl = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    searchInputEl.addEventListener("keypress", e => e.key === "Enter" && performSearch());
+    // 有文字才显示清空叉号（类似 liber）
+    searchInputEl.addEventListener("input", () => {
+      if (searchClearBtn) searchClearBtn.hidden = searchInputEl.value.length === 0;
+    });
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener("click", () => {
+        searchInputEl.value = '';
+        searchClearBtn.hidden = true;
+        hideSearchResults();
+        searchInputEl.focus();
+      });
+    }
     document.addEventListener("click", e => !e.target.closest('#searchBox') && hideSearchResults());
 
     function performSearch() {

@@ -28,7 +28,10 @@
                 <!-- 搜索区域 -->
                 <div class="search-section">
                     <div class="search-box-container">
-                        <input type="text" id="searchInput" class="search-input" placeholder="寻觅 ..." style="font-style: italic;">
+                        <div class="search-input-wrap">
+                            <input type="text" id="searchInput" class="search-input" placeholder="查询 ..." style="font-style: normal;">
+                            <button id="searchClearBtn" class="search-clear-btn" type="button" title="清空搜索文字" aria-label="清空搜索文字" hidden>×</button>
+                        </div>
                         <button id="searchBtn" class="search-btn">搜索</button>
                     </div>
                     
@@ -164,9 +167,16 @@
             margin-bottom: 10px;
         }
         
+        .search-input-wrap {
+            position: relative;
+            flex: 1;
+            display: flex;
+        }
+
         .search-input {
             flex: 1;
-            padding: 8px 12px;
+            width: 100%;
+            padding: 8px 30px 8px 12px;
             border: 1px solid #ddd;
             border-radius: 4px;
             font-size: 13px;
@@ -190,6 +200,24 @@
         .search-btn:hover {
             background: #3a5ce5;
         }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px; height: 18px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .search-clear-btn:hover { color: #666; }
+        .search-clear-btn[hidden] { display: none; }
         
         .search-options {
             display: flex;
@@ -368,6 +396,14 @@
             border-radius: 8px;
             font-size: 10px;
         }
+        /* 元数据里的标签：可点击，应用/取消左侧标签搜索 */
+        .meta-tag-btn {
+            border: 0;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .meta-tag-btn:hover { background: #d9e6ff; color: #0056b3; }
+        .meta-tag-btn.applied { background: #007bff; color: #fff; }
         
         /* 右侧区域 */
         .right-panel {
@@ -552,6 +588,7 @@
     // DOM元素
     const searchInput = document.getElementById('searchInput');
     const searchBtn = document.getElementById('searchBtn');
+    const searchClearBtn = document.getElementById('searchClearBtn');
     const regexToggle = document.getElementById('regexToggle');
     const tagFilterBtn = document.getElementById('tagFilterBtn');
     const tagDropdown = document.getElementById('tagDropdown');
@@ -839,7 +876,7 @@
                     <div class="metadata-item">
                         <div class="metadata-label">标签</div>
                         <div class="metadata-value">
-                            ${doc.tags.map(tag => `<span class="document-tag">${tag}</span>`).join(' ')}
+                            ${doc.tags.map(tag => `<button type="button" class="document-tag meta-tag-btn${state.selectedTags.includes(tag) ? ' applied' : ''}" data-tag="${tag}" title="点击应用标签搜索">${tag}</button>`).join(' ')}
                         </div>
                     </div>
                 </div>
@@ -872,11 +909,20 @@
     // 事件监听
     searchInput.addEventListener('input', function() {
         state.searchQuery = this.value;
+        if (searchClearBtn) searchClearBtn.hidden = this.value.length === 0;
         filterDocuments();
     });
 
     searchBtn.addEventListener('click', function() {
         filterDocuments();
+    });
+
+    searchClearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClearBtn.hidden = true;
+        filterDocuments();
+        searchInput.focus();
     });
 
     searchInput.addEventListener('keypress', function(e) {
@@ -906,9 +952,26 @@
         e.stopPropagation();
     });
 
+    // 元数据标签点击 → 应用到左侧标签搜索（与「标签」下拉同一套 toggle 机制）
+    metadataContent.addEventListener('click', function(e) {
+        const btn = e.target.closest('.meta-tag-btn');
+        if (!btn) return;
+        const tag = btn.getAttribute('data-tag');
+        const idx = state.selectedTags.indexOf(tag);
+        if (idx >= 0) state.selectedTags.splice(idx, 1);
+        else state.selectedTags.push(tag);
+        // 同步左侧标签下拉的勾选状态
+        const checkbox = document.getElementById(`tag-${tag}`);
+        if (checkbox) checkbox.checked = state.selectedTags.includes(tag);
+        updateSelectedTagsDisplay();
+        filterDocuments();
+        renderMetadata(); // 刷新标签高亮态
+    });
+
     clearBtn.addEventListener('click', function() {
         searchInput.value = '';
         state.searchQuery = '';
+        searchClearBtn.hidden = true;
         state.selectedTags = [];
         
         const checkboxes = tagDropdown.querySelectorAll('input[type="checkbox"]');

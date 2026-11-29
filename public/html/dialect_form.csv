@@ -12,20 +12,23 @@ a（吾）,伊良部,a
 a（吾）,大神,a
 a（吾）,仲筋,a
 a（吾）,水納,a
-aai,島根県隠岐島,aae
-aai,喜界,aai（对同等级以下者）
-aai,沖永良部,aai
-aai,奄美大島,"aai, aaisu"
-aai,麦屋東区,aaii
-aai,混効験集,aai
-aai,今帰仁,aa
-aai,伊江島,ai
-aai,伊良部,aai
-aai,与那覇,aai
-aai,水納,aai
-aai,石垣,aai
-aai,波照間,aai
-aai,船浮,ai
+aae,島根県隠岐島,aae
+aae,喜界,aai（对同等级以下者）
+aae,沖永良部,aai
+aae,奄美大島,"aai, aaisu"
+aae,麦屋東区,aaii
+aae,皆愛,aai
+aae,大浜,aai
+aae,鳩間,aai（对村内）
+aae,今帰仁,"ɦaa LH（否定；强烈讨厌；敷衍了事地说）, aa LH（比 ɦaa 更强烈的否定）"
+aae,伊江島,ai LH（对同辈以下）
+aae,伊良部,aai
+aae,石垣,aai（对同辈以下）
+aae,混効験集,aai
+aae,波照間,aai
+aae,与那覇,aai
+aae,水納,aai
+aae,船浮,ai
 ababa（唖）,西表古見,ababa
 ababa（唖）,竹富,abubaa
 abadare*（裸）,波照間,abadari
@@ -2307,8 +2310,8 @@ ames-*（浴）,麦屋東区,amisyun
 ames-*（浴）,今帰仁,amiisun
 ames-*（浴）,宮古,"abisu, amisu"
 ames-*（浴）,与那覇,amisi
-amesimi-*（浴）,伊良部,amisïmiï
-amesimi-*（浴）,水納,amisimi
+amesime-*（浴）,伊良部,amisïmiï
+amesime-*（浴）,水納,amisimi
 amese-*（浴）,今帰仁,amiisin
 amese-*（浴）,伊良部,amisiï
 amas-*（浴）,石垣,aamasïn
@@ -5466,7 +5469,7 @@ wakai（若）,船浮,bakisa
 wakai（若）,鳩間,baka
 wakai（若）,八重山新城下地,bahasan
 wakai（若）,与那国祖納,bagan C
-wakai（若）,古見小凑,waka
+wakai（若）,古見小湊,waka
 wakame（若布）,志摩,akame
 wakawaka（若若）,麦屋東区,wagaawagaa
 wa（環）,福井県大野市上打波,waa
@@ -6938,10 +6941,10 @@ osa*（尾）,竹富,busa
 osopo*（尾）,波照間,busu̥pu
 oria*（同年）,伊良部,buurya
 oria*（同年）,砂川,buurya
-ogas-*（誘）,水納,buugasï
-og-*（誘）,水納,buugi
-og-*（誘）,与那覇,buugï
-og-*（誘）,皆愛,buugï
+oogas-*（誘）,水納,buugasï
+oog-*（誘）,水納,buugi
+oog-*（誘）,与那覇,buugï
+oog-*（誘）,皆愛,buugï
 oe-*（稼）,水納,名词：bui
 oe-*（稼）,与那覇,名词：bui
 oe-*（稼）,伊良部,buiï | 名词：bui
@@ -7367,7 +7370,15 @@ erabu（永良部）,麦屋東区,irabu
 erabu（永良部）,おもろ,"werafu, werafusima（~島）"
 erabu（永良部）,今帰仁,iraabu
 erabu（永良部）,首里,irabu B
+erabu（永良部）,古琉球朝鲜语对音（李朝實錄・宮古）,伊羅夫是麼
 erabu（永良部）,伊良部,irav
+erabu（永良部）,狩俣,irau
+erabu（永良部）,水納,"irau, irauzïma（~島）"
+erabu（永良部）,与那覇,irav
+erabu（永良部）,皆愛,"irav, iravzïma（~島）"
+erabu（永良部）,砂川,"irav, iravzïma（~島）"
+erabu（永良部）,来間,irav
+erabu（永良部）,池間西原,irau
 erabu（永良部）,石垣,irabu
 erabuti*（武鯛）,与論,irabuci
 erabuti*（武鯛）,今帰仁,iraabucii
@@ -7912,12 +7923,13 @@ einoo（鱏）,古沖縄,inoo
 einoo（鱏）,伊平屋,inoo
 einoo（鱏）,今帰仁,inoo
 einoo（鱏）,伊江島,ino
+einoo（鱏）,恩納,eno（歌谣中）
 einoo（鱏）,伊良部,inoo（也表示龙卷风）
 einoo（鱏）,久松,inoo（也表示龙卷风）
 einoo（鱏）,与那覇,inoo
 einoo（鱏）,水納,inuu
 einoo（鱏）,石垣,inoo
-einoo（鱏）,波照間,inoo
+einoo（鱏）,波照間,inoo（礁池）
 einoo（鱏）,黒島,inai
 einoo（鱏）,与那国祖納,"nnu B, nuumati"
 einookaze*（鱏風）,石垣,"inaukazi, inookazi"
@@ -8639,7 +8651,7 @@ ikamegaru,大分県西国東郡,ikamigaru
 "ikaru 1, okoru 2（怒）",大分,ogoru
 "ikaru 1, okoru 2（怒）",奈良田,"oŋolu, okolu"
 "ikaru 1, okoru 2（怒）",福井県大野市上打波,ogoru
-"ikaru 1, okoru 2（怒）",波照間,okorun（借词）
+"ikaru 1, okoru 2（怒）",波照間,okorun
 itute*（五年）,与那覇,itsïti
 itute*（五年）,石垣,itsïti
 itute*（五年）,皆愛,itsïti
@@ -8960,102 +8972,102 @@ ituka（何時）,埼玉,eQka
 "izuku 1, izuko 2, doko 3（何処）",和歌山県,dotsuko
 "izuku 1, izuko 2, doko 3（何処）",八丈島末吉,"doko, dokii"
 "izuku 1, izuko 2, doko 3（何処）",八丈島三根,"doko, dokei, dokoŋee"
-izuno*,浅間,dïn
-izuno*,井之川,din
-izuno*,伊仙,din
 ikano*,今帰仁,canu
-"izure 1, dore 2, izuro* 3（何）",播磨,doi
-"izure 1, dore 2, izuro* 3（何）",和歌山,"doi, toe"
-"izure 1, dore 2, izuro* 3（何）",島根,doi
-"izure 1, dore 2, izuro* 3（何）",島原,"doi, dooru, doru, dori"
-"izure 1, dore 2, izuro* 3（何）",鹿児島,doi
-"izure 1, dore 2, izuro* 3（何）",肝属内之浦,doi
-"izure 1, dore 2, izuro* 3（何）",甑島,doi
-"izure 1, dore 2, izuro* 3（何）",八丈,doi
-"izure 1, dore 2, izuro* 3（何）",津軽,"doe, dora"
-"izure 1, dore 2, izuro* 3（何）",仙台,dora
-"izure 1, dore 2, izuro* 3（何）",佐賀,dora
-"izure 1, dore 2, izuro* 3（何）",富山県,dori
-"izure 1, dore 2, izuro* 3（何）",熊本,doru
-"izure 1, dore 2, izuro* 3（何）",埼玉,dorya
-"izure 1, dore 2, izuro* 3（何）",八丈島末吉,"dorii, dore"
-"izure 1, dore 2, izuro* 3（何）",八丈島三根,"doi, dore"
-"izure 1, dore 2, izuro* 3（何）",福井県大野市上打波,doe
-"izure 1, dore 2, izuro* 3（何）",甑島里,doi
-"izure 1, dore 2, izuro* 3（何）",奈良田,dole
-"izure 1, dore 2, izuro* 3（何）",那覇,"1 ziri, zuri"
-"izure 1, dore 2, izuro* 3（何）",上江洲,1 duri
-"izure 1, dore 2, izuro* 3（何）",平安座,1 zyuri
-"izure 1, dore 2, izuro* 3（何）",大神,"1 idi, ndi"
-"izure 1, dore 2, izuro* 3（何）",仲筋,"1 idi, ndi"
-"izure 1, dore 2, izuro* 3（何）",平良,"1 izi, nzi"
-"izure 1, dore 2, izuro* 3（何）",佐良浜,1 nzi
-"izure 1, dore 2, izuro* 3（何）",大浦,"1 nzi, zuri, zyuri"
-"izure 1, dore 2, izuro* 3（何）",狩俣,1 nzi
-"izure 1, dore 2, izuro* 3（何）",東仲宗根,1 nzi
-"izure 1, dore 2, izuro* 3（何）",与那覇,1 nzi
-"izure 1, dore 2, izuro* 3（何）",宮古上地,1 nzi
-"izure 1, dore 2, izuro* 3（何）",伊良部,1 nzi
-"izure 1, dore 2, izuro* 3（何）",池間,1 idi
-"izure 1, dore 2, izuro* 3（何）",池間西原,1 ndi
-"izure 1, dore 2, izuro* 3（何）",仲里,1 izi
-"izure 1, dore 2, izuro* 3（何）",長浜,1 izi
-"izure 1, dore 2, izuro* 3（何）",多良間,1 ndi
-"izure 1, dore 2, izuro* 3（何）",石垣,1 ziri
-"izure 1, dore 2, izuro* 3（何）",登野城,1 ziri
-"izure 1, dore 2, izuro* 3（何）",大浜,1 ziri
-"izure 1, dore 2, izuro* 3（何）",鳩間,1 ziri
-"izure 1, dore 2, izuro* 3（何）",川平,1 duri
-"izure 1, dore 2, izuro* 3（何）",竹富,1 ziri
-"izure 1, dore 2, izuro* 3（何）",小浜,1 zuri
-"izure 1, dore 2, izuro* 3（何）",宮良,1 zuuri
-"izure 1, dore 2, izuro* 3（何）",西表祖納,1 duri
-"izure 1, dore 2, izuro* 3（何）",伊平屋,1 duuri C
-"izure 1, dore 2, izuro* 3（何）",田名,1 duurii
-"izure 1, dore 2, izuro* 3（何）",皆愛,1 nzi
-"izure 1, dore 2, izuro* 3（何）",砂川,1 nzi
-"izure 1, dore 2, izuro* 3（何）",水納,"1 ndi, idi（复数 ndita）"
-"izure 1, dore 2, izuro* 3（何）",与那国祖納,1 ndi C
-"izure 1, dore 2, izuro* 3（何）",混効験集,1 dure
-"izure 1, dore 2, izuro* 3（何）",おもろ,1 dure
-"izure 1, dore 2, izuro* 3（何）",名瀬,"1 durï, 3 dïru"
-"izure 1, dore 2, izuro* 3（何）",湯湾,1 dërï
-"izure 1, dore 2, izuro* 3（何）",久松,1 nzi
-"izure 1, dore 2, izuro* 3（何）",志戸桶,"3 diru, dir"
-"izure 1, dore 2, izuro* 3（何）",大和浜,3 dïru
-"izure 1, dore 2, izuro* 3（何）",古仁屋,3 dɪr
-"izure 1, dore 2, izuro* 3（何）",諸鈍,3 dɪr
-"izure 1, dore 2, izuro* 3（何）",手々知名,3 uduru
-"izure 1, dore 2, izuro* 3（何）",瀬利覚,3 uduru
-"izure 1, dore 2, izuro* 3（何）",和泊,3 uduru
-"izure 1, dore 2, izuro* 3（何）",知名,3 uduru
-"izure 1, dore 2, izuro* 3（何）",上城,3 uduru
-"izure 1, dore 2, izuro* 3（何）",田皆,3 uduru
-"izure 1, dore 2, izuro* 3（何）",国頭郡,3 uduru
-"izure 1, dore 2, izuro* 3（何）",茶花,3 iduru
-"izure 1, dore 2, izuro* 3（何）",麦屋東区,3 iduru
-"izure 1, dore 2, izuro* 3（何）",具志堅,3 diru
-"izure 1, dore 2, izuro* 3（何）",奥,3 ziru
-"izure 1, dore 2, izuro* 3（何）",喜如嘉,3 ziru
-"izure 1, dore 2, izuro* 3（何）",有銘,3 ziru
-"izure 1, dore 2, izuro* 3（何）",並里,3 ziru
-"izure 1, dore 2, izuro* 3（何）",渡久地,"3 ziru, diru"
-"izure 1, dore 2, izuro* 3（何）",小湾,3 ziru
-"izure 1, dore 2, izuro* 3（何）",前島,3 ziru
-"izure 1, dore 2, izuro* 3（何）",豊見城,3 ziru
-"izure 1, dore 2, izuro* 3（何）",渡嘉敷,3 ziru
-"izure 1, dore 2, izuro* 3（何）",辺土名,3 ziru
-"izure 1, dore 2, izuro* 3（何）",石川,3 ziru
-"izure 1, dore 2, izuro* 3（何）",首里,3 ziru B
-"izure 1, dore 2, izuro* 3（何）",伊江島,3 z̧iru
-"izure 1, dore 2, izuro* 3（何）",済井出,3 diru
-"izure 1, dore 2, izuro* 3（何）",伊是名,3 diru
-"izure 1, dore 2, izuro* 3（何）",今帰仁,3 diru
-"izure 1, dore 2, izuro* 3（何）",八重山新城,3 nzyuru
-"izure 1, dore 2, izuro* 3（何）",沖永良部国頭,3 uduru
-"izure 1, dore 2, izuro* 3（何）",上平川,3 uduru
-"izure 1, dore 2, izuro* 3（何）",荒木,3 diru
-"izure 1, dore 2, izuro* 3（何）",上嘉鉄,3 diru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",浅間,4 dïn
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",井之川,4 dïn
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",伊仙,4 dïn
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",播磨,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",和歌山,"doi, toe"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",島根,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",島原,"doi, dooru, doru, dori"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",鹿児島,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",肝属内之浦,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",甑島,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",八丈,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",津軽,"doe, dora"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",仙台,dora
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",佐賀,dora
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",富山県,dori
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",熊本,doru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",埼玉,dorya
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",八丈島末吉,"dorii, dore"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",八丈島三根,"doi, dore"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",福井県大野市上打波,doe
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",甑島里,doi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",奈良田,dole
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",那覇,"1 ziri, zuri"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",上江洲,1 duri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",平安座,1 zyuri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",大神,"1 idi, ndi"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",仲筋,"1 idi, ndi"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",平良,"1 izi, nzi"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",佐良浜,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",大浦,"1 nzi, zuri, zyuri"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",狩俣,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",東仲宗根,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",与那覇,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",宮古上地,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",伊良部,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",池間,1 idi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",池間西原,1 ndi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",仲里,1 izi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",長浜,1 izi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",多良間,1 ndi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",石垣,1 ziri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",登野城,1 ziri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",大浜,1 ziri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",鳩間,1 ziri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",川平,1 duri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",竹富,1 ziri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",小浜,1 zuri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",宮良,1 zuuri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",西表祖納,1 duri
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",伊平屋,1 duuri C
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",田名,1 duurii
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",皆愛,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",砂川,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",水納,"1 ndi, idi（复数 ndita）"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",与那国祖納,1 ndi C
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",混効験集,1 dure
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",おもろ,1 dure
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",名瀬,"1 durï, 3 dïru"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",湯湾,1 dërï
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",久松,1 nzi
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",志戸桶,"3 diru, dir"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",大和浜,3 dïru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",古仁屋,3 dɪr
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",諸鈍,3 dɪr
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",手々知名,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",瀬利覚,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",和泊,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",知名,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",上城,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",田皆,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",国頭郡,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",茶花,3 iduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",麦屋東区,3 iduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",具志堅,3 diru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",奥,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",喜如嘉,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",有銘,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",並里,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",渡久地,"3 ziru, diru"
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",小湾,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",前島,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",豊見城,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",渡嘉敷,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",辺土名,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",石川,3 ziru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",首里,3 ziru B
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",伊江島,3 z̧iru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",済井出,3 diru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",伊是名,3 diru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",今帰仁,3 diru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",八重山新城,3 nzyuru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",沖永良部国頭,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",上平川,3 uduru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",荒木,3 diru
+"izure 1, dore 2, izuro* 3, izuno* 4（何）",上嘉鉄,3 diru
 izuma*（何処）,古琉球朝鲜语对音,ᄌᆞ마
 izuma*（何処）,おもろ,"iduma, zuma"
 izuma*（何処）,名瀬,"dïma, dïman"
@@ -9408,13 +9420,13 @@ inabikari（稲光）,富山県,"enabekari, enapekari"
 inabikari（稲光）,島根県仁多郡,enbabïkaa
 inabikari（稲光）,肝属内之浦,inabikai
 inabikari（稲光）,奈良田,inabikali
+inabikari（稲光）,甑島里,inabikai
 inabikari（稲光）,久松,inapkzas
 inabikari（稲光）,伊平屋,inabicai C?
 inabikari（稲光）,田名,inabicai
 inabikari（稲光）,池間西原,nnabikai
 inabikari（稲光）,砂川,nnapï̥kaï
 inabikari（稲光）,水納,nnabikai
-inabikari（稲光）,甑島里,inabikai
 inabikari（稲光）,田皆,inyabikai
 inabikari（稲光）,与那覇,nnapïkaï
 inazuma（稲妻）,富山県,enazuma
@@ -9595,14 +9607,14 @@ iroe*（西）,渡久地,iri
 iroe*（西）,与那覇,ïï
 iroe*（西）,水納,iri
 iroe*（西）,西表古見,iiru
-irimote*（西表）,大浜,irimuti
-irimote*（西表）,船浮,irimuti
-irimote*（西表）,波照間,irimuci
-irimote*（西表）,川平,irïmuti
-irimote*（西表）,西表古見,irimuti
-irimote*（西表）,宮良,irimuti
-irimote*（西表）,今帰仁,irimutii（家的西侧）
-irimote*（西表）,伊良部,iïmuti（西侧）
+iroemote*（西表）,大浜,irimuti
+iroemote*（西表）,船浮,irimuti
+iroemote*（西表）,波照間,irimuci
+iroemote*（西表）,川平,irïmuti
+iroemote*（西表）,西表古見,irimuti
+iroemote*（西表）,宮良,irimuti
+iroemote*（西表）,今帰仁,irimutii（家的西侧）
+iroemote*（西表）,伊良部,iïmuti（西侧）
 iru（入）,甑島里,ii
 iru（入）,奈良田,ilu
 iru（入）,おもろ,ir-
@@ -9781,7 +9793,7 @@ isanamu,長崎県壱岐島,isanamu
 "ideru* 1, deru 2（出）",与那覇,idi
 "ideru* 1, deru 2（出）",渡久地,izin
 inisie（古）,岩手,insye
-inu（往）,首里,nzi A（动词 icun（行）的连用形，?< *in=i=te，一说 *ig=i < *ik=i)
+inu（去）,首里,nzi A（动词 icun（行）的连用形，?< *in=i=te，一说 *ig=i < *ik=i)
 izumi（泉）,香川県三豊郡,iizomi
 izumi（泉）,瀬戸内海,demi
 izumi（泉）,大和浜,"izumi, izungo（~川）"
@@ -10303,59 +10315,59 @@ isakau（叱）,富山県,esakau
 isakau（叱）,鹿児島,isako
 isameru（諫）,伊江島,isamiyun
 isameru（諫）,今帰仁,isaamin (isaamir-) B
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",小野津,"1 citsubi, citsubɪ"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",志戸桶,1 kicubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",阿伝,1 cicubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",湾,1 cucubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",荒木,1 tsutsubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",名瀬,1 kibi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",大和浜,1 kyuubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",井之川,1 kyuubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",湯湾,1 kyuubii
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",古仁屋,1 kyup
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",与路,1 kyup
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",浅間,"1 kyuubï, kyuubi"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",亀津,1 kyubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",沖永良部国頭,1 cubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",瀬利覚,1 kiibi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",田皆,1 kikibi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",茶花,1 kiQkibi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",麦屋東区,"1 kikibi, kicubi"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",古琉球汉语对音,1 乞角必 乞各必
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",おもろ,1 kikiobi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",混効験集,1 kikibi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",今帰仁,1 hicuubi B
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",瀬底,1 hicuubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",金武,1 sicubi C
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",池間,"2 sukuu, su̥kuu"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",池間西原,2 su̥kuu B
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",佐和田,2 su̥kubï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",長浜,"2 sukubï, su̥kubï"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",国仲,2 su̞ku̞bï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",仲地,"2 sukubïï, su̥kubïï"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",大神,3 supukï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",狩俣,3 sïpugï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",島尻,3 sapugï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",平良,"3 supïgï, supugï, sïpugï"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",久松,3 spgu
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",与那覇,3 sïpugï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",皆愛,3 sïpugï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",砂川,3 sïpugï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",宮古新城,3 sïpugï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",友利,3 sïpuzï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",多良間,2 syukubï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",仲筋,3 syupugï C
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",水納,3 supugi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",川平,"2 sukufu, sïku̥fu, sïkubu"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",小浜,4 pïkun
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",西表古見,4 pïkun
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",西表祖納,2 sikubi
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",竹富,"4 fukubi, hikubi, hiQkubi BC, hikubẽẽ BC"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",黒島,"4 pukubi, fukubi"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",鳩間,4 fukubi BC
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",波照間,"2 su̥kubi, sukubï, sïkuubi"
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",八重山新城下地,4 pïkuzï
-"kikobi* 1, sokobi* 2, sopogi* 3, hukobi* 4（帯）",与那国祖納,4 t'un A
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",小野津,"1 citsubi, citsubɪ"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",志戸桶,1 kicubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",阿伝,1 cicubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",湾,1 cucubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",荒木,1 tsutsubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",名瀬,1 kibi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",大和浜,1 kyuubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",井之川,1 kyuubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",湯湾,1 kyuubii
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",古仁屋,1 kyup
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",与路,1 kyup
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",浅間,"1 kyuubï, kyuubi"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",亀津,1 kyubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",沖永良部国頭,1 cubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",瀬利覚,1 kiibi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",田皆,1 kikibi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",茶花,1 kiQkibi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",麦屋東区,"1 kikibi, kicubi"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",古琉球汉语对音,1 乞角必 乞各必
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",おもろ,1 kikiobi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",混効験集,1 kikibi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",今帰仁,1 hicuubi B
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",瀬底,1 hicuubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",金武,1 sicubi C
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",池間,"2 sukuu, su̥kuu"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",池間西原,2 su̥kuu B
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",佐和田,2 su̥kubï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",長浜,"2 sukubï, su̥kubï"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",国仲,2 su̞ku̞bï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",仲地,"2 sukubïï, su̥kubïï"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",大神,2 supukï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",狩俣,2 sïpugï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",島尻,2 sapugï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",平良,"2 supugï, supïgï, sïpugï"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",久松,2 spgu
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",与那覇,2 sïpugï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",皆愛,2 sïpugï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",砂川,2 sïpugï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",宮古新城,2 sïpugï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",友利,2 sïpuzï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",多良間,2 syukubï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",仲筋,2 syupugï C
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",水納,2 supugi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",川平,"2 sukufu, sïku̥fu, sïkubu"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",小浜,3 pïkun
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",西表古見,3 pïkun
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",西表祖納,2 sikubi
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",竹富,"3 hikubi, hiQkubi BC, hikubẽẽ BC (*-gama?), 5 fukubi"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",黒島,"3 pukubi, fukubi"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",鳩間,3 fukubi BC
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",波照間,"2 su̥kubi, sukubï, sïkuubi"
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",八重山新城下地,3 pïkuzï
+"kikiobi* 1, siokobi* 2, hiokobi* 3（帯）",与那国祖納,3 t'un A
 itohukobi*,竹富,itsufukubi
 itohukobi*,鳩間,"itsafukubi, itsufukubi"
 ito（糸）,弘前,edo
@@ -10847,7 +10859,7 @@ nemare-*,今帰仁,nimaarin
 nemare-*,麦屋東区,nimaryun (nimari-)
 itare-*,喜界,itariyui（游荡）
 itare-*,首里,itariyun (itarir-) A
-itaru（至）,石垣,itarun（借词？）
+itaru（至）,石垣,itarun
 i（井）,古琉球汉语对音,亦 依（借词）
 ide（井手）,熊本,ize
 ide（井手）,鳥取,ede
@@ -10889,6 +10901,9 @@ iga（毬）,福井県大野市上打波,eŋa
 "igi 1, ige 2（棘）",大分県,ige
 "igi 1, ige 2（棘）",宮崎県,ige
 "igi 1, ige 2（棘）",鹿児島県,ige
+"igi 1, ige 2（棘）",島根県石見,igi
+"igi 1, ige 2（棘）",山口県,igi
+"igi 1, ige 2（棘）",山口県大島,igi
 "igi 1, ige 2（棘）",喜界,"inii, nii"
 "igi 1, ige 2（棘）",志戸桶,niinii
 "igi 1, ige 2（棘）",大和浜,"nyangï, nigi"
@@ -11045,14 +11060,14 @@ itadaku（戴）,三重県伊賀,zaako
 itadaku（戴）,三重県阿山郡,daako
 itadaku（戴）,香川県,"ita, itaa"
 itadaku（戴）,香川県高松市,itai
-itadaku（戴）,大和浜,iθadakyoori（借词）
-itadaku（戴）,石垣,itadagasïn（借词？）
+itadaku（戴）,大和浜,iθadakyoori
 itadaku（戴）,岐阜,"unadaku, inadaku"
 itadaku（戴）,飛騨,inadaku
 itadaku（戴）,静岡,inadaku
 itadaku（戴）,愛知,inadaku
 itadaku（戴）,南知多,inadaku
 itadaku（戴）,新潟県中頸城郡,inadaku
+itadakas-*,石垣,itadagasïn
 ibiru,秋田県,enbiru
 ibikuru,高知県幡多郡,ibikuru
 ibiru,鹿児島県岡児ヶ水,ibiQ
@@ -11087,11 +11102,11 @@ ibo（疣）,富山県,ebo
 ibo（疣）,伊賀,ebo
 ibo（疣）,島根県仁多郡,ebo
 ibo（疣）,福井県大野市上打波,ebo
-"ie* 1, iezima* 2（伊江島）",おもろ,1 iwe
-"ie* 1, iezima* 2（伊江島）",伊江島,2 iizima
-"ie* 1, iezima* 2（伊江島）",首里,2 iizima B
-"ie* 1, iezima* 2（伊江島）",今帰仁,"1 ii, 2 iizimaa"
-"ie* 1, iezima* 2（伊江島）",伊平屋,2 iizimaa
+ie*（伊江）,おもろ,iwe
+ie*（伊江）,伊江島,iizima（~島）
+ie*（伊江）,首里,iizima B（~島）
+ie*（伊江）,今帰仁,"ii, iizimaa（~島）"
+ie*（伊江）,伊平屋,iizimaa（~島）
 igiru,長崎市,igiru（用锥子打孔）
 igiru,熊本県,igiru（用锥子打孔）
 igiru,佐賀県,igiru（挖洞）
@@ -11180,6 +11195,9 @@ ika（烏賊）,鳥取,eka
 ika（烏賊）,柳川,ikago
 ika（烏賊）,八丈島末吉,"ika, ikame"
 ika（烏賊）,八丈島三根,"ika, ikame"
+ika（烏賊）,滋賀県栗太郡,iika
+ika（烏賊）,京都府,iika
+ika（烏賊）,奈良県,iika
 ika（烏賊）,志戸桶,ika
 ika（烏賊）,大浦,ika
 ika（烏賊）,長浜,ika
@@ -11339,7 +11357,7 @@ iruka（海豚）,秋田,yuruga
 iruka（海豚）,八丈大賀郷,irukame
 iruka（海豚）,肝属内之浦,yuika
 iruka（海豚）,奈良田,yulika
-iruka（海豚）,田皆,iruka
+iruka（海豚）,田皆,iruka（借词）
 "iku 1, yuku 2, ikiru 3（行）",おもろ,"ik-, ikiyoi"
 "iku 1, yuku 2, ikiru 3（行）",志戸桶,"ikyui, ikyun"
 "iku 1, yuku 2, ikiru 3（行）",名瀬,ikyun
@@ -11611,15 +11629,6 @@ irokasu,熊本県芦北郡,irokasu
 irokasu,熊本県八代郡,irokasu
 irokasu,大分県中部,irokasu
 irokasu,島根県石見,urakasu
-iroku（燥）,筑紫,iroku
-iroku（燥）,熊本県,iroku
-iroku（燥）,大分県,iroku
-iroku（燥）,久留米,irokuru
-iroku（燥）,熊本県玉名郡,irokuru
-iroku（燥）,島根県石見,iraku
-iroku（燥）,山口県,iraku
-iroku（燥）,京都府竹野郡,iraraku
-iroku（燥）,島根県美濃郡,iragiru
 i（猪）,首里,yii A
 i（猪）,平良,bïï
 i（猪）,石垣,bï
@@ -11781,9 +11790,9 @@ izureta*（何達）,皆愛,nzita
 izureta*（何達）,砂川,nzitaa
 iru（沃）,宮古,i
 ikake-*,宮古,ikyake-
-ikaire-*,伊江島,iQkeeriyun
-ikaire-*,今帰仁,iQkeerin
-ikaire-*,首里,iikeeriyun (iikeerir-) B
+ikoere-*,伊江島,iQkeeriyun
+ikoere-*,今帰仁,iQkeerin
+ikoere-*,首里,iikeeriyun (iikeerir-) B
 igane*（遺言）,伊江島,izyani
 igane*（遺言）,首里,qnzyani B
 igane*（遺言）,麦屋東区,qyeezyani
@@ -11915,27 +11924,17 @@ i（藺）,福井県大野市上打波,ii
 i（藺）,麦屋東区,bii
 i（藺）,竹富,bii BC
 i（藺）,首里,yii B
-i（藺）,与那国,binŋu C
-i（藺）,金武,biigu C
 i（藺）,今帰仁,bii
 i（藺）,石垣,bïï
-iisa*（唖）,喜界,yuusa
-iisa*（唖）,奄美大島,yuusya
-iisa*（唖）,今帰仁,yuusa
-iisa*（唖）,平良,"ïsa, ïïsa"
-iisa*（唖）,伊良部,"ïïsa, nnsa"
-iisa*（唖）,水納,iisa
-iisa*（唖）,皆愛,ïïsa
-iisa*（唖）,砂川,ïïsa
-iisa*（唖）,池間西原,iisa
-iisi（唖）,筑後,iisi
-iisi（唖）,福岡県久留米市,iisi
-iisi（唖）,福岡県三井郡,iisi
-iisi（唖）,佐賀県,iisi
-iisi（唖）,佐賀県三養基郡,iisi
-iisi（唖）,佐賀県藤津郡,iisi
-iisi（唖）,長崎県,iisi
-iisi（唖）,大分県,iisi
+"iusa* 1, iisa* 2（唖）",喜界,1 yuusa
+"iusa* 1, iisa* 2（唖）",奄美大島,1 yuusya
+"iusa* 1, iisa* 2（唖）",今帰仁,1 yuusa
+"iusa* 1, iisa* 2（唖）",平良,"2 ïsa, ïïsa"
+"iusa* 1, iisa* 2（唖）",伊良部,"2 ïïsa, nnsa"
+"iusa* 1, iisa* 2（唖）",水納,2 iisa
+"iusa* 1, iisa* 2（唖）",皆愛,2 ïïsa
+"iusa* 1, iisa* 2（唖）",砂川,2 ïïsa
+"iusa* 1, iisa* 2（唖）",池間西原,2 iisa
 ikema*（池間）,首里,icima B
 ikema*（池間）,伊良部,ikima
 ikema*（池間）,与那覇,ikima
@@ -11945,27 +11944,22 @@ ikema*（池間）,水納,"ikima, ikimazïma（~島）"
 "ikaruga 1, ikaru 2（斑鳩）",鳥取,ikarugo
 "ikaruga 1, ikaru 2（斑鳩）",島根,ikarugo
 "ikaruga 1, ikaru 2（斑鳩）",筑前,ikarugo
-"ikaruga 1, ikaru 2（斑鳩）",周防,ikaru
-"ikaruga 1, ikaru 2（斑鳩）",石見,ikaru
+"ikaruga 1, ikaru 2（斑鳩）",周防,"ikarugo, ikaru"
+"ikaruga 1, ikaru 2（斑鳩）",石見,"ikarugo, ikaru"
+"ikaruga 1, ikaru 2（斑鳩）",島根県鹿足郡,ikarugo
+"ikaruga 1, ikaru 2（斑鳩）",那賀郡,ikarugo
+"ikaruga 1, ikaru 2（斑鳩）",山口県,ikarugo
+"ikaruga 1, ikaru 2（斑鳩）",愛知県東加茂郡,ikaruko
+"ikaruga 1, ikaru 2（斑鳩）",岐阜県,ikarako
 ikas-*（行）,水納,ikasï
 ikas-*（行）,西表祖納,ngasu
 ikiawas-*,石垣,ikaasïn
 ikiawas-*,首里,icaasyun (icaas-) A
 ikiawas-*,麦屋東区,icoosyun
-iheya*（伊平屋）,伊江島,"iQtya, itya"
-iheya*（伊平屋）,今帰仁,iQpyaa
-iheya*（伊平屋）,おもろ,wefiya
-iheya*（伊平屋）,首里,ihya B
-irabu*（伊良部）,首里,irabu B
-irabu*（伊良部）,古琉球朝鲜语对音,伊羅夫是麼
-irabu*（伊良部）,伊良部,irav
-irabu*（伊良部）,狩俣,irau
-irabu*（伊良部）,水納,"irau, irauzïma（~島）"
-irabu*（伊良部）,与那覇,irav
-irabu*（伊良部）,皆愛,"irav, iravzïma（~島）"
-irabu*（伊良部）,砂川,"irav, iravzïma（~島）"
-irabu*（伊良部）,来間,irav
-irabu*（伊良部）,池間西原,irau
+ehiya*（伊平屋）,伊江島,"iQtya, itya"
+ehiya*（伊平屋）,今帰仁,iQpyaa
+ehiya*（伊平屋）,おもろ,wefiya
+ehiya*（伊平屋）,首里,ihya B
 iras-*（入）,伊良部,irasi
 irezumi（入墨）,肝属内之浦,irezun
 irezumi（入墨）,福井県大野市上打波,erezumi
@@ -12107,7 +12101,7 @@ igisu（海髪）,香川県,igesu
 igisu（海髪）,兵庫県加古郡,igesu
 igisu（海髪）,新潟県佐渡,igo
 igisu（海髪）,石垣,iisï
-igisu（海髪）,竹富,"iisi, iisyẽẽ BC"
+igisu（海髪）,竹富,"iisi, iisyẽẽ BC (*-gama)"
 igisu（海髪）,鳩間,iisi
 igan*（感心）,与那覇,"igyan, igyam"
 igan*（感心）,伊良部,igan
@@ -12208,31 +12202,6 @@ itabo*,首里,icabu B
 itabo*,小浜,itabu
 itabo*,鳩間,itabu
 itabo*,波照間,itagu
-isato*（蟷螂）,混効験集,isiyato
-isato*（蟷螂）,塩道,iQsyatuu
-isato*（蟷螂）,阿伝,isaatuu
-isato*（蟷螂）,小野津,iQsatuu
-isato*（蟷螂）,奄美,"syaatoo, isyatoma, isyatomai, isyatoban, iQsyatoban, iisyatoo"
-isato*（蟷螂）,大和浜,"aQsyato, aisyato"
-isato*（蟷螂）,徳之島,"iQsato.nyau, iQsyarumai"
-isato*（蟷螂）,浅間,keesyatobai
-isato*（蟷螂）,沖永良部,isyatu
-isato*（蟷螂）,伊江島,syaatu
-isato*（蟷螂）,国頭郡,maamiisaatuu
-isato*（蟷螂）,今帰仁,"isatuu, isatuumee"
-isato*（蟷螂）,具志堅,saatuu
-isato*（蟷螂）,奥,saaruugee
-isato*（蟷螂）,阿嘉,isyatuu
-isato*（蟷螂）,首里,isatuu
-isato*（蟷螂）,読谷,isatuu
-isato*（蟷螂）,久米,"isatuu, aasaatuu, asaunbee"
-isato*（蟷螂）,宮古,saaru
-isato*（蟷螂）,石垣,sïsanturasyaa
-isato*（蟷螂）,久松,satuu
-isato*（蟷螂）,沖永良部国頭,"isyatu, isyatuu"
-isato*（蟷螂）,与那国祖納,"isat'umai B, saaru"
-isato*（蟷螂）,上平川,isyatu
-isato*（蟷螂）,田皆,"isyatu, syuQtui"
 ikada（筏）,和歌山県,"ikaza, ikanda"
 ikada（筏）,埼玉,ekada
 ikada（筏）,千葉,eŋata
@@ -12306,13 +12275,25 @@ eko*（木斛）,金武,iiku C
 eko*（木斛）,首里,iiku B
 eko*（木斛）,今帰仁,iQku
 eko*（木斛）,麦屋東区,iku
-izo*（木斛）,石垣,iizyoo
-izo*（木斛）,大浜,"iizyoo, iizyookii（~木）"
-igo*（藺草）,大和浜,bigoi
-igo*（藺草）,伊江島,"diigu, biigu（借词）"
-igo*（藺草）,今帰仁,bingu
-igo*（藺草）,伊良部,"bigu, bïgu"
-igo*（藺草）,麦屋東区,biigu
+"bigo 1, bingo 2（備後）",大分県一部,2 bingo
+"bigo 1, bingo 2（備後）",宮崎県一部,2 bingo
+"bigo 1, bingo 2（備後）",鹿児島県一部,1 bigo
+"bigo 1, bingo 2（備後）",奄美大島,1 bigo
+"bigo 1, bingo 2（備後）",徳之島,2 bingu
+"bigo 1, bingo 2（備後）",与論,1 biigu
+"bigo 1, bingo 2（備後）",国頭郡,1 biigu
+"bigo 1, bingo 2（備後）",中頭郡,1 biigu
+"bigo 1, bingo 2（備後）",伊江島,"1 diigu, biigu（借词）"
+"bigo 1, bingo 2（備後）",今帰仁,2 bingu
+"bigo 1, bingo 2（備後）",伊良部,"1 bigu, bïgu"
+"bigo 1, bingo 2（備後）",麦屋東区,1 biigu
+"bigo 1, bingo 2（備後）",与那国,2 binŋu C
+"bigo 1, bingo 2（備後）",金武,1 biigu C
+"bigoi 1, bingoi 2（備後藺）",山形県一部,2 bingoi
+"bigoi 1, bingoi 2（備後藺）",静岡県一部,2 bingoi
+"bigoi 1, bingoi 2（備後藺）",三重県,2 bingoi
+"bigoi 1, bingoi 2（備後藺）",大和浜,1 bigoi
+"bigoi 1, bingoi 2（備後藺）",沖永良部,1 bigui
 ekuobe*（幾）,石垣,"ikoobi, ikooba"
 ekuobe*（幾）,波照間,uubi
 ekuobe*（幾）,西表祖納,yoobe
@@ -12321,13 +12302,20 @@ ekuobe*（幾）,小浜,ikubi
 "iwaruzi 1, iwarazi 2（家主）",京都,yuwarazi
 inabei*（砕米）,首里,qnnabi B
 inabei*（砕米）,今帰仁,qnaabee
-"inetuki 1, inatuki 2（稲舂）",波照間,inasi̥ki
+"inetuki 1, inatuki 2（稲舂）",平良,mnatsïkï
+"inetuki 1, inatuki 2（稲舂）",長浜,nnazïtsï
+"inetuki 1, inatuki 2（稲舂）",池間,nnazïtsï
+"inetuki 1, inatuki 2（稲舂）",大神,nakïkï
+"inetuki 1, inatuki 2（稲舂）",石垣,inatisïkï
+"inetuki 1, inatuki 2（稲舂）",竹富,inahiki
+"inetuki 1, inatuki 2（稲舂）",小浜,inankïsï
+"inetuki 1, inatuki 2（稲舂）",鳩間,inasiki
+"inetuki 1, inatuki 2（稲舂）",波照間,"inasuki, inasïkï, inasi̥ki"
 "inetuki 1, inatuki 2（稲舂）",川平,inatsï̥kï
 "inetuki 1, inatuki 2（稲舂）",砂川,nnatsï̥kï
 "inetuki 1, inatuki 2（稲舂）",水納,nnatsïki
 "inetuki 1, inatuki 2（稲舂）",久松,nnatsuku
 "inetuki 1, inatuki 2（稲舂）",伊良部,mnatsïtsï
-"inetuki 1, inatuki 2（稲舂）",石垣,inatsïkï
 "inetuki 1, inatuki 2（稲舂）",西表古見,inatsï̥ki
 irana*（鎌）,混効験集,irana
 irana*（鎌）,島尻郡,"inra, inda"
@@ -12360,10 +12348,10 @@ irana*（鎌）,久貝,Qzara
 irana*（鎌）,宮古上地,ïQzara
 irana*（鎌）,来間,Qzara
 irana*（鎌）,保良,Qzara
-isoo-*（嬉）,伊江島,iisya
-isoo-*（嬉）,麦屋東区,isyoosyan
-isoo-*（嬉）,今帰仁,"isoosen, soosen"
-isoo-*（嬉）,宮古,isau-（古歌谣；借词？）
+isao-*（嬉）,伊江島,iisya
+isao-*（嬉）,麦屋東区,isyoosyan
+isao-*（嬉）,今帰仁,"isoosen, soosen"
+isao-*（嬉）,宮古,isau-（古歌谣；借词？）
 iroku（乾）,筑紫,iroku
 iroku（乾）,熊本県,iroku
 iroku（乾）,大分県,iroku
@@ -12374,9 +12362,12 @@ iroku（乾）,山口県,iraku
 iroku（乾）,京都府竹野郡,iraraku（也表示孩子们欢闹）
 iroku（乾）,島根県美濃郡,iragiru
 itabi（木蓮子）,竹富,itǝbi BC（借词？）
-izu*（伊集）,首里,"izyu B（书面）, qnzyu B（口语）"
-izu*（伊集）,西表古見,iizyoo
-izu*（伊集）,金武,iizyuu B
+izo*（伊集）,首里,"izyu B（书面）, qnzyu B（口语）"
+izo*（伊集）,金武,iizyuu B
+izo*（伊集）,麦屋東区,iizyuu
+izoa*（木斛）,西表古見,iizyoo（木荷？）
+izoa*（木斛）,石垣,iizyoo
+izoa*（木斛）,大浜,"iizyoo, iizyookii（~木）"
 igomo*（銛）,与那国祖納,igun A（也表示枪）
 igomo*（銛）,水納,igun（枪）
 igomo*（銛）,金武,uzyumu C
@@ -13453,37 +13444,37 @@ okoru（起）,船浮,ukuru
 okoru（起）,久松,ukuz
 okoru（起）,波照間,okorun
 okoru（起）,水納,ukui
-okosu（起）,伊賀,ikosu
-okosu（起）,京言葉,ikosu
-okosu（起）,神戸,ikosu
-okosu（起）,播磨,ikosu
-okosu（起）,和歌山,ikosu
-okosu（起）,徳島,ikosu
-okosu（起）,愛媛周桑,ikosu
-okosu（起）,広島,ikosu
-okosu（起）,鹿児島,okohi̥
-okosu（起）,千葉,hokosu
-okosu（起）,岩手,yokosu
-okosu（起）,福井県大野市上打波,ogosu
-okosu（起）,奈良田,okoθu
-okosu（起）,麦屋東区,"ukusyun, uusyun"
-okosu（起）,古沖縄,okosu
-okosu（起）,伊江島,ufusyun
-okosu（起）,今帰仁,"fukusun B, fukuusun B, fuusun B"
-okosu（起）,首里,ukusyun (ukus-) B
-okosu（起）,伊良部,ukasï
-okosu（起）,石垣,"ukusïn, ukasïn"
-okosu（起）,与那国,ugun
-okosu（起）,久松,ukas
-okosu（起）,金武,ukusun C
-okosu（起）,沖永良部国頭,uusyun
-okosu（起）,伊平屋,ukusun A
-okosu（起）,波照間,ugasun
-okosu（起）,田名,ukusun
-okosu（起）,水納,ukusï
-okosu（起）,田皆,uusin
-okosu（起）,渡久地,ukusun
-okosu（起）,与那覇,ukusï
+"okosu 1, okas-* 2（起）",伊賀,ikosu
+"okosu 1, okas-* 2（起）",京言葉,ikosu
+"okosu 1, okas-* 2（起）",神戸,ikosu
+"okosu 1, okas-* 2（起）",播磨,ikosu
+"okosu 1, okas-* 2（起）",和歌山,ikosu
+"okosu 1, okas-* 2（起）",徳島,ikosu
+"okosu 1, okas-* 2（起）",愛媛周桑,ikosu
+"okosu 1, okas-* 2（起）",広島,ikosu
+"okosu 1, okas-* 2（起）",鹿児島,okohi̥
+"okosu 1, okas-* 2（起）",千葉,hokosu
+"okosu 1, okas-* 2（起）",岩手,yokosu
+"okosu 1, okas-* 2（起）",福井県大野市上打波,ogosu
+"okosu 1, okas-* 2（起）",奈良田,okoθu
+"okosu 1, okas-* 2（起）",麦屋東区,"1 ukusyun, uusyun"
+"okosu 1, okas-* 2（起）",古沖縄,1 okosu
+"okosu 1, okas-* 2（起）",伊江島,1 ufusyun
+"okosu 1, okas-* 2（起）",今帰仁,"1 fukusun B, fukuusun B, fuusun B"
+"okosu 1, okas-* 2（起）",首里,1 ukusyun (ukus-) B
+"okosu 1, okas-* 2（起）",伊良部,2 ukasï
+"okosu 1, okas-* 2（起）",石垣,"1 ukusïn, 2 ukasïn"
+"okosu 1, okas-* 2（起）",与那国,1 ugun
+"okosu 1, okas-* 2（起）",久松,2 ukas
+"okosu 1, okas-* 2（起）",金武,1 ukusun C
+"okosu 1, okas-* 2（起）",沖永良部国頭,1 uusyun
+"okosu 1, okas-* 2（起）",伊平屋,1 ukusun A
+"okosu 1, okas-* 2（起）",波照間,2 ugasun
+"okosu 1, okas-* 2（起）",田名,1 ukusun
+"okosu 1, okas-* 2（起）",水納,1 ukusï
+"okosu 1, okas-* 2（起）",田皆,1 uusin
+"okosu 1, okas-* 2（起）",渡久地,1 ukusun
+"okosu 1, okas-* 2（起）",与那覇,1 ukusï
 oku（置）,鹿児島,"oQ, weku"
 oku（置）,福井県大野市上打波,ogu
 oku（置）,甑島里,eku
@@ -14072,67 +14063,76 @@ onari*（姉妹）,宮良,bunarï
 "onanoya* 1, onaya* 2（母）",志戸桶,1 wunanuya
 "onanoya* 1, onaya* 2（母）",西表祖納,2 bunya
 "omo 1, mo 2, ome 3（面）",混効験集,omo（借词）
-omosiroi（面白）,岩手,"umuQsye, omosuree, omose, omoQsyoe, omoQtæ, omoQcee, mosire, momosiree, omosye, omosyee, omosyoi, omosire, omosee, omoQsie, omoQse, omoQsee"
-omosiroi（面白）,鳥取,"oQmosiroi, omosyo, omosireQ, omoQsyo, omosire, omosiree, omosee, omoQsie, omoQse, omoQsee, omoQcoi"
-omosiroi（面白）,和歌山県,"ohosiyai, omosyai, omosirai"
-omosiroi（面白）,福島,"omosii, omosyee, omosyai, omoci, omoQsee"
-omosiroi（面白）,富山県,"omosii, omosui, onmosiroi"
-omosiroi（面白）,富山砺波,omosii
-omosiroi（面白）,信州上田,"omosii, omosin"
-omosiroi（面白）,愛知,omosii
-omosiroi（面白）,茨城,"omosiu, omoQsei"
-omosiroi（面白）,秋田,"omosye, omosire"
-omosiroi（面白）,山形,"omosye, omosyai, omoQsyoi, mosie, mose"
-omosiroi（面白）,佐賀,omosika
-omosiroi（面白）,栃木,omosisee
-omosiroi（面白）,鹿児島,"omohi̥ci, omohi̥te, omosiri, omoQsi"
-omosiroi（面白）,信州,omoside
-omosiroi（面白）,岐阜,omosyoi
-omosiroi（面白）,飛騨,omosyoi
-omosiroi（面白）,讚岐,"omosyai, omosyoi, omoQsyai, omoQsyoi, omoQcoi, omoroi"
-omosiroi（面白）,伊賀,"omosirai, omoroi"
-omosiroi（面白）,紀州,"omosirai, omoroi"
-omosiroi（面白）,仙台,"omosiree, omoQsie, omoQsyee, omoQsyoi"
-omosiroi（面白）,埼玉,omosiree
-omosiroi（面白）,NHK（神奈川）,omosiree
-omosiroi（面白）,福井,"omoQsai, omoQsyei, omoQsyai, omoQsyoi"
-omosiroi（面白）,淡路,omoQsyoi
-omosiroi（面白）,播磨,"omoQsyoi, omoQsoi, omoQroi, omoroi"
-omosiroi（面白）,徳島,omoQsyoi
-omosiroi（面白）,島根,"omosire, omosiree, omoQse, omoQsee, omoQsoi"
-omosiroi（面白）,東京,omohiroi
-omosiroi（面白）,神戸,omoroi
-omosiroi（面白）,京言葉,omoroi
-omosiroi（面白）,壱岐,"omoroka, omorosika"
-omosiroi（面白）,青森,mosiroi
-omosiroi（面白）,津軽,mosiroi
-omosiroi（面白）,肝属内之浦,omohi̥te
-omosiroi（面白）,石川県河原山,omoQsyooi
-omosiroi（面白）,奈良田,omosiloi
-omosiroi（面白）,甑島里,omosiroka
-omosiroi（面白）,福井県大野市上打波,omosyoi
-omosiroi（面白）,大和浜,omomsirusari
-omosiroi（面白）,今帰仁,"umusiruusen, umusen B"
-omosiroi（面白）,首里,"umusirusan B, umuQsan B"
-omosiroi（面白）,平良,umuQsikaï
-omosiroi（面白）,池間,umuQsukai
-omosiroi（面白）,伊良部,umuQsikam
-omosiroi（面白）,長浜,umuQsikal
-omosiroi（面白）,多良間,umuQsisyaal
-omosiroi（面白）,石垣,umuQsan
-omosiroi（面白）,鳩間,umuQsan
-omosiroi（面白）,小浜,umuQsaan
-omosiroi（面白）,波照間,"muQsahan, muQsahaan"
-omosiroi（面白）,白保,muQsahan
-omosiroi（面白）,久松,"musi, musimunu"
-omosiroi（面白）,伊平屋,unmusan A?
-omosiroi（面白）,川平,umusaa
-omosiroi（面白）,田名,ummusan
-omosiroi（面白）,水納,umuQsyadu ai
-omosiroi（面白）,与那国祖納,umuts'an C
-omosiroi（面白）,与那覇,umuQsi
-omosiroi（面白）,西表祖納,muQsai
-omosiroi（面白）,西表古見,umuQsan
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",岩手,"umuQsye, omosuree, omose, omoQsyoe, omoQtæ, omoQcee, mosire, momosiree, omosye, omosyee, omosyoi, omosire, omosee, omoQsie, omoQse, omoQsee"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",鳥取,"oQmosiroi, omosyo, omosireQ, omoQsyo, omosire, omosiree, omosee, omoQsie, omoQse, omoQsee, omoQcoi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",和歌山県,"ohosiyai, omosyai, omosirai, omoroi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",福島,"omosii, omosyee, omosyai, omoci, omoQsee"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",富山県,"omosii, omosui, onmosiroi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",富山砺波,omosii
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",信州上田,"omosii, omosin"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",愛知,omosii
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",茨城,"omosiu, omoQsei"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",秋田,"omosye, omosire"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",山形,"omosye, omosyai, omoQsyoi, mosie, mose"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",佐賀,omosika
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",栃木,omosisee
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",鹿児島,"omohi̥ci, omohi̥te, omosiri, omoQsi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",信州,omoside
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",岐阜,omosyoi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",飛騨,omosyoi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",讚岐,"omosyai, omosyoi, omoQsyai, omoQsyoi, omoQcoi, omoroi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",伊賀,"omosirai, omoroi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",紀州,"omosirai, omoroi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",仙台,"omosiree, omoQsie, omoQsyee, omoQsyoi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",埼玉,omosiree
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",NHK（神奈川）,omosiree
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",福井,"omoQsai, omoQsyei, omoQsyai, omoQsyoi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",淡路,omoQsyoi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",播磨,"omoQsyoi, omoQsoi, omoQroi, omoroi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",徳島,omoQsyoi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",島根,"omosire, omosiree, omoQse, omoQsee, omoQsoi"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",東京,omohiroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",神戸,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",壱岐,"omoroi, omoroka, omorosika"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",青森,mosiroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",津軽,mosiroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",肝属内之浦,omohi̥te
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",石川県河原山,omoQsyooi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",奈良田,omosiloi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",甑島里,omosiroka
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",福井県大野市上打波,omosyoi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",三重県名張市,omoroi（轻微卑语）
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",滋賀県,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",京都府,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",大阪府,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",兵庫県,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",奈良県西部,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",岡山県浅口郡,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",広島県芦品郡,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",香川県,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",愛媛県,omoroi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",大和浜,1 omosirusari
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",今帰仁,"1 umusiruusen, 3 umusen B"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",首里,"1 umusirusan B, 3 umuQsan B"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",平良,2 umuQsikaï
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",池間,1 umuQsukai
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",伊良部,2 umuQsikam
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",長浜,2 umuQsikal
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",多良間,2 umuQsisyaal
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",石垣,3 umuQsan
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",鳩間,3 umuQsan
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",小浜,3 umuQsaan
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",波照間,"3 muQsahan, muQsahaan"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",白保,3 muQsahan
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",久松,"3 musi, musimunu"
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",伊平屋,3 unmusan A?
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",川平,3 umusaa
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",田名,3 ummusan
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",水納,2 umuQsyadu ai
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",与那国祖納,3 umuts'an C
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",与那覇,2 umuQsi
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",西表祖納,3 muQsai
+"omosiroi 1, omosire-* 2, omosi-* 3（面白）",西表古見,3 umuQsan
 omote（表）,古琉球汉语对音,惡莫的
 omote（表）,大和浜,omoθë
 omote（表）,浅間,omotïï B
@@ -14176,13 +14176,13 @@ omote（表）,田皆,umuti
 omote（表）,渡久地,umuti
 omote（表）,西表祖納,umuti
 omote（表）,西表古見,umudi
-obae-*（危）,宮古,ubai-
+obiyae-*（危）,宮古,ubai-
 uwa-*（危）,麦屋東区,qwaasyan
 uwa-*（危）,上平川,oosya
 uwa-*（危）,砂川,vaakav
-obae-*（驚）,奈良田,obeelu
-oburae-*（怖）,船浮,ubau
-oburae-*（怖）,石垣,"ubairun, ubain"
+obiyae-*（怖）,船浮,ubau
+obiyae-*（怖）,石垣,"ubairun, ubain"
+obieru（怯）,奈良田,obeelu（惊讶）
 obieru（怯）,島根,"obiiru, obeeru, oberu, oQberu"
 obieru（怯）,鳥取,"obireru, oberu"
 obieru（怯）,新潟県西頸城郡,oberu
@@ -14228,12 +14228,12 @@ obiyakasu（脅）,香川県,obukasu
 obiyakasu（脅）,鳥取県東伯郡,obakasu
 obiyakasu（脅）,島根県能義郡,obakasu
 obiyakasu（脅）,島根県八束郡,oQbakasu
-obuyas-*（怯）,伊良部,uQvasï
-obuyas-*（怯）,水納,uQvasï
-obuyas-*（怯）,与那覇,iQvasï
-obuyas-*（怯）,皆愛,iQvasï
-obuyas-*（怯）,池間西原,"iQvasu, yuQvasu"
-obuyas-*（怯）,大浜,ubaasun
+obiyas-*（怯）,伊良部,uQvasï
+obiyas-*（怯）,水納,uQvasï
+obiyas-*（怯）,与那覇,iQvasï
+obiyas-*（怯）,皆愛,iQvasï
+obiyas-*（怯）,池間西原,"iQvasu, yuQvasu"
+obiyas-*（怯）,大浜,ubaasun
 oiru（老）,麦屋東区,uiyun
 oiru（老）,今帰仁,uirun B
 oiru（老）,首里,wiiyun (wiir-) B
@@ -14731,30 +14731,30 @@ odorokasu（驚）,伊良部,udurukasï
 odorokasu（驚）,与那国祖納,udurugan (udurugas-) B
 odorokasu（驚）,水納,udurukasï
 odorokasu（驚）,混効験集,otorokasu
-odoroku（驚）,和歌山県,ozoroku
-odoroku（驚）,信州上田,ororoku
-odoroku（驚）,麦屋東区,udurukyun
-odoroku（驚）,古沖縄,odoroku
-odoroku（驚）,今帰仁,udurucun
-odoroku（驚）,首里,udurucun (uduruk-) B
-odoroku（驚）,伊良部,udurufu
-odoroku（驚）,石垣,udurugun
-odoroku（驚）,竹富,"udurai, udurǝkun"
-odoroku（驚）,上原,udarakun
-odoroku（驚）,鳩間,udarakun
-odoroku（驚）,西表,udarakun
-odoroku（驚）,黒島,udurakun
-odoroku（驚）,久松,udurukz
-odoroku（驚）,沖永良部国頭,udurucun
-odoroku（驚）,伊平屋,udurucun B
-odoroku（驚）,波照間,udurugun
-odoroku（驚）,田名,udurucun
-odoroku（驚）,与那国祖納,udurugun (udurug-) B
-odoroku（驚）,渡久地,ururukun
-odoroku（驚）,田皆,udurukin
-odoroku（驚）,与那覇,udurukï
-odoroku（驚）,水納,"uduruki, udurukigama（心臓）| odoroki（名词）：uduruki, udurukigama（心臓）"
-odoroku（驚）,西表古見,uduruki | odoroki（名词）：uduruki
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",和歌山県,ozoroku
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",信州上田,ororoku
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",麦屋東区,1 udurukyun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",古沖縄,1 odoroku
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",今帰仁,1 udurucun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",首里,1 udurucun (uduruk-) B
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",伊良部,1 udurufu
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",石垣,1 udurugun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",竹富,"1 udurǝkun, 2 udurai"
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",上原,3 udarakun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",鳩間,3 udarakun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",西表,3 udarakun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",黒島,2 udurakun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",久松,1 udurukz
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",沖永良部国頭,1 udurucun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",伊平屋,1 udurucun B
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",波照間,1 udurugun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",田名,1 udurucun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",与那国祖納,1 udurugun (udurug-) B
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",渡久地,1 ururukun
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",田皆,1 udurukin
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",与那覇,1 udurukï
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",水納,"odoroki（名词）：uduruki, udurukigama（心臓）"
+"odoroku 1, odorak-* 2, odarak-* 3（驚）",西表古見,odoroki（名词）：uduruki
 odosu（威）,鹿児島県揖宿郡,odosi（名词）：onosi（稻草人）
 odosu（威）,香川県仲多度,odosi（名词）：orosi（稻草人）
 odosu（威）,麦屋東区,udusyun
@@ -16345,34 +16345,36 @@ otake*（御岳）,池間,utaki C
 otake*（御岳）,多良間,utaki C
 otake*（御岳）,水納,utaki
 otake*（御岳）,与那覇,utaki
-otate*,麦屋東区,udaQtun
-otate*,伊江島,utariiti
-otate*,首里,uQtaati A
-otate*,水納,uQtaa
-otate*,石垣,utaadi
-"ouko 1, aoko 2, oko 3（朸）",熊本,ookoo
-"ouko 1, aoko 2, oko 3（朸）",紀州,oko
-"ouko 1, aoko 2, oko 3（朸）",鹿児島,oko
-"ouko 1, aoko 2, oko 3（朸）",福岡,booko
-"ouko 1, aoko 2, oko 3（朸）",福井,booko
-"ouko 1, aoko 2, oko 3（朸）",香川県,onko
-"ouko 1, aoko 2, oko 3（朸）",三重県志摩郡,"ooku, oku"
-"ouko 1, aoko 2, oko 3（朸）",広島県,ooku
-"ouko 1, aoko 2, oko 3（朸）",愛媛県,ooku
-"ouko 1, aoko 2, oko 3（朸）",高知県,ooku
-"ouko 1, aoko 2, oko 3（朸）",高知市,ooku
-"ouko 1, aoko 2, oko 3（朸）",佐賀県,ooku
-"ouko 1, aoko 2, oko 3（朸）",福井県足羽郡,boko
-"ouko 1, aoko 2, oko 3（朸）",福井県吉田郡,boko
-"ouko 1, aoko 2, oko 3（朸）",長崎,rako
-"ouko 1, aoko 2, oko 3（朸）",喜界,onko
-"ouko 1, aoko 2, oko 3（朸）",伊良部,"aiku, ooku"
-"ouko 1, aoko 2, oko 3（朸）",石垣,aigu
-"ouko 1, aoko 2, oko 3（朸）",鳩間,"aiku, aigu"
-"ouko 1, aoko 2, oko 3（朸）",竹富,aafu
-"ouko 1, aoko 2, oko 3（朸）",水納,ooku
-"ouko 1, aoko 2, oko 3（朸）",与那覇,ooku
-"ouko 1, aoko 2, oko 3（朸）",西表古見,aigu
+otaate*,麦屋東区,udaQtun
+otaate*,伊江島,utariiti
+otaate*,首里,uQtaati A
+otaate*,水納,uQtaa
+otaate*,石垣,utaadi
+otaate*,伊良部,uQtaatii
+otaate*,池間西原,uQtaatii
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",熊本,ookoo
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",紀州,oko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",鹿児島,oko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",福岡,booko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",福井,booko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",香川県,onko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",三重県志摩郡,"ooku, oku"
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",広島県,ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",愛媛県,ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",高知県,ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",高知市,ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",佐賀県,ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",福井県足羽郡,boko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",福井県吉田郡,boko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",長崎,rako
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",喜界,2 onko
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",伊良部,"2 ooku, 4 aiku"
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",石垣,4 aigu
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",鳩間,"4 aiku, aigu"
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",竹富,5 aafu
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",水納,1 ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",与那覇,1 ooku
+"ouko 1, aoko 2, oko 3, aeko* 4, aako* 5（朸）",西表古見,4 aigu
 og-*（侮）,伊江島,wuuzyun
 og-*（侮）,首里,wuuzyun (wuug-) B
 og-*（洗）,首里,wuuzyun (wuug-) A
@@ -16577,40 +16579,49 @@ otaki,伊勢,otaki
 otaki,静岡県,otaki
 otaki,志太郡,otaki
 otaki,磐田郡,otaki
-"ousi 1, osi 2（唖）",福岡,"iisi, isi"
-"ousi 1, osi 2（唖）",長崎,"iisi, isi"
-"ousi 1, osi 2（唖）",島原,"iisi, isi"
-"ousi 1, osi 2（唖）",豊後,"iisi, oosi"
-"ousi 1, osi 2（唖）",大分,"iisi, uusi"
-"ousi 1, osi 2（唖）",岐阜,iusi
-"ousi 1, osi 2（唖）",飛騨,"iusi, yuusi"
-"ousi 1, osi 2（唖）",熊本,"isi, oosi, oQsin"
-"ousi 1, osi 2（唖）",鹿児島,isi
-"ousi 1, osi 2（唖）",大隅,isi
-"ousi 1, osi 2（唖）",千葉,"uusi, uuci, uutsu, oosu, oosi"
-"ousi 1, osi 2（唖）",山梨,"uusi, oosi"
-"ousi 1, osi 2（唖）",福島,"uuci, uQci, ooci, ootsu, oQci, oQtsu"
-"ousi 1, osi 2（唖）",茨城,"uuci, uQci, ooci, oQci"
-"ousi 1, osi 2（唖）",岩手,"uQtsu, oci, otsu, oQci, oQtsu"
-"ousi 1, osi 2（唖）",広島県,usi
-"ousi 1, osi 2（唖）",愛媛周桑,usi
-"ousi 1, osi 2（唖）",伊予,usi
-"ousi 1, osi 2（唖）",神奈川,oosi
-"ousi 1, osi 2（唖）",静岡,oosi
-"ousi 1, osi 2（唖）",鳥取,oosi
-"ousi 1, osi 2（唖）",青森,otsu
-"ousi 1, osi 2（唖）",秋田,"oci, oQci"
-"ousi 1, osi 2（唖）",北海道,oQci
-"ousi 1, osi 2（唖）",仙台,oQci
-"ousi 1, osi 2（唖）",秋田鹿角,oQci
-"ousi 1, osi 2（唖）",山形,"oQci, oQtsu"
-"ousi 1, osi 2（唖）",山形小国,oQci
-"ousi 1, osi 2（唖）",新潟頸城,oQci
-"ousi 1, osi 2（唖）",信州上田,oQci
-"ousi 1, osi 2（唖）",津軽,oQtsu
-"ousi 1, osi 2（唖）",壱岐,yuusi
-"ousi 1, osi 2（唖）",対馬,yuusi
-"ousi 1, osi 2（唖）",八丈,"osi, osinbou（~坊）"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",筑後,iisi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",福岡県久留米市,iisi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",福岡県三井郡,iisi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",佐賀県,iisi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",佐賀県三養基郡,iisi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",佐賀県藤津郡,iisi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",福岡,"iisi, isi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",長崎,"iisi, isi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",島原,"iisi, isi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",豊後,"iisi, oosi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",大分,"iisi, uusi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",岐阜,iusi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",飛騨,"iusi, yuusi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",熊本,"isi, oosi, oQsin"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",鹿児島,isi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",大隅,isi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",千葉,"uusi, uuci, uutsu, oosu, oosi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",山梨,"uusi, oosi"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",福島,"uuci, uQci, ooci, ootsu, oQci, oQtsu"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",茨城,"uuci, uQci, ooci, oQci"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",岩手,"uQtsu, oci, otsu, oQci, oQtsu"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",広島県,usi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",愛媛周桑,usi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",伊予,usi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",神奈川,oosi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",静岡,oosi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",鳥取,oosi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",青森,otsu
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",秋田,"oci, oQci"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",北海道,oQci
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",仙台,oQci
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",秋田鹿角,oQci
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",山形,"oQci, oQtsu"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",山形小国,oQci
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",新潟頸城,oQci
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",信州上田,oQci
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",津軽,oQtsu
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",壱岐,yuusi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",対馬,yuusi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",八丈,"osi, osinbou（~坊）"
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",長州,ubusi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",島根県,ubusi
+"ousi 1, osi 2, ubusi 3, iisi 4（唖）",山口県,ubusi
 "uwabito* 1, uebito* 2（鼠）",古琉球朝鲜语对音,1 오야비쥬
 "uwabito* 1, uebito* 2（鼠）",奄美,"2 uncu, uincu"
 "uwabito* 1, uebito* 2（鼠）",大和浜,"2 qwïnucu（需忌讳的名字：θïnzyonu asyekwa, θïnzyonu zyuu（天井的主人大人））"
@@ -16907,9 +16918,9 @@ oga*,奥武,iga
 "okya* 1, ekya* 2",沖永良部国頭,1 uca
 "okya* 1, ekya* 2",上平川,1 ukya
 "okya* 1, ekya* 2",今帰仁,2 iQcaa
-"onora* 1, onore* 2, onoro* 3",狩俣,3 udu
-"onora* 1, onore* 2, onoro* 3",与那国,"1 nda, ndaa（非尊敬）, 2 ndi"
-"onora* 1, onore* 2, onoro* 3",八重山新城,"1 nda, ndaa（尊敬）"
+"要分开onora* 1, onore* 2, onoro* 3",狩俣,3 udu
+"要分开onora* 1, onore* 2, onoro* 3",与那国,"1 nda, ndaa（非尊敬）, 2 ndi"
+"要分开onora* 1, onore* 2, onoro* 3",八重山新城,"1 nda, ndaa（尊敬）"
 orano*,石垣,wanu A
 orano*,波照間,danuma（复数）
 oraQtari*,正名,uQte
@@ -22704,7 +22715,7 @@ yasiramago,和歌山県新宮,yatsusibemago
 "yodari 1, yodare 2（洟）",与那覇,yudaï
 "yodari 1, yodare 2（洟）",西表古見,yudaru
 "yodari 1, yodare 2（洟）",湯湾,yudai
-"yodari 1, yodare 2（洟）",石良（奄美）,yudai
+"yodari 1, yodare 2（洟）",石良,yudai
 yami（闇）,大和浜,yami
 yami（闇）,岡前,yamii
 yami（闇）,今帰仁,kuraayami（黒~）
@@ -23252,7 +23263,7 @@ yogaayogaa*,今帰仁,yoogaayoogaa
 "yudaru 1, idaru 2, udaru 3（茹）",埼玉,"udaru, uzaru"
 "yudaru 1, idaru 2, udaru 3（茹）",東京,udaru
 "yudaru 1, idaru 2, udaru 3（茹）",静岡県田方郡,udaru（疲劳）
-"yudaru 1, idaru 2, udaru 3（茹）",鹿児島県喜界島,udayui（疲劳）
+"yudaru 1, idaru 2, udaru 3（茹）",喜界,udayui（疲劳）
 udamar-*,麦屋東区,udamayun
 "yumari 1, yubari 2, ibari 3, bari 4（尿）",島根県益田市,ibari
 "yumari 1, yubari 2, ibari 3, bari 4（尿）",島根県邇摩郡,ibari
@@ -23542,28 +23553,28 @@ yagoe（や声）,池間西原,yagui B
 "yaQsamoQsa 1, yaQtyamoQtya 2, eQsamoQsa 3",島根県,eQsamoQsa（十万火急）
 iyaiya*,混効験集,iyaiya
 iyaiya*,おもろ,iyaiya
-yakamasii（喧）,播磨,zyakamasii
-yakamasii（喧）,大阪,zyakamasii
-yakamasii（喧）,秋田,"yakasime, yagasimɛ"
-yakamasii（喧）,鳥取,yakaQsii
-yakamasii（喧）,山形,"yagaQsye, yagansi, yagansue"
-yakamasii（喧）,千葉,yakumasuu
-yakamasii（喧）,岐阜,yaQkamasii
-yakamasii（喧）,飛騨,yatsukamasii
-yakamasii（喧）,愛知,yakansii
-yakamasii（喧）,石川県河原山,yakamasi
-yakamasii（喧）,甑島里,yakamaika
-yakamasii（喧）,大和浜,yakamasyari
-yakamasii（喧）,伊江島,"yagamasya, yagamaQtsa"
-yakamasii（喧）,今帰仁,yagaamasen A
-yakamasii（喧）,首里,yagamasyan A
-yakamasii（喧）,石垣,yagamaQsaan
-yakamasii（喧）,伊良部,yagamasïkam
-yakamasii（喧）,金武,"yagamasan A, yagamasimunu A"
-yakamasii（喧）,伊平屋,"yagamasan A, yagamasan"
-yakamasii（喧）,田名,yagamasan
-yakamasii（喧）,波照間,yagamaQsahaan
-yakamasii（喧）,西表祖納,yagamaQsai
+"yakamasii 1, yagamasi-*（喧）",播磨,zyakamasii
+"yakamasii 1, yagamasi-*（喧）",大阪,zyakamasii
+"yakamasii 1, yagamasi-*（喧）",秋田,"yakasime, yagasimɛ"
+"yakamasii 1, yagamasi-*（喧）",鳥取,yakaQsii
+"yakamasii 1, yagamasi-*（喧）",山形,"yagaQsye, yagansi, yagansue"
+"yakamasii 1, yagamasi-*（喧）",千葉,yakumasuu
+"yakamasii 1, yagamasi-*（喧）",岐阜,yaQkamasii
+"yakamasii 1, yagamasi-*（喧）",飛騨,yatsukamasii
+"yakamasii 1, yagamasi-*（喧）",愛知,yakansii
+"yakamasii 1, yagamasi-*（喧）",石川県河原山,yakamasi
+"yakamasii 1, yagamasi-*（喧）",甑島里,yakamaika
+"yakamasii 1, yagamasi-*（喧）",大和浜,yaxamasyari
+"yakamasii 1, yagamasi-*（喧）",伊江島,"yagamasya, yagamaQtsa"
+"yakamasii 1, yagamasi-*（喧）",今帰仁,yagaamasen A
+"yakamasii 1, yagamasi-*（喧）",首里,yagamasyan A
+"yakamasii 1, yagamasi-*（喧）",石垣,yagamaQsaan
+"yakamasii 1, yagamasi-*（喧）",伊良部,yagamasïkam
+"yakamasii 1, yagamasi-*（喧）",金武,"yagamasan A, yagamasimunu A"
+"yakamasii 1, yagamasi-*（喧）",伊平屋,"yagamasan A, yagamasan"
+"yakamasii 1, yagamasi-*（喧）",田名,yagamasan
+"yakamasii 1, yagamasi-*（喧）",波照間,yagamaQsahaan
+"yakamasii 1, yagamasi-*（喧）",西表祖納,yagamaQsai
 yana-*（悪）,諸鈍,yanaasam
 yana-*（悪）,和泊,nyaasyan
 yana-*（悪）,麦屋東区,"yansan, yankaasan, yankaa-"
@@ -24132,8 +24143,9 @@ yanoasaQte（彌明後日）,山形,yanasaQte
 yanoasaQte（彌明後日）,福島,yanasaQte
 yanoasaQte（彌明後日）,鳥取,"yanasaQte, yanoasate"
 yanoasaQte（彌明後日）,山梨奈良田,yanyaaθaQte
-yanoasaQte（彌明後日）,沖永良部国頭,yaa
-yanoasaQte（彌明後日）,上平川,yaa
+ya*（明明後日）,沖永良部国頭,yaa
+ya*（明明後日）,上平川,yaa
+ya*（明明後日）,田皆,yaa
 yonoatya*,湾,yonnaacaa
 yo*（穴）,沖永良部国頭,yoo
 yo*（穴）,上平川,yoo
@@ -25691,19 +25703,6 @@ nigiyaka（賑）,石川県河原山,ninŋwasi
 nigiyaka（賑）,NHK（長野）,nigiyaka=na：niiyakana
 nigiyaka（賑）,田皆,nigiyaka
 a,伊江島,"aa（悲伤、喜悦、惊讶时发出的声音；对晚辈的同意回应）, waa（对轻度敬意的长辈（uga）的呼唤的回应）, haai（喂！）"
-aai*,船浮,ai
-aai*,皆愛,aai
-aai*,大浜,aai
-aai*,鳩間,aai（对村内）
-aai*,麦屋東区,aaii
-aai*,今帰仁,"ɦaa LH（否定；强烈讨厌；敷衍了事地说）, aa LH（比 ɦaa 更强烈的否定）"
-aai*,伊江島,ai LH（对同辈以下）
-aai*,伊良部,aai
-aai*,石垣,aai（对同辈以下）
-aai*,混効験集,aai
-aai*,波照間,aai
-aai*,与那覇,aai
-aai*,水納,aai
 asi*,首里,"asi A, asiQsa, asihyaa（是啊！（吵架时对对方的污蔑））"
 asi*,伊江島,aQsii（老年女性对同辈以下，无奈地给予同意回应）
 asi*,伊良部,asi（正是如此、究竟为何）
@@ -25823,24 +25822,24 @@ nakayokoi*（中憩）,多良間,nakayukuu
 nakayokoi*（中憩）,竹富,nǝkǝyukui
 nakayokoi*（中憩）,伊平屋,nakayukui B?C?
 nakayokoi*（中憩）,水納,nakayukuu
-nakayubi（中指）,和歌山県,nakaibi
-nakayubi（中指）,島根,"nakaibi, nakaebi"
-nakayubi（中指）,豊後,nakaibi
-nakayubi（中指）,八丈,nakaibi
-nakayubi（中指）,富山県,"nakaebi, nakaebu"
-nakayubi（中指）,岩手,nagayobi
-nakayubi（中指）,頴娃町,nagayuQ B
-nakayubi（中指）,福井県大野市上打波,nagaibi
-nakayubi（中指）,大和浜,nahaibï
-nakayubi（中指）,麦屋東区,naauiba
-nakayubi（中指）,伊江島,nahawiiba
-nakayubi（中指）,今帰仁,nahaauiba
-nakayubi（中指）,首里,nakaiiba B
-nakayubi（中指）,伊良部,nahauiba
-nakayubi（中指）,石垣,nakauba
-nakayubi（中指）,波照間,nagabï
-nakayubi（中指）,白保,"nagabï, nagabi"
-nakayubi（中指）,金武,nakaiiba C
+nakayubi（中指）要改！,和歌山県,nakaibi
+nakayubi（中指）要改！,島根,"nakaibi, nakaebi"
+nakayubi（中指）要改！,豊後,nakaibi
+nakayubi（中指）要改！,八丈,nakaibi
+nakayubi（中指）要改！,富山県,"nakaebi, nakaebu"
+nakayubi（中指）要改！,岩手,nagayobi
+nakayubi（中指）要改！,頴娃町,nagayuQ B
+nakayubi（中指）要改！,福井県大野市上打波,nagaibi
+nakayubi（中指）要改！,大和浜,nahaibï
+nakayubi（中指）要改！,麦屋東区,naauiba
+nakayubi（中指）要改！,伊江島,nahawiiba
+nakayubi（中指）要改！,今帰仁,nahaauiba
+nakayubi（中指）要改！,首里,nakaiiba B
+nakayubi（中指）要改！,伊良部,nahauiba
+nakayubi（中指）要改！,石垣,nakauba
+nakayubi（中指）要改！,波照間,nagabï
+nakayubi（中指）要改！,白保,"nagabï, nagabi"
+nakayubi（中指）要改！,金武,nakaiiba C
 nakaza（中座）,福井県池田町西角間,naŋasi（厨房）
 nakaza（中座）,今帰仁,nahaazyaa（中座（中间的房间））
 nakaza（中座）,首里,nakaz̧ya B（地名）
@@ -28279,28 +28278,30 @@ nezumi（鼠）,浅間,nïzïïmi
 nezumi（鼠）,沖永良部国頭,nuzumi
 nezumi（鼠）,阿伝,midumi
 nezumia*,上嘉鉄,nizumaa
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",奄美大島,2 ninhoobusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",麦屋東区,5 niinupanupusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",伊江島,2 niinupabusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",今帰仁,2 niinufabusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",具志堅,"2 ninufabusi, niinufabusi"
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",首里,5 niinuhanufusi; niinufanumifusi（< 子の方の御星）
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",多良間,2 ninupabusï
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",伊良部,2 ninupabusï
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",石垣,"1 niinupapusi, 2 niinufabusï, 4 ninubabusi"
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",八重山新城,1 ninupapusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",鳩間,1 ninufapusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",黒島,1 ninufapusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",波照間,"1 ninufabusi, 2 ninufabusu, 3 ninbapu̥ci"
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",竹富,"1 inufafusi, 2 ninufǝbusi, niinufǝbusi"
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",与那国,1 inufafusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",船浮,2 niinufabusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",伊平屋,2 ninufabusi
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",水納,2 ninupabusï
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",与那覇,1 ninupapusï
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",国頭郡,2 niibubusi（北斗七星）; niinufanukazibosi（北斗七星；< 子方舵星）
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",那覇,2 niibubusi（北斗七星）
-"nenohouhosi 1, nenohoubosi 2, nenobouhosi* 3, nenoboubosi* 4, nenopounohosi* 5",金武,2 niinufabusi C（北斗七星）
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",鹿児島県宝島,2 nenohoobosi（北极星）
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",福井県坂井郡,5 ninohonohosi（北极星）
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",奄美大島,2 ninhoobusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",麦屋東区,5 niinupanupusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",伊江島,2 niinupabusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",今帰仁,2 niinufabusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",具志堅,"2 ninufabusi, niinufabusi"
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",首里,5 niinuhanufusi; niinufanumifusi（< 子の方の御星）
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",多良間,2 ninupabusï
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",伊良部,2 ninupabusï
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",石垣,"1 niinupapusi, 2 niinufabusï, 4 ninubabusi"
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",八重山新城,1 ninupapusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",鳩間,1 ninufapusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",黒島,1 ninufapusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",波照間,"1 ninufabusi, 2 ninufabusu, 3 ninbapu̥ci"
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",竹富,"1 inufafusi, 2 ninufǝbusi, niinufǝbusi"
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",与那国,1 inufafusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",船浮,2 niinufabusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",伊平屋,2 ninufabusi
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",水納,2 ninupabusï
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",与那覇,1 ninupapusï
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",国頭郡,2 niibubusi（北斗七星）; niinufanukazibosi（北斗七星；< 子方舵星）
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",那覇,2 niibubusi（北斗七星）
+"nenohouhosi 1, nenohoubosi* 2, nenobouhosi* 3, nenoboubosi* 4, nenohounohosi* 5",金武,2 niinufabusi C（北斗七星）
 tora（虎）,鳥取,"toa, toya"
 tora（虎）,古琉球汉语对音,它喇 土拉
 tora（虎）,古琉球朝鲜语对音,도라
@@ -28545,7 +28546,7 @@ hituzia*,古琉球朝鲜语对音,비ᄌᆞ쟈
 "hihizia* 1, hibizia* 2（山羊）",狩俣,2 pinza
 "hihizia* 1, hibizia* 2（山羊）",久貝,2 pinza
 "hihizia* 1, hibizia* 2（山羊）",保良,2 pinza
-mena*,首里,"meenaa B, meenaafiizyaa B"
+mena*（小指）,首里,"meenaa B, meenaafiizyaa B（~羊）"
 ryuu（龍）,茨城,yuu
 ryuu（龍）,長崎,ryoo
 ryuu（龍）,大和浜,ryuutatsï（~龍）
@@ -29121,7 +29122,7 @@ tori（鳥）,砂川,tuz̩
 tori（鳥）,保良,tuï
 tori（鳥）,田皆,tui
 tori（鳥）,渡久地,tui
-tori（鳥）,石良（奄美）,tui
+tori（鳥）,石良,tui
 masi（猿）,秋田県由利郡,mansi
 nue（鵼）,飛騨,nii
 saru（猿）,鳥取,"saa, sari"
@@ -29232,7 +29233,7 @@ buta（豚）,荒木,buta
 "kanosisi 1, kounosisi* 2（鹿）",群馬県吾妻郡,kanoo
 "kanosisi 1, kounosisi* 2（鹿）",甲州,kananbo
 "kanosisi 1, kounosisi* 2（鹿）",山梨県,kananbo
-"kanosisi 1, kounosisi* 2（鹿）",奄美大島,konosisi
+"kanosisi 1, kounosisi* 2（鹿）",奄美大島,2 konosisi
 "kanosisi 1, kounosisi* 2（鹿）",古琉球朝鲜语对音,2 카우루시시
 "kanosisi 1, kounosisi* 2（鹿）",混効験集,"2 kaunoatutame, kaunosisi"
 "kanosisi 1, kounosisi* 2（鹿）",首里,2 koonusisi B
@@ -30274,7 +30275,7 @@ riQka（立夏）,首里,riQka B
 riQka（立夏）,伊江島,riQka
 riQka（立夏）,名護宮里,riQkaa
 syouman（小満）,首里,syuuman B
-syouman（小満）,小満,suuman
+syouman（小満）,今帰仁,suuman
 syouman（小満）,伊江島,syuuman
 syouman（小満）,伊良部,syuuman
 syouman（小満）,石垣,"syuuman, syooman"
@@ -30431,3 +30432,341 @@ imaasaQte*,混効験集,naasate
 "imaatya* 1, imagatya* 2（翌日）",大浜,naatsu
 "imaatya* 1, imagatya* 2（翌日）",宮良,naaza
 "imaatya* 1, imagatya* 2（翌日）",鳩間,naatsa
+hebo（犬榧）,丹波,hebe
+hebo（犬榧）,紀州熊野,hebe
+hebo（犬榧）,長州,hebe
+hebo（犬榧）,三重県,hebe
+hebo（犬榧）,滋賀県,hebe
+hebo（犬榧）,奈良県,"hebe, bebe"
+hebo（犬榧）,吉野郡,"hebe, bebe"
+hebo（犬榧）,和歌山県,"hebe, heibe"
+hebo（犬榧）,福島県石城郡,syuubi
+hebo（犬榧）,青森県,syoobu
+hebo（犬榧）,岩手県,syoobu
+hebo（犬榧）,宮城県,syoobu
+hebo（犬榧）,秋田県仙北郡,syoobu
+hebo（犬榧）,秋田県北秋田郡,syoobu
+hebo（犬榧）,山形県西置賜郡,syoobu
+hebo（犬榧）,新潟県,syoobu
+hebo（犬榧）,新潟県北蒲原郡,syoobu
+hebo（犬榧）,秋田県鹿角郡,syopa
+hebo（犬榧）,青森県津軽,syobu
+hebo（犬榧）,秋田県南秋田郡,syopu
+hebo（犬榧）,福島県,suubi
+hebo（犬榧）,茨城県,hyuugai
+hebo（犬榧）,勢州,hetobe
+hebo（犬榧）,岐阜県美濃市,hebi
+hebo（犬榧）,和歌山県日高郡,hebi
+hebo（犬榧）,和歌山県東牟婁郡,hebi
+hebo（犬榧）,奥州,bebe（日本粗榧中果实长的品种）
+hebo（犬榧）,紀伊牟婁郡,bebe
+hebo（犬榧）,福井県,bebe
+hebo（犬榧）,滋賀県坂田郡,bebe
+hebo（犬榧）,滋賀県東浅井郡,bebe
+hebo（犬榧）,京都府,bebe
+hebo（犬榧）,江戸,hebo
+hebo（犬榧）,長野県伊那郡,bebo
+hebo（犬榧）,岐阜県恵那郡,bebo
+hebosiba*,青森県,syoobusiba
+hebosiba*,岩手県,syoobusiba
+hebosiba*,津軽,syoobusiba
+hebosiba*,秋田県,syoobusiba
+hebonoki（へぼの木）,山形県北村山郡,"syoobinoki, syoobunoki"
+hebonoki（へぼの木）,青森県,syoobunoki
+hebonoki（へぼの木）,岩手県,syoobunoki
+hebonoki（へぼの木）,秋田県,syoobunoki
+hebonoki（へぼの木）,和歌山県東牟婁郡,hebinoki
+hebonoki（へぼの木）,三重県度会郡,hebinoki
+hebonoki（へぼの木）,和歌山県西牟婁郡,"hebinoki, hebenoki"
+hebonoki（へぼの木）,新宮市,hebenoki
+hebonoki（へぼの木）,奈良県宇智郡,bebenoki（日本铁杉）
+hebonoki（へぼの木）,江戸,syoobunoki（假荜拔）
+hebonoki（へぼの木）,東京都,syoobunoki（假荜拔）
+hebonoki（へぼの木）,薩州,hebogi
+hebonoki（へぼの木）,滋賀県,hebogi
+hebonoki（へぼの木）,和歌山県,hebonoki
+hebonoki（へぼの木）,宮崎県西臼杵郡,hebonoki
+hedama,甲斐河口湖,hedama
+hedama,木曾,hedama
+hedama,群馬県利根郡,hedama
+hedama,群馬県北甘楽郡,hedama
+hedama,埼玉県秩父郡,hedama
+hedama,神奈川県,hedama
+hedama,長野県松本市,hedama
+hedama,静岡県,"hedama, heQtama"
+hedama,伊豆,hedama
+hedama,愛知県,hedama
+hedama,陸奥,heQtama
+hedama,岩手県,heQtama
+hedama,宮城県,heQtama
+hedama,福島県,heQtama
+hedama,茨城県,heQtama（也表示日本铁杉）
+hedama,栃木県栃木市,heQtama
+hedama,栃木県安蘇郡,heQtama
+hedama,群馬県山田郡,heQtama
+hedama,千葉県清澄山,heQtamagaya（~榧；日本粗榧）
+hedama,静岡県伊豆,hodama
+hedama,埼玉県,hedama（日本榧）
+hedama,遠江,hedama（日本云杉）
+hedama,山梨県,hedama（东北红豆杉）
+hebogaya（へぼ榧）,和歌山県日高郡,hebogaya
+hebogaya（へぼ榧）,静岡県,heQpurigaya
+hebo（犬榧）,三重県員弁郡,hebigaya（~茅，日本粗榧）
+igomozima*,石垣,iigunzïma
+ik-*,多良間,bïk-
+ik-*,与那覇,bïkï
+ik-*,水納,biki
+ik-*,皆愛,bïkï
+ik-*,砂川,bïkï
+ikas-*,皆愛,bïkasï
+kayu（粥）,岩手,"kai, kɛ"
+kayu（粥）,埼玉,"kai, kææ, kee; okɛɛ, okee（御~）"
+kayu（粥）,千葉,"kai, kae, kææ"
+kayu（粥）,富山県,kai
+kayu（粥）,石川,kai
+kayu（粥）,福井大飯,"kai, kae"
+kayu（粥）,伊賀,"kai, kae"
+kayu（粥）,大阪,kai
+kayu（粥）,神戸,"kai; okai, okaesan（御~）"
+kayu（粥）,淡路,kai
+kayu（粥）,紀州,kai
+kayu（粥）,鳥取,"kai, kae, kyaa, ke, kee"
+kayu（粥）,島根,kai
+kayu（粥）,島根県仁多郡,kai
+kayu（粥）,広島,kai
+kayu（粥）,徳島,kai
+kayu（粥）,愛媛周桑,kai
+kayu（粥）,伊予,kai
+kayu（粥）,佐賀,kai
+kayu（粥）,長崎,kai
+kayu（粥）,壱岐,kai
+kayu（粥）,島原,"kai, kae"
+kayu（粥）,大分,kai
+kayu（粥）,鹿児島,kai
+kayu（粥）,青森,"kæ, kya"
+kayu（粥）,岡山,kæ
+kayu（粥）,和歌山県,"kai, kae"
+kayu（粥）,周防大島,kae
+kayu（粥）,熊本,"kae, kya, kyaa"
+kayu（粥）,宮崎,ke
+kayu（粥）,秋田,kɛ
+kayu（粥）,山形,kee
+kayu（粥）,福島,"kee, keyaa"
+kayu（粥）,福井県大野市上打波,"kai, kae; ogai, ogae（御~）"
+kayu（粥）,播磨,okai（御~）
+kayu（粥）,山梨,"okae, okyaa（御~）"
+kayu（粥）,神奈川,okee（御~）
+kayu（粥）,八丈島末吉,oke（御~）
+kayu（粥）,福井県池田町西角間,okai（御~）
+kayu（粥）,奈良田,okai（御~）
+kayu（粥）,大和浜,xai
+kayu（粥）,麦屋東区,kai
+kayu（粥）,沖永良部国頭,kee
+kayu（粥）,上平川,kee
+kayu（粥）,阿伝,kai
+kayu（粥）,荒木,kaii
+kayu（粥）,上嘉鉄,kaii
+kayu（粥）,湾,"kai, kaɪ"
+kayu（粥）,小野津,kaĩĩ
+kayu（粥）,田皆,kee
+kayu（粥）,首里,kee A
+kayu（粥）,伊平屋,ukemee B（御~米）
+kayu（粥）,渡久地,ukeemee（御~米）
+kayu（粥）,金武,"ukee B（御~）, ukeeme C（御~米）"
+kayu（粥）,石垣,kai
+kayu（粥）,小浜,kai
+kayu（粥）,西表祖納,kai
+kayu（粥）,鳩間,kai
+kayu（粥）,竹富,kǝ
+kayu（粥）,波照間,keei
+kayu（粥）,川平,kai
+kayu（粥）,西表古見,kai
+"tutui 1, tuti 2（槌）",鳥取,"cici, tsutsu"
+"tutui 1, tuti 2（槌）",飛騨,tsutsu
+"tutui 1, tuti 2（槌）",志摩,tsutsu
+"tutui 1, tuti 2（槌）",大隅,tsutsu
+"tutui 1, tuti 2（槌）",八丈,tsutsu
+"tutui 1, tuti 2（槌）",鹿児島,tsuQ
+"tutui 1, tuti 2（槌）",大和浜,"tsïtsï, syeetsïtsï（才~）"
+"tutui 1, tuti 2（槌）",浅間,"tsïtsï, tsïïtsï"
+"tutui 1, tuti 2（槌）",麦屋東区,cici
+"tutui 1, tuti 2（槌）",首里,kakizici B（掛~；丁字形杵，用于捣碎谷物、年糕等的工具，也用作打桩的锤子）
+"tutui 1, tuti 2（槌）",平良,uutsïtsï（大~）
+"tutui 1, tuti 2（槌）",石垣,tsïtsï
+aizuti（相槌）,平良,aitu
+aizuti（相槌）,伊良部,aitsïtsï
+aizuti（相槌）,長浜,aitsïtsï
+aizuti（相槌）,小浜,"aitsïtsï, aitsu"
+aizuti（相槌）,大神,ekïkï
+aizuti（相槌）,多良間,eetuu
+aizuti（相槌）,石垣,aitsïtsï
+aizuti（相槌）,竹富,"aiQsii, aisi"
+aizuti（相槌）,鳩間,aidaci
+aizuti（相槌）,波照間,aitsï
+aizuti（相槌）,水納,eeQtu
+aizuti（相槌）,西表古見,aitsï̥tsï
+isato*（蟷螂）,混効験集,isiyato
+isato*（蟷螂）,塩道,iQsyatuu
+isato*（蟷螂）,阿伝,isaaQtuu
+isato*（蟷螂）,赤連,iQsatuu
+isato*（蟷螂）,小野津,iQsatuu
+isato*（蟷螂）,奄美,syaatoo
+isato*（蟷螂）,喜界,iisyatoo
+isato*（蟷螂）,大和浜,iQsyaθomaisyaθo
+isato*（蟷螂）,須子茂,sato
+isato*（蟷螂）,佐知克,sato
+isato*（蟷螂）,押角,isyato
+isato*（蟷螂）,武名,iisyato
+isato*（蟷螂）,西阿室,"Qsyatoo, syatoo"
+isato*（蟷螂）,瀬武,umisyato
+isato*（蟷螂）,沖永良部,isyatu
+isato*（蟷螂）,伊江島,syaatu
+isato*（蟷螂）,国頭郡,maamiisaatuu
+isato*（蟷螂）,大兼久,maamiisaatuu
+isato*（蟷螂）,今帰仁,isatuu
+isato*（蟷螂）,具志堅,saatuu
+isato*（蟷螂）,奥,saaruugee
+isato*（蟷螂）,阿嘉,isyatuu
+isato*（蟷螂）,首里,isatuu
+isato*（蟷螂）,読谷,"isatuu, isatuumee"
+isato*（蟷螂）,久米,isatuu
+isato*（蟷螂）,宮古,saaru
+isato*（蟷螂）,石垣,sïsanturasyaa
+isato*（蟷螂）,久松,satuu
+isato*（蟷螂）,沖永良部国頭,"isyatu, isyatuu"
+isato*（蟷螂）,与那国祖納,saaru
+isato*（蟷螂）,上平川,isyatu
+isato*（蟷螂）,田皆,"isyatu, syuQtui"
+"isatomai* 1, isatobai* 2, isatoban* 3",奄美,1 isyatoma
+"isatomai* 1, isatobai* 2, isatoban* 3",喜界,"1 isyatomai, 3 isyatoban, iQsyatoban"
+"isatomai* 1, isatobai* 2, isatoban* 3",伊実久,1 insyatomya
+"isatomai* 1, isatobai* 2, isatoban* 3",芦花部,1 inturumai
+"isatomai* 1, isatobai* 2, isatoban* 3",芝,1 syatoomya
+"isatomai* 1, isatobai* 2, isatoban* 3",与路,1 isyatomai
+"isatomai* 1, isatobai* 2, isatoban* 3",徳之島,"1 iQsato.nyau, iQsyarumai"
+"isatomai* 1, isatobai* 2, isatoban* 3",浅間,2 keesyatobai
+"isatomai* 1, isatobai* 2, isatoban* 3",今帰仁,1 isatuumee
+"isatomai* 1, isatobai* 2, isatoban* 3",読谷,1 isatuumee
+"isatomai* 1, isatobai* 2, isatoban* 3",久米,2 asaunbee
+"isatomai* 1, isatobai* 2, isatoban* 3",与那国祖納,1 isat'umai B
+"isatomai* 1, isatobai* 2, isatoban* 3",花富,1 isitoomyai
+"isatomai* 1, isatobai* 2, isatoban* 3",秋徳,3 isitoban
+"isatomai* 1, isatobai* 2, isatoban* 3",渡連,3 isitoban
+"isatomai* 1, isatobai* 2, isatoban* 3",諸鈍,3 isitoban
+"isatomai* 1, isatobai* 2, isatoban* 3",安脚場,3 isitooban
+"isatomai* 1, isatobai* 2, isatoban* 3",佐知克,3 isitoban
+isatobana*,瀬相,iQsyatobannya
+iiya,信州,innya
+iiya,瀬戸内,"innya, in.ya"
+iiya,飛騨,"inniya, unniya"
+iiya,岐阜,inneya
+iiya,東京,in.ya
+iie,瀬戸内,"iiye, yeiye, in.ye, inge, inne"
+iie,和歌山県,"iiin, eie"
+iie,土佐,iiin
+iie,東京,in.e
+iie,鳥取,"in.e, innye"
+iie,壱岐,inge
+iie,大分,"inge, inne"
+iie,佐賀,"inni, inniyaa"
+iie,鹿児島,"iiya, iiyaa, unnia, ninya, nnya"
+iie,愛媛周桑,hiie
+iie,今帰仁,yeera LLH（温柔的否定）
+inciri*（英吉利）,首里,"inzirii, incirii B"
+igirisu（英吉利）,大和浜,igirisï
+zuo*（尻尾）,志戸桶,zuu
+zuo*（尻尾）,伊仙,zuu
+zuo*（尻尾）,手々知名,zuu
+zuo*（尻尾）,済井出,zuu
+zuo*（尻尾）,那覇,zuu
+zuo*（尻尾）,平良,zuu
+zuo*（尻尾）,長浜,zuu
+zuo*（尻尾）,佐良浜,zuu
+zuo*（尻尾）,佐和田,zuu
+zuo*（尻尾）,与那覇,zuu
+zuo*（尻尾）,皆愛,zuu AB
+zuo*（尻尾）,石垣,zuu
+zuo*（尻尾）,鳩間,"zuu, zubu"
+zuo*（尻尾）,黒島,"zuu, zii"
+zuo*（尻尾）,古見,zuu
+zuo*（尻尾）,波照間,zuu
+zuo*（尻尾）,阿伝,duu
+zuo*（尻尾）,亀津,duu
+zuo*（尻尾）,山,duu
+zuo*（尻尾）,茶花,duu
+zuo*（尻尾）,奥,duu
+zuo*（尻尾）,佐仁,zïbu
+zuo*（尻尾）,名瀬,"zibu, zyubuu"
+zuo*（尻尾）,大和浜,zubu
+zuo*（尻尾）,湯湾,zïboo
+zuo*（尻尾）,古仁屋,dibo
+zuo*（尻尾）,諸鈍,dɪgo
+zuo*（尻尾）,与路,dogo
+zuo*（尻尾）,浅間,zyuu
+zuo*（尻尾）,今帰仁,zyuu
+zuo*（尻尾）,具志堅,zyuu
+zuo*（尻尾）,瀬底,zyuu
+zuo*（尻尾）,首里,z̧yuu A
+zuo*（尻尾）,池間,zyuu B
+zuo*（尻尾）,多良間,"zyu, zyuu A"
+zuo*（尻尾）,井之川,"duu, dufu"
+zuo*（尻尾）,伊江島,"zuu, zumu"
+zuo*（尻尾）,大神,tuu
+zuo*（尻尾）,伊良部,zïï
+zuo*（尻尾）,竹富,gii
+zuo*（尻尾）,小浜,zii
+zuo*（尻尾）,久松,zuu
+zuo*（尻尾）,金武,zui A
+zuo*（尻尾）,伊平屋,zoo A
+zuo*（尻尾）,水納,zyuu
+zuo*（尻尾）,池間西原,zyuu
+zuo*（尻尾）,砂川,zuu
+zuo*（尻尾）,上嘉鉄,duu
+zuo*（尻尾）,小野津,zyuu
+zuo*（尻尾）,与那国祖納,"duu, dunp'ani A（~羽?）"
+zuo*（尻尾）,渡久地,zyuu
+zuo*（尻尾）,田皆,zuu
+zuo*（尻尾）,西表古見,zuu
+"sirio 1, siQpo 2（尻尾）",丹波,sirio
+"sirio 1, siQpo 2（尻尾）",薩摩,"sirio, siruo"
+"sirio 1, siQpo 2（尻尾）",島根県,sirio
+"sirio 1, siQpo 2（尻尾）",岡山県小田郡,sirio
+"sirio 1, siQpo 2（尻尾）",広島県,sirio
+"sirio 1, siQpo 2（尻尾）",比婆郡,sirio
+"sirio 1, siQpo 2（尻尾）",香川県,"sirio, siribo"
+"sirio 1, siQpo 2（尻尾）",長崎県南高来郡,sirio
+"sirio 1, siQpo 2（尻尾）",大分県,sirio
+"sirio 1, siQpo 2（尻尾）",熊本県,sirio
+"sirio 1, siQpo 2（尻尾）",宮崎県,"sirio, siribo"
+"sirio 1, siQpo 2（尻尾）",佐賀県三養基郡,siio
+"sirio 1, siQpo 2（尻尾）",鳥取県西伯郡,"siibo, siribo"
+"sirio 1, siQpo 2（尻尾）",島根県出雲,"siibo, siribo"
+"sirio 1, siQpo 2（尻尾）",鹿児島県,siibo
+"sirio 1, siQpo 2（尻尾）",大隅,siibo
+"sirio 1, siQpo 2（尻尾）",甑島,siibo
+"sirio 1, siQpo 2（尻尾）",島根県石見,siriho
+"sirio 1, siQpo 2（尻尾）",仙台,siribo
+"sirio 1, siQpo 2（尻尾）",宮城県栗原郡,siribo
+"sirio 1, siQpo 2（尻尾）",玉造郡,siribo
+"sirio 1, siQpo 2（尻尾）",山口県阿武郡,siribo
+"sirio 1, siQpo 2（尻尾）",熊本県芦北郡,siribo
+"sirio 1, siQpo 2（尻尾）",鹿児島県種子島,siribo
+"sirio 1, siQpo 2（尻尾）",熊本,sirbo
+"sirio 1, siQpo 2（尻尾）",岩手県江刺郡,siripo
+"sirio 1, siQpo 2（尻尾）",宮城県,siripo
+"sirio 1, siQpo 2（尻尾）",山形県東置賜郡,siripo
+"sirio 1, siQpo 2（尻尾）",米沢市,siripo
+"sirio 1, siQpo 2（尻尾）",福島県,siripo
+"sirio 1, siQpo 2（尻尾）",茨城県稲敷郡,siripo
+"sirio 1, siQpo 2（尻尾）",千葉県海上郡,siripo
+"sirio 1, siQpo 2（尻尾）",岩手,"siQpa, siripo, suribo, suripo"
+"sirio 1, siQpo 2（尻尾）",秋田,"siQpa, suQpa, sipa"
+"sirio 1, siQpo 2（尻尾）",栃木,siriQpo
+"sirio 1, siQpo 2（尻尾）",愛知,siriQpo
+"sirio 1, siQpo 2（尻尾）",福岡,siriQpo
+"sirio 1, siQpo 2（尻尾）",宮崎,siriQpo
+"sirio 1, siQpo 2（尻尾）",津軽,siQpa
+"sirio 1, siQpo 2（尻尾）",山梨,sitsuQpo
+"sirio 1, siQpo 2（尻尾）",静岡,hiQpo
+"sirio 1, siQpo 2（尻尾）",甑島里,siibo
+"sirio 1, siQpo 2（尻尾）",福井県大野市上打波,"siriQpo, siribo"
