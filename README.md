@@ -4,19 +4,16 @@
 
 **全网唯一日琉语专题知识站**
 
-![在线站点](https://img.shields.io/badge/在线站点-JPRoots-7c3aed?style=for-the-badge)
-
-![版本](https://img.shields.io/badge/version-v0.9c-2563eb?style=for-the-badge)
-
-![技术栈](https://img.shields.io/badge/built%20with-Astro%20%2B%20Starlight-0ea5e9?style=for-the-badge)
-
-![语言](https://img.shields.io/badge/语言-简体中文-e11d48?style=for-the-badge)
+[![版本](https://img.shields.io/badge/版本-v0.9c-gold?style=flat-square)]()
+[![平台](https://img.shields.io/badge/平台-GitHub%20Pages-blue?style=flat-square)]()
+[![技术栈](https://img.shields.io/badge/技术栈-Astro%20%2B%20Starlight-0ea5e9?style=flat-square)]()
+[![语言](https://img.shields.io/badge/语言-简体中文-green?style=flat-square)]()
 
 </div>
 
 ---
 
-## 这不是一个普通的语言学习网站
+## 📖 这不是一个普通的语言学习网站
 
 **JPRoots（日琉语之道）**是由 Nanasi 七梨子构建的**综合性的日琉语学术平台**。本平台在大量日琉语研究文献的基础上进行资源整合并持续更新，内容涵盖日琉语的历史、方言、音韵、语法、词汇、词源等，主要面向有基础的学生、语言学爱好者、方言爱好者。
 
@@ -24,7 +21,7 @@
 
 ---
 
-## 你将在这里获得什么
+## ✨ 你将在这里获得什么
 
 | 想做的事           | 去哪里                                 | 会得到什么                                             |
 | :----------------- | :------------------------------------- | :----------------------------------------------------- |
@@ -37,7 +34,7 @@
 
 ---
 
-## 妙妙工具箱
+## 💼 妙妙工具箱
 
 | 工具       | 入口                   | 介绍                                                                            |
 | :--------- | :--------------------- | :------------------------------------------------------------------------------ |
@@ -50,13 +47,13 @@
 
 ---
 
-## 名字的由来
+## 🍐 名字的由来
 
 「JPRoots」同时包含了「**日语**」和「**琉球语**」的英文首字母，「**Roots**」不仅指「词根」，也暗示了对两者共同祖语的探究；末尾的「**s**」不仅是复数后缀，还暗示是旧版「JPRoot」的革新版；同时，「Roots」还与「**Routes**」（道路）谐音。
 
 ---
 
-## 使用说明
+## 📝 使用说明
 
 - 词典采用较宽的音位表记，便于快速做音系对比，**不宜视为严谨的语音记录**；精密比较请查阅第一手严格记音资料。
 - ATLAS 的地点位置仅供直观参考，可能存在出入。
