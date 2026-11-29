@@ -4205,7 +4205,9 @@ strong.bordered-text{
      若在这里再裁一次会把面板外侧的柔和投影削成一条生硬蓝线（宽屏没有这层裁剪）。 */
   #listPanel{overflow:hidden;}
   .right-col{overflow:visible;}
-  #listPanel.is-mobile-open,.right-col.is-mobile-open{height:min(46vh,340px);}
+  /* 展开高度由脚本按视口可用空间算：短屏/两栏同时展开时自动收窄，
+     始终给正文留出可阅读的高度，页面不会溢出到屏幕外。 */
+  #listPanel.is-mobile-open,.right-col.is-mobile-open{height:var(--mobile-open-height, min(46vh,340px));}
   /* 正文高度由下方脚本按真机视口实测：扣掉顶栏、折叠条、版权条后填满剩余高度。
      这里用固定 height 而不是 min-height：面板高矮不再随词条长短变化，
      (1) 水晶渐变的百分比停靠点与宽屏版完全一致，随机查词不会再忽亮忽暗；
@@ -5497,15 +5499,53 @@ strong.bordered-text{
   var rootToggle = addToggle(rootPanel, '展开或收起词族表');
 
   function isMobile(){ return mq.matches; }
+
+  /* 展开高度自适应：短屏或两栏同时展开时，按「正文至少留 MIN_ENTRY 像素」倒推
+     两栏可用高度，避免正文被压到极限后整页溢出到屏幕外（收起后又恢复）。 */
+  var MIN_ENTRY = 120;
+  var foldH = 53;
+  function updateOpenHeight(){
+    if (!isMobile() || !entry || !listPanel || !rightCol || !mainGrid || !shell) return;
+    var opened = (listPanel.classList.contains('is-mobile-open') ? 1 : 0)
+               + (rightCol.classList.contains('is-mobile-open') ? 1 : 0);
+    if (!opened) return;
+    var vh = document.documentElement.clientHeight || window.innerHeight;
+    var gridCS = window.getComputedStyle(mainGrid);
+    var shellCS = window.getComputedStyle(shell);
+    var gridGap = parseFloat(gridCS.rowGap) || 0;
+    var shellGap = parseFloat(shellCS.rowGap) || 0;
+    var padB = parseFloat(shellCS.paddingBottom) || 0;
+    var footH = 0;
+    if (footer && window.getComputedStyle(footer).display !== 'none'){
+      footH = footer.getBoundingClientRect().height;
+    }
+    /* 用视口相对坐标（不叠加 pageYOffset）：滚动时这些量同步平移，不受影响。 */
+    var listH = listPanel.getBoundingClientRect().height;
+    var rightH = rightCol.getBoundingClientRect().height;
+    var top = entry.getBoundingClientRect().top;
+    var bottomUsed = rightH + gridGap + shellGap + footH + padB;
+    var fixed = (top - listH) + (bottomUsed - rightH);
+    var baseline = vh - fixed - foldH * 2;
+    var delta = Math.max(0, baseline - MIN_ENTRY);
+    var h = foldH + (opened === 2 ? Math.floor(delta / 2) : delta);
+    var cap = Math.min(vh * .46, 340);
+    if (h > cap) h = cap;
+    if (h < foldH) h = foldH;
+    document.documentElement.style.setProperty('--mobile-open-height', Math.round(h) + 'px');
+  }
   function setListOpen(open){
     listPanel.classList.toggle('is-mobile-open', open);
     listPanel.classList.toggle('is-mobile-collapsed', !open);
     setToggleIcon(listToggle, open);
+    updateOpenHeight();
+    scheduleFit();
   }
   function setRootOpen(open){
     rootPanel.classList.toggle('is-mobile-collapsed', !open);
     rightCol.classList.toggle('is-mobile-open', open);
     setToggleIcon(rootToggle, open);
+    updateOpenHeight();
+    scheduleFit();
   }
   function revealEntry(){
     var entry = document.querySelector('.entry-panel');
@@ -5529,6 +5569,8 @@ strong.bordered-text{
        若用 visualViewport.height（地址栏伸缩时会变小），算出的正文偏矮，
        剩余空间被 grid 的 auto 行平分，就会在标签栏与正文之间出现莫名的空隙。 */
     var vh = document.documentElement.clientHeight || window.innerHeight;
+    /* 展开高度先按可用空间收窄，正文才能稳定留在 MIN_ENTRY 以上、整页不溢出。 */
+    updateOpenHeight();
     var shellCS = window.getComputedStyle(shell);
     var gridCS = window.getComputedStyle(mainGrid);
     var padB = parseFloat(shellCS.paddingBottom) || 0;
@@ -5539,10 +5581,10 @@ strong.bordered-text{
       footH = footer.getBoundingClientRect().height;
       footGap = shellGap;
     }
-    var top = entry.getBoundingClientRect().top + window.pageYOffset;
+    var top = entry.getBoundingClientRect().top;
     var bottomUsed = rightCol.getBoundingClientRect().height + gridGap + footGap + footH + padB;
     var fill = Math.round(vh - top - bottomUsed);
-    if (fill < 160) fill = 160; // 极矮屏保底，内容仍可把面板撑高
+    if (fill < MIN_ENTRY) fill = MIN_ENTRY; // 极矮屏保底，正文内部滚动
     entry.style.setProperty('--mobile-entry-fill', fill + 'px');
   }
   function scheduleFit(){
@@ -5554,6 +5596,10 @@ strong.bordered-text{
     if (isMobile()){
       setListOpen(false);
       setRootOpen(false);
+      /* 折叠条基准高度（53px）；过渡中量到的是旧高度时保留默认值。 */
+      foldH = 53;
+      var lh = listPanel.getBoundingClientRect().height;
+      if (lh > 0 && lh < 80) foldH = Math.round(lh);
     } else {
       listPanel.classList.remove('is-mobile-open','is-mobile-collapsed');
       rootPanel.classList.remove('is-mobile-collapsed');
@@ -5616,17 +5662,30 @@ strong.bordered-text{
   document.addEventListener('click', function(e){
     if (!isMobile()) return;
     var t = e.target;
-    if (t && t.closest && t.closest('.cmp-add,.mobile-fold-toggle')) return;
+    if (t && t.closest && t.closest('.cmp-add,.fav-star,.mobile-fold-toggle')) return;
     var row = t && t.closest ? t.closest('#wordList li[data-word],#searchResults .result-item[data-word]') : null;
     var rootOpt = t && t.closest ? t.closest('#customDropdown .custom-option[data-root]') : null;
-    if (!row && !rootOpt) return;
+    /* 词族宝典同源词树里点单词：蓝色词名、整行（含 ├─ 前缀）都算点词，
+       与词表点词一样收起右栏；收藏星 / 对比 + 已在上面排除。 */
+    var rootWord = t && t.closest ? t.closest('#root-info-modal .family-word-link,#root-info-modal .root-tree-row[data-word]') : null;
+    if (!row && !rootOpt && !rootWord) return;
     setTimeout(function(){
       if (row) setListOpen(false);
-      if (rootOpt) setRootOpen(false);
+      if (rootOpt || rootWord) setRootOpen(false);
       /* 折叠有 0.2s 高度过渡：等栏位真正收起后再量正文位置，否则会滚过头 */
       setTimeout(revealEntry, 240);
     }, 0);
-  }, false);
+    /* 必须用捕获阶段：点词后同源词树会同步重绘，冒泡到 document 时目标已脱离 DOM，
+       再 closest('#root-info-modal …') 就匹配不到了，右栏便不会收起。 */
+  }, true);
+
+  /* 词族星系 mini 点词球：宿主页已经打开该词条，这里把星系栏收起 */
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (!isMobile() || !d || d.type !== 'stella-pick' || !d.word) return;
+    setRootOpen(false);
+    setTimeout(revealEntry, 240);
+  });
 })();
 </script>
 </body>
