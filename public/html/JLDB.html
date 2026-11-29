@@ -985,6 +985,8 @@ function closeIfOutside(e) {}
     var allRoots = [], rootNorms = [], currentRootOptions = [], shownRoots = 0, ROOT_BATCH = 120;
     // 词族列表的 meta（era | pjr）与排序依据：rootData 异步到齐后填充/重排
     var rootSet = new Set(), rootMeta = Object.create(null);
+    // 词族宝典全字段索引：每个词族对应 JPRoots.csv 所有字段值的归一化拼接串
+    var rootFieldNorms = Object.create(null);
     wordData.forEach(item => {
       const w = item.word;
       if (!wordIndex.has(w)) wordIndex.set(w, item);
@@ -1168,7 +1170,10 @@ function closeIfOutside(e) {}
         } else {
           currentRootOptions = [];
           for (let i = 0; i < allRoots.length; i++) {
-            if (rootNorms[i].includes(q)) currentRootOptions.push(allRoots[i]);
+            const root = allRoots[i];
+            // 全字段命中优先；JPRoots.csv 未收录的词族仍按词族名匹配
+            const blob = rootFieldNorms[root] || rootNorms[i];
+            if (blob.includes(q)) currentRootOptions.push(root);
           }
         }
         // 词族数量统计：与左侧词表 count 同款，过滤时显示匹配数、全量显示总数
@@ -1200,6 +1205,31 @@ function closeIfOutside(e) {}
         rootNorms = allRoots.map(normalizeCjkForSearch);
         renderRootOptions('');
       }
+      // 建立「词族 → 全字段检索串」：JPRoots.csv 每行的全部列都参与词族宝典查询。
+      // 字段间用 U+0001 隔开，避免跨字段误拼出并不存在的词。
+      function rebuildRootFieldNorms() {
+        rootFieldNorms = Object.create(null);
+        if (!Array.isArray(rootData) || !rootData.length) return;
+        const rowsByRoot = Object.create(null);
+        rootData.forEach(row => {
+          const r = String(row.root || '').trim();
+          if (!r) return;
+          if (!rowsByRoot[r]) rowsByRoot[r] = [];
+          rowsByRoot[r].push(row);
+        });
+        Object.keys(rowsByRoot).forEach(r => {
+          const parts = [r];
+          rowsByRoot[r].forEach(row => {
+            Object.keys(row).forEach(k => {
+              if (k === 'root' || !Object.prototype.hasOwnProperty.call(row, k)) return;
+              const v = row[k] == null ? '' : String(row[k]);
+              if (v.trim()) parts.push(v);
+            });
+          });
+          rootFieldNorms[r] = normalizeCjkForSearch(parts.join('\u0001'));
+        });
+      }
+
       // JPRoots.csv 到齐后：按它的行序重排词族（脚本已按 pjr 去符号排序），
       // 不在 JPRoots.csv 里的词族保持 JLDB.csv 原顺序追加在后面。
       function reorderRootsByRootData() {
@@ -1212,6 +1242,7 @@ function closeIfOutside(e) {}
         rootSet.forEach(r => { if (!seen.has(r)) ordered.push(r); });
         allRoots = ordered;
         rootNorms = allRoots.map(normalizeCjkForSearch);
+        rebuildRootFieldNorms();
         const input = document.getElementById('searchInput');
         renderRootOptions(input ? input.value : '');
       }
