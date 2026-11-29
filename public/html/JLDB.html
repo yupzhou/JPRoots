@@ -4993,6 +4993,10 @@ strong.bordered-text{
   opacity:0;transform:translateY(6px);transition:opacity .14s ease,transform .14s ease;
 }
 .jldb-preview.is-on{opacity:1;transform:none;}
+/* 窄屏触屏点词表行会连带触发 hover，详情已足够，预览卡不再出现 */
+@media (max-width:720px){
+  .jldb-preview{display:none !important;}
+}
 .jldb-preview .pv-w{font-size:18px;font-weight:700;color:var(--orig-blue);line-height:1.25;word-break:break-all;}
 .jldb-preview .pv-sub{font-size:12px;color:#8b9db1;margin-top:2px;}
 .jldb-preview .pv-row{display:flex;gap:9px;margin-top:9px;line-height:1.5;font-size:13px;}
@@ -5063,6 +5067,8 @@ strong.bordered-text{
 
   /* ---------- ① 悬停预览卡 ---------- */
   var pv = null;
+  var pvMq = window.matchMedia ? window.matchMedia('(max-width:720px)') : null;
+  function previewDisabled(){ return !!(pvMq && pvMq.matches); }
   function ensurePv(){
     if (pv) return pv;
     pv = document.createElement('div');
@@ -5077,6 +5083,7 @@ strong.bordered-text{
     return Array.isArray(a) ? a.length : 0;
   }
   function showPv(w, anchor){
+    if (previewDisabled()){ hidePv(); return; }
     var d = detail(w);
     if (!d) return;
     var box = ensurePv();
@@ -5448,6 +5455,8 @@ strong.bordered-text{
     if (pane) pane.addEventListener('scroll', function(){ hidePv(); }, {passive:true});
     var pres = $('paneResults');
     if (pres) pres.addEventListener('scroll', function(){ hidePv(); }, {passive:true});
+    // 窗口缩到窄屏时立即收起已显示的预览卡，避免旋转屏幕/拖窗口后残留
+    window.addEventListener('resize', function(){ if (previewDisabled()) hidePv(); }, {passive:true});
   }
   var tries = 0;
   (function wait(){
