@@ -7120,6 +7120,10 @@ etaki,新潟県佐渡,"itaki, yotaki, yotake（猫狗的呕吐）"
 etaki,山形県西置賜郡,etaki（呕吐）
 etaki,山形県南置賜郡,etaki（呕吐）
 etaki,茨城県稲敷郡,odaku（呕吐）
+etaki,伊勢,otaki（呕吐物）
+etaki,静岡県,otaki（呕吐物）
+etaki,志太郡,otaki（呕吐物）
+etaki,磐田郡,otaki（呕吐物）
 eke*（雄）,具志堅,iki
 eke*（雄）,池間,biki
 eke*（雄）,佐良浜,biki
@@ -15257,11 +15261,11 @@ otar-*（疲）,今帰仁,wutaarun
 otar-*（疲）,首里,wutayun (wutar-) A（主要指工作后等情形的一时的肉体的疲劳）
 otar-*（疲）,伊江島,"wutayun, yoodayun"
 otar-*（疲）,大浜,butari
-osidori（鴛鴦）,鹿児島県,osinotori
-osidori（鴛鴦）,種子島,osinotori
-osidori（鴛鴦）,奄美大島,usinotori
-osidori（鴛鴦）,沖永良部,usinotui
-osidori（鴛鴦）,首里,usintui A
+"osidori 1, osinotori* 2（鴛鴦）",鹿児島県,osinotori
+"osidori 1, osinotori* 2（鴛鴦）",種子島,osinotori
+"osidori 1, osinotori* 2（鴛鴦）",奄美大島,usinotori
+"osidori 1, osinotori* 2（鴛鴦）",沖永良部,usinotui
+"osidori 1, osinotori* 2（鴛鴦）",首里,usintui A
 osii（惜）,鹿児島,osi
 osii（惜）,秋田県雄勝郡,osi（想要的）
 osii（惜）,富山県,"osui, oQsui"
@@ -15433,21 +15437,21 @@ ogoru（驕）,田皆,ugui
 "ototoi 1, ototui 2（一昨日）",渡久地,uQtii
 "ototoi 1, ototui 2（一昨日）",混効験集,wotutei
 "ototoi 1, ototui 2（一昨日）",西表古見,bututui
-ototosi（一昨年）,岩手,oQtosi
-ototosi（一昨年）,千葉,oQtosi
-ototosi（一昨年）,埼玉,oQtosi
-ototosi（一昨年）,神奈川,oQtosi
-ototosi（一昨年）,鹿児島,oQdos
-ototosi（一昨年）,愛知,ototesi
-ototosi（一昨年）,愛媛周桑,otodosi
-ototosi（一昨年）,伊予,"otodosi, wotodosi"
-ototosi（一昨年）,瀬戸内,otodosi
-ototosi（一昨年）,長崎,otodosi
-ototosi（一昨年）,栃木,ododosi
-ototosi（一昨年）,肝属内之浦,otodohi̥
-ototosi（一昨年）,福井県大野市上打波,otodosi
-ototosi（一昨年）,奈良田,oQtosi
-ototosi（一昨年）,北奄美大島,wutudusi（借词？）
+"ototosi 1, otodosi 2（一昨年）",岩手,oQtosi
+"ototosi 1, otodosi 2（一昨年）",千葉,oQtosi
+"ototosi 1, otodosi 2（一昨年）",埼玉,oQtosi
+"ototosi 1, otodosi 2（一昨年）",神奈川,oQtosi
+"ototosi 1, otodosi 2（一昨年）",鹿児島,oQdos
+"ototosi 1, otodosi 2（一昨年）",愛知,ototesi
+"ototosi 1, otodosi 2（一昨年）",愛媛周桑,otodosi
+"ototosi 1, otodosi 2（一昨年）",伊予,"otodosi, wotodosi"
+"ototosi 1, otodosi 2（一昨年）",瀬戸内,otodosi
+"ototosi 1, otodosi 2（一昨年）",長崎,otodosi
+"ototosi 1, otodosi 2（一昨年）",栃木,ododosi
+"ototosi 1, otodosi 2（一昨年）",肝属内之浦,otodohi̥
+"ototosi 1, otodosi 2（一昨年）",福井県大野市上打波,otodosi
+"ototosi 1, otodosi 2（一昨年）",奈良田,oQtosi
+"ototosi 1, otodosi 2（一昨年）",北奄美大島,2 wutudusi
 ogamu（拝）,大和浜,ogamuri
 ogamu（拝）,麦屋東区,fugamyun
 ogamu（拝）,伊江島,uganyun
@@ -15559,7 +15563,7 @@ oziru（怖）,伊良部,uziï
 "okasii 1, wakasi-* 2（可笑）",今帰仁,"2 wahaasen B, wahasyari, wahaasiimun"
 "okasii 1, wakasi-* 2（可笑）",首里,1 wukasyan B
 "okasii 1, wakasi-* 2（可笑）",佐和田,1 ukaasya（很多的）
-"okasii 1, wakasi-* 2（可笑）",石垣,"1 ukasii（连体词）, baQkaisyaan"
+"okasii 1, wakasi-* 2（可笑）",石垣,"1 ukasii（连体词）, 2 baQkaisyaan"
 "okasii 1, wakasi-* 2（可笑）",伊平屋,"1 ukahan, uQkasan A/B"
 "okasii 1, wakasi-* 2（可笑）",与那国祖納,2 bagasan C
 "okasii 1, wakasi-* 2（可笑）",田名,1 uQkasan
@@ -15641,16 +15645,16 @@ ezugaru,熊本県玉名郡,ezugaru（害怕）
 "ozoi 1, ozui* 2, ezui 3, oso-* 4（悍）",秋田県鹿角郡,"ezu, ecikotai, ecokotai（眼睛和衣服里好像有异物，又痛又痒的）"
 "ozoi 1, ozui* 2, ezui 3, oso-* 4（悍）",宮城県栗原郡,ezikutai（眼睛和衣服里好像有异物，又痛又痒的）
 "ozoi 1, ozui* 2, ezui 3, oso-* 4（悍）",福島県東白川郡,ezuQpoi（眼睛和衣服里好像有异物，又痛又痒的）
-ori（澱）,壱岐,gori
-ori（澱）,対馬,gori
-ori（澱）,諸県,gori
-ori（澱）,今帰仁,gurii
-ori（澱）,首里,guri A
-ori（澱）,多良間,guri
-ori（澱）,伊良部,guri
-ori（澱）,池間,guri
-ori（澱）,石垣,guri
-ori（澱）,竹富,guri
+"ori 1, gori 2（澱）",壱岐,2 gori
+"ori 1, gori 2（澱）",対馬,2 gori
+"ori 1, gori 2（澱）",諸県,2 gori
+"ori 1, gori 2（澱）",今帰仁,2 gurii
+"ori 1, gori 2（澱）",首里,2 guri A
+"ori 1, gori 2（澱）",多良間,2 guri
+"ori 1, gori 2（澱）",伊良部,2 guri
+"ori 1, gori 2（澱）",池間,2 guri
+"ori 1, gori 2（澱）",石垣,2 guri
+"ori 1, gori 2（澱）",竹富,2 guri
 oriru（下）,岩手,"oziru, ozuru, otsuru, ociru, oreru"
 oriru（下）,秋田,"oziru, oreru"
 oriru（下）,鳥取,oziru
@@ -15708,8 +15712,7 @@ otoko（男）,瀬戸内,otsuko
 otoko（男）,宮崎,"otsuko, oQko"
 otoko（男）,千葉,odo
 otoko（男）,福井県大野市上打波,otogo
-otoko（男）,瀬留,fuQcu（借词）
-otoko（男）,首里,wutuku B（书面，借词）
+otoko（男）,首里,wutuku B（书面，借词？）
 otonau（音）,大分県大野郡,oQnayuru
 oto（音）,石川,"uta, uto"
 oto（音）,岩手,"uto, udo"
@@ -16479,10 +16482,10 @@ ora*（月）,おもろ,ora
 oro*（珊瑚）,大和浜,uru
 oro*（珊瑚）,麦屋東区,uru
 oro*（珊瑚）,伊江島,uru
-oro*（珊瑚）,首里,uru A（沙）
+oro*（珊瑚）,首里,uru A（沙；折断后漂流到海岸的枝状珊瑚，被视为神圣之物）
 oro*（珊瑚）,池間,uru B
 oro*（珊瑚）,多良間,uru A
-oro*（珊瑚）,伊良部,uru（角叉）
+oro*（珊瑚）,伊良部,uru（角叉苔）
 oro*（珊瑚）,今帰仁,uruu
 oro*（珊瑚）,久松,uruu
 oro*（珊瑚）,沖永良部国頭,uruu
@@ -16575,10 +16578,6 @@ oro*（珊瑚）,皆愛,urubana（~花，珊瑚礁）
 "osagi 1, usagi 2（兎）",南奄美大島,usak
 "osagi 1, usagi 2（兎）",瀬戸内町,usak
 "oso 1, uso 2（獺）",山梨県,uso
-otaki,伊勢,otaki
-otaki,静岡県,otaki
-otaki,志太郡,otaki
-otaki,磐田郡,otaki
 "ousi 1, osi 2, ubusi 3, iisi 4（唖）",筑後,iisi
 "ousi 1, osi 2, ubusi 3, iisi 4（唖）",福岡県久留米市,iisi
 "ousi 1, osi 2, ubusi 3, iisi 4（唖）",福岡県三井郡,iisi
@@ -30770,3 +30769,15 @@ zuo*（尻尾）,西表古見,zuu
 "sirio 1, siQpo 2（尻尾）",静岡,hiQpo
 "sirio 1, siQpo 2（尻尾）",甑島里,siibo
 "sirio 1, siQpo 2（尻尾）",福井県大野市上打波,"siriQpo, siribo"
+oyaguni*,伊良部,uyaguni
+oyaguni*,石垣,uyaguni
+oyazima*,伊良部,uyazuma
+oyazima*,石垣,uyazïma
+ohigamoto*,首里,ufigamutu B
+oranda（阿蘭陀）,大和浜,oranda
+oranda（阿蘭陀）,今帰仁,uranda
+oranda（阿蘭陀）,伊江島,uranda
+oranda（阿蘭陀）,首里,uranda B
+oranda（阿蘭陀）,伊良部,uranda
+oranda（阿蘭陀）,石垣,uraanda
+oranda（阿蘭陀）,北奄美大島,unanda

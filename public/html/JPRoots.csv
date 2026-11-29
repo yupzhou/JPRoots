@@ -34,6 +34,7 @@ PJR,Native,*yǝ,支.y,名,1.1,分支。引申义：树的分支（枝）及以�
 PR,Native,*yona,米.y,名,?2.1/4,引申义为沙、谷物、火山灰等，琉球进一步引申出地名（前缀）「与那」和植物「大浜朴」，主要生长在海岸、河口附近、红树林后方，常被用作防风林。
 PJR,Native,"*nozi ~ *nizi ?< *n{o,i}+m(o)si（土+虫）",虹.n,名,?2.2a,彩虹。
 PJR,Native,*ya,兄.y,名,?1.2,兄弟中的年长者。
+PJR,Native,*ǝrǝ,降.ǝ,动,B,下降。
 需要人为输入,需要人为输入,需要人为输入,需要人为输入,需要人为输入,需要人为输入,需要人为输入
 PJR,Native,*kani,蟹.k,名,2.1,蟹。
 PJR,Native,*ama,余.a,副,B (?2.3),众多。
@@ -151,7 +152,7 @@ PJR,Native,*ir,煎.i,动,B,煎。
 PJ,Native,*wi,率.w,动,A,率领。
 PJR,Native,*ir,入.i,动,A,进入。
 PJ,Native,*i,沃.y,动,A,注入液体。
-PJR,Native,*wǝ,居.w,动,A,在、坐。
+PJR,Native,*w[ǝ],居.w,动,A,在、坐。
 PJ,Native,*iroka,海豚.i,名,3.1,海豚。
 PJ,Mimetic,*isa,不知.i,感叹,,不知道。
 PJ?,Native,*kori,石.k,名,,石。
@@ -223,7 +224,8 @@ EMJ,Native,*nume ?< R4VH *nomi,滑.n.2,名,,平滑。
 LMJ,Mimetic,*nura,滑.n.3,拟态,,态：平滑柔软的样子。
 PJ,Native,*p[o],百.p,数,,百。
 PJ,Native,*w[o],峰.w,名,1.1,山高处。
-PJR,Native,*w[o],尾.w,名,1.3a,尾巴。动词「终结」可能同源。
+PJR,Native,*w[ǝ],麻.w,名,?1.3b,大麻。
+PJR,Native,*w[ǝ],尾.w,名,1.3a,尾巴。动词「终结」可能同源。
 EMJ,Native,*obasima,欄.o,名,4.6,栏杆。（暂不明确进一步如何拆分）
 EMJ+PR,Native,*[ǝ]bi,怯.ǝ,动,A,害怕。
 PJ,Native,*ǝbǝ,朧.ǝ,拟态,?A,模糊。
@@ -233,12 +235,16 @@ PJR,Native,*wǝdǝ,躍.w,动,A,跳跃。
 DialR (Okinawa),Native,*wog,侮.w,动,,轻视。
 PR,Native,*wog,洗.w,动,,洗。虽然在八重山也有分布，但存在是冲绳语借词的可能。
 PJR,Native,*wogo,荻.w,名,?2.3,荻。琉球语中表示「甘蔗」。
+PJ,Native,*ǝgǝ,海髪.ǝ,名,,江蓠。
+MdJ,Mimetic,*ogya,ogya,拟声,,婴儿哭声。
 MdJ,Loan (Ainu),*opyau,楡.o,名,,裂叶榆。
 PJR,Native,*ǝyǝ,老.ǝ,动,?B,变老
-PJ,Native,*wǝkǝ ~ *woko,痴.w,名,,愚蠢。
+PR,Native,*oy,献.o,动,,献。
+PJ,Native,*wǝkǝ ~ *woko ~ *woka,痴.w,名,?2.3/4/5,愚蠢。
 EMJ,Native,*wokozi,鰧.w,名,3.4,鲉鱼类。
 ,Native,*w[o]k,招.w,动,?A,招来。okasu「冒犯」可能是其引申义（使…招来（不好的结果））。
 PJR,Native,*ǝk,置.ǝ,动,A,占据。引申义为「发迹、开始」。
+LMJ,Mimetic,*oku,噯.o,拟声,,嗝儿。
 PJ,Native,*ǝmǝ,面.ǝ,名,2.4,脸、表面。
 DialR (Yaeyama),Native,*omoza,猪.o,名,,猪。
 EMJ+PR,Loan (Sino-Japanese),*oni,鬼.o,名,2.3,鬼。疑似汉语借词（隱）。
@@ -249,20 +255,33 @@ MdJ,Loan (Sino-Japanese),*woQ.to.sei,膃肭臍.w,名,,北海狗‌。源于汉�
 DialR (Okinawa),Native,*ora,月.o,名,,月亮。
 PJR,Native,*ǝ,其.o,代,?2.1,中指示、第二人称。
 PR,Native,*(w)oredum[i],初春.w,名,,
+EMJ,Native,*wori,檻.w,名,?2.3,（关动物等的）围栏、牢。
+PJ,Loan (Peakje),*(w)[o]r[i]...?,王.o,名,,（百济）国王。
+PR,Native,*oro,珊瑚.o,名,A,珊瑚。
+DialR (Miyako),Native,*oro,立.o,动,,起（鸡皮疙瘩）。
 PJR,Native,*ǝr,織.ǝ,动,A,编织。
 PJ,Native,*wosa,長.w,名,?2.4/5,首长。
 PJ,Native,*w[ǝ]s,通事.w,动,?A,翻译。与表示「教导、告知」的动词可能同源。
 PJR,Native,*wosagi,兎.w,名,3.6,兔。
+PJR,Native,*w[o],惜.w,形,B,可爱的、爱惜的、可惜的。
+EMJ,Native,*woso,獺.w,名,?2.3,水獭。
+PJ,Native,*woso,嘯.w,名,2.5,撮起嘴用力呼气、口哨。
+DialR (Miyako),Native,*oso,屈.o,动,,低头、蹲下。
+EMJ,Native,*osu,護田鳥.u,名,5.2,栗鳽、黑水鸡。
 PR,Native,*ota[C]ate,故意.o,副,,故意地。
 EMJ,Native,*woti,芸薹.w,名,2.2x,芸薹、油菜。
+PJ,Native,*wǝtǝ,遠.w,代,?2.1/2x,远指示。
+PJ,Native,*wǝtǝ,若.w.2,形?,,年轻的。
 EMJ,Native,*oto,大人.o,名,,一族或集团的主要人物。
 EMJ,Native,*opu,白貝.o,名,,库页岛马珂蛤。
 PJR,Native,*ǝp,負.ǝ,动,?B,背负，抽象含义为「适合」。
+PJ,Native,*op,覆.o,动,?B,覆盖
 PJ,Native,*oo ?< *oko,意宇.o,名,,日本地名。
-PJR,Native,*[o]p,追.o,动,A,追。
+PJR,Native,*[ǝ]p,追.o,动,A,追。
 PJR,Native,*apok[o],朸.a,名,,担东西用的棍子。
 PJ,Native,*opos,唖.o,动,?A,哑。
 EMJ,Loan (Sino-Japanese),*waũ.waku,枉惑.w,名,,做偏离正道的行为迷惑他人。方言中常有第二辅音 *w > y 且在前插入 -t-。
+PJ,Native,*wodi,劣.w,形,A,拙劣的、软弱的。
 PJR,Native,*ǝdǝ,驚.ǝ,动,?A,受惊吓、害怕。
 EMJ+PR,Native,*oso < *ǝsǝ,恐.ǝ,形,B,可怕的。
 LMJ,Loan (Ainu),*rakko,猟虎.r,名,,海獭。
@@ -299,6 +318,7 @@ EMJ,Native,*uwa,飢.u,动,B,饥饿、疲劳。
 EMJ,Native,*uga,穿.u,动,?B,挖洞。
 PJR,Native,*oma,馬.o,名,2.3,马。
 PJR,Native,*o,牛.o,名,1.1?,牛。
+,,,命令.o,,,
 PJ,Native,*[w]oya,礼.w,名,?2.1/2x,礼仪。变体 *wiya。
 PJR,Native,*wa,環.w,名,1.3a,圆环。
 PJ,Native,*wa,倭.w,名,,倭（委）国。
@@ -347,7 +367,11 @@ DialR (Southern),Native,*[w]eto,飽.w,动,,吃饱。
 PJR,Native,*ya,矢.y,名,1.2,箭矢。
 LMJ,Loan (Sino-Japanese),*yagi,羊.y,名,?2.4,山羊。
 DialR (Okinawa),Loan (Sino-Japanese),*men,綿.m,名,,绵。
-MdJ,Loan (Portuguese),"*i(n)g{i,e}r{i,e}(su)",英吉利.i,名,,英国。
+MdJ,Loan (Portuguese),*oranda,阿蘭陀.o,名,,荷兰。
+DialR (Okinawa),Loan (Sino-Japanese),*in.ci.ri,英吉利.i.4,名,,英国。
+MdJ,Loan (Portuguese),*igirisu,英吉利.i.3,名,,英国。
+MdJ,Loan (Dutch),*egeresu,英吉利.i.2,名,,英国。
+MdJ,Loan (Latin),*angeriya,英吉利.i.1,名,,英国。
 DialJ (Eastern),Native,"*wa{n,d}o",谷.w,名,,山谷。
 "DialJR (Mainland, Ryukyu)",Native,*yomo,猿.y,名,,猿猴。
 DialR (Okinawa),Native,*napa,那覇.n,名,,冲绳地名（后缀），可能是与「冲绳」密切相关的一个名词。伊波普猷认为词源可能是「漁+場」。
