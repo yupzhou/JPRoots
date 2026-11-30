@@ -987,6 +987,8 @@ function closeIfOutside(e) {}
     var rootSet = new Set(), rootMeta = Object.create(null);
     // 词族宝典全字段索引：每个词族对应 JPRoots.csv 所有字段值的归一化拼接串
     var rootFieldNorms = Object.create(null);
+    // prior 检查缓存：控制台无参重跑时复用首次 wordData
+    var lastPriorCheckData = null;
     wordData.forEach(item => {
       const w = item.word;
       if (!wordIndex.has(w)) wordIndex.set(w, item);
@@ -1012,6 +1014,8 @@ function closeIfOutside(e) {}
     window.JLDB_allWords = wordData.map(function (it) { return it.word; });
     // 重复词条检查只依赖 JLDB.csv，页面每次加载都固定输出一次（含 0 条的情况）
     checkDuplicateWords(wordData);
+    // 自动检查 prior 引用了 word 字段里不存在的词形（词族树断链的主要来源）
+    checkPriorWordMismatch(wordData);
     
     // 初始化自定义下拉
     initCustomDropdown();
@@ -1684,6 +1688,96 @@ function closeIfOutside(e) {}
         console.groupEnd();
       }
       window.checkDuplicateWords = checkDuplicateWords; // 也可在控制台手动重跑
+
+      // 检查 prior 引用的词形是否能在 JLDB.csv 的 word 字段里找到。
+      // 词族树建边时只在「同词族 word 集合」里找 cleanPrior；这里先做全局匹配检查，
+      // 全局都找不到就一定是断链。复合/重复是虚拟节点，不参与检查。
+      function checkPriorWordMismatch(data) {
+        // 控制台手动重跑时不传参也能复用首次加载的 wordData
+        if (!Array.isArray(data) || !data.length) data = lastPriorCheckData || [];
+        else lastPriorCheckData = data;
+        const rows = data;
+        const clean = s => String(s == null ? '' : s).replace(/\*\*/g, '').trim();
+        const families = s => String(s == null ? '' : s).split(/\||｜/).map(x => x.trim()).filter(Boolean);
+
+        // 全局 word → 所属词族（与词族树一样，** 不算写法差异）
+        const wordFamilies = new Map();
+        rows.forEach(item => {
+          if (!item) return;
+          const w = clean(item.word);
+          if (!w) return;
+          if (!wordFamilies.has(w)) wordFamilies.set(w, new Set());
+          families(item.wd_f).forEach(f => wordFamilies.get(w).add(f));
+        });
+
+        const missing = [];
+        let checked = 0, skipped = 0;
+        rows.forEach((item, i) => {
+          if (!item) return;
+          const raw = String(item.prior || '').trim();
+          if (!raw) return;
+          if (/复合|重复/.test(raw)) { skipped++; return; }
+          const p = clean(raw);
+          if (!p) { skipped++; return; }
+          checked++;
+          // 全局 word 都找不到 → 词族树不可能连上
+          if (!wordFamilies.has(p)) {
+            missing.push({
+              '词条': String(item.word || ''),
+              'prior 词形': raw,
+              '词族': String(item.wd_f || ''),
+              'CSV 行号': i + 2
+            });
+          }
+        });
+
+        const forms = Array.from(new Set(missing.map(r => r['prior 词形']))).sort((a, b) => {
+          // 拉丁词形排在前面，便于按截图那样逐条对照修改；符号/中文注释置后
+          const al = /^[A-Za-z*]/.test(a) ? 0 : 1;
+          const bl = /^[A-Za-z*]/.test(b) ? 0 : 1;
+          return al - bl || a.localeCompare(b, 'zh');
+        });
+        // 按 prior 词形分组：一行看清「该改哪个 prior ← 波及哪些词条」
+        const grouped = new Map();
+        missing.forEach(r => {
+          if (!grouped.has(r['prior 词形'])) grouped.set(r['prior 词形'], []);
+          grouped.get(r['prior 词形']).push(r['词条']);
+        });
+        const groups = forms.map(form => ({ prior: form, words: grouped.get(form).slice() }));
+        window.priorWordMismatch = {
+          total: rows.length,
+          checked: checked,
+          skipped: skipped,
+          count: missing.length,
+          forms: forms,
+          groups: groups,
+          rows: missing.slice()
+        };
+
+        console.groupCollapsed(
+          `%c[JLDB 词族树检查] prior 词形未匹配 word：${missing.length} 行 / ${forms.length} 种`,
+          'color:#c0392b;font-weight:bold;'
+        );
+        console.log(`已检查 ${checked} 条 prior；跳过「复合 / 重复」虚拟节点 ${skipped} 条。`);
+        if (missing.length) {
+          console.log('%c按 prior 分组（← 后为受影响词条）：', 'color:#007bff;font-weight:bold;');
+          groups.forEach(g => {
+            console.log(
+              '%c' + g.prior + '%c  ←  ' + g.words.join('、'),
+              'background:#e8f4e6;color:#2f6b3f;padding:2px 5px;border-radius:3px;font-weight:600;',
+              'color:#33414f;'
+            );
+          });
+          console.log('%c逐行明细（词条 / prior / 词族 / CSV 行号）：', 'color:#007bff;font-weight:bold;');
+          console.table(missing);
+          console.log('%c完整数据：window.priorWordMismatch（.groups 可直接复制分组结果）', 'color:#007bff;');
+        } else {
+          console.log('%c✔ 所有 prior 词形都能在 word 字段中找到', 'color:#27ae60;font-weight:bold;');
+        }
+        console.groupEnd();
+        return window.priorWordMismatch;
+      }
+      window.checkPriorWordMismatch = checkPriorWordMismatch; // 控制台可手动重跑
       // ================================================================================
 
 

@@ -14343,10 +14343,10 @@ ooyake（公）,西表古見,uyakii
 "oyayubi 1, oyaoyobi* 2（親指）",和歌山県,oyaibi
 "oyayubi 1, oyaoyobi* 2（親指）",豊後,"oyaibi, oyayugi"
 "oyayubi 1, oyaoyobi* 2（親指）",岩手,oyayobi
-"oyayubi 1, oyaoyobi* 2（親指）",今帰仁,2 uyaauibi
-"oyayubi 1, oyaoyobi* 2（親指）",麦屋東区,2 uyayubi
-"oyayubi 1, oyaoyobi* 2（親指）",大和浜,2 uyaibï
-oroka（愚）,首里,uruka B（借词）
+"oyayubi 1, oyaoyobi* 2（親指）",今帰仁,uyaauibi
+"oyayubi 1, oyaoyobi* 2（親指）",麦屋東区,uyayubi
+"oyayubi 1, oyaoyobi* 2（親指）",大和浜,uyaibï
+oroka（愚）,首里,uruka B
 orosoka（疎）,津軽,urusaga
 omowas-*,水納,umaasï
 omowas-*,与那覇,umaasï
@@ -16661,11 +16661,11 @@ orabu（叫）,鹿児島県揖宿郡,oraQ
 orabu（叫）,鹿児島県肝属郡,oroQ
 orabu（叫）,佐賀,urabu
 orabu（叫）,肝属内之浦,oroQ
+orabu（叫）,今帰仁,wurabin A
+orabu（叫）,伊江島,wuradyun
+orabu（叫）,田皆,wurabin
 orabakasu,島根県邇摩郡,orabakasu
 oragaru,高知県,oragaru
-orab-*（叫）,今帰仁,wurabin A
-orab-*（叫）,伊江島,wuradyun
-orab-*（叫）,田皆,wurabin
 yarab-*,鳩間,yarabun
 oo,福井県大野市上打波,oo
 oo,波照間,oo
@@ -25754,6 +25754,13 @@ o（諾）,伊江島,"oo（对轻度敬意的长辈（uga）的委托的同意�
 o（諾）,伊良部,oo（对长辈的呼唤或同意的回应）
 o（諾）,古沖縄,ou（回应）
 o（諾）,石垣,oo（对长辈的同意回应）
+o（諾）,波照間,oo（回应）
+o（諾）,水納,oo（回应）
+o（諾）,与那国祖納,ou C（回应）
+o（諾）,西表祖納,oo（回应）
+o（諾）,金武,oo（回应）
+o（諾）,船浮,oo（回应）
+oo,福井県大野市上打波,oo（回应）
 u*,首里,"fuu B（对长辈的回应）, uu A（对长辈的同意回应）, qyuu A（对地位甚高者的同意回应）, fuuquu A（对长辈的遣词，同意时用 uu，回应呼唤时用 fuu）, uufuu B（对长辈的遣词，同意时用 uu，回应呼唤时用 fuu；比 fuuquu 更常用）, fuuqyuu（对地位甚高者的遣词，同意时用 qyuu，回应呼唤时用 fuu）, wuufuu B（对长辈的引诱）, wuuuu B（对长辈的拒绝回应）"
 u*,大浜,uu（回应）
 u*,鳩間,"uu HL（对长辈（包含对岛外而来的村长、校长、教师、医生、警察）的同意回应；谦让语）, uusari HHLL（相当于日语的「はい、かしこまりました」）"
@@ -25821,24 +25828,24 @@ nakayokoi*（中憩）,多良間,nakayukuu
 nakayokoi*（中憩）,竹富,nǝkǝyukui
 nakayokoi*（中憩）,伊平屋,nakayukui B?C?
 nakayokoi*（中憩）,水納,nakayukuu
-nakayubi（中指）要改！,和歌山県,nakaibi
-nakayubi（中指）要改！,島根,"nakaibi, nakaebi"
-nakayubi（中指）要改！,豊後,nakaibi
-nakayubi（中指）要改！,八丈,nakaibi
-nakayubi（中指）要改！,富山県,"nakaebi, nakaebu"
-nakayubi（中指）要改！,岩手,nagayobi
-nakayubi（中指）要改！,頴娃町,nagayuQ B
-nakayubi（中指）要改！,福井県大野市上打波,nagaibi
-nakayubi（中指）要改！,大和浜,nahaibï
-nakayubi（中指）要改！,麦屋東区,naauiba
-nakayubi（中指）要改！,伊江島,nahawiiba
-nakayubi（中指）要改！,今帰仁,nahaauiba
-nakayubi（中指）要改！,首里,nakaiiba B
-nakayubi（中指）要改！,伊良部,nahauiba
-nakayubi（中指）要改！,石垣,nakauba
-nakayubi（中指）要改！,波照間,nagabï
-nakayubi（中指）要改！,白保,"nagabï, nagabi"
-nakayubi（中指）要改！,金武,nakaiiba C
+"nakayubi 1, nakaoyobe* 2（中指）",和歌山県,nakaibi
+"nakayubi 1, nakaoyobe* 2（中指）",島根,"nakaibi, nakaebi"
+"nakayubi 1, nakaoyobe* 2（中指）",豊後,nakaibi
+"nakayubi 1, nakaoyobe* 2（中指）",八丈,nakaibi
+"nakayubi 1, nakaoyobe* 2（中指）",富山県,"nakaebi, nakaebu"
+"nakayubi 1, nakaoyobe* 2（中指）",岩手,nagayobi
+"nakayubi 1, nakaoyobe* 2（中指）",頴娃町,nagayuQ B
+"nakayubi 1, nakaoyobe* 2（中指）",福井県大野市上打波,nagaibi
+"nakayubi 1, nakaoyobe* 2（中指）",大和浜,nahaibï
+"nakayubi 1, nakaoyobe* 2（中指）",麦屋東区,naauiba
+"nakayubi 1, nakaoyobe* 2（中指）",伊江島,nahawiibi
+"nakayubi 1, nakaoyobe* 2（中指）",今帰仁,nahaauibi
+"nakayubi 1, nakaoyobe* 2（中指）",首里,nakaiibi B
+"nakayubi 1, nakaoyobe* 2（中指）",伊良部,nahauibi
+"nakayubi 1, nakaoyobe* 2（中指）",石垣,nakaubi
+"nakayubi 1, nakaoyobe* 2（中指）",波照間,nagabï
+"nakayubi 1, nakaoyobe* 2（中指）",白保,"nagabï, nagabi"
+"nakayubi 1, nakaoyobe* 2（中指）",金武,nakaiibi C
 nakaza（中座）,福井県池田町西角間,naŋasi（厨房）
 nakaza（中座）,今帰仁,nahaazyaa（中座（中间的房间））
 nakaza（中座）,首里,nakaz̧ya B（地名）
@@ -30517,7 +30524,7 @@ ik-*,与那覇,bïkï
 ik-*,水納,biki
 ik-*,皆愛,bïkï
 ik-*,砂川,bïkï
-ikas-*,皆愛,bïkasï
+ikas-*（賭）,皆愛,bïkasï
 kayu（粥）,岩手,"kai, kɛ"
 kayu（粥）,埼玉,"kai, kææ, kee; okɛɛ, okee（御~）"
 kayu（粥）,千葉,"kai, kae, kææ"
@@ -30781,3 +30788,46 @@ oranda（阿蘭陀）,首里,uranda B
 oranda（阿蘭陀）,伊良部,uranda
 oranda（阿蘭陀）,石垣,uraanda
 oranda（阿蘭陀）,北奄美大島,unanda
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",津軽,kamori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",岩手,"kamori, koomore, konmori"
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",仙台,kamori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",秋田,kamori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",佐賀,"koomui, koomoi"
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",島根,koomuri
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",長崎,koomuru
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",鳥取,"koomoo, koomoori, konmoo, komori, konmori"
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",鹿児島,"koomoi, koorogi, komoi"
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",上甑島,koomoi
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",島原,koburi
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",伊賀,"komori, komoro, konburi, konmori"
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",山形小国,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",茨城,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",栃木,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",埼玉,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",千葉,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",石川,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",飛騨,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",福島,"konmoriko, konmoo"
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",富山県,konmoru
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",静岡,kooburi
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",岐阜,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",愛知,konmori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",八丈,kooburime
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",大和浜,xooburi
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",浅間,koomoori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",今帰仁,haabui
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",金武,kaabui C
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",伊良部,koomuri
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",水納,koomori
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",石垣,kaburï
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",小浜,kaburï
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",波照間,kḁpuru
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",竹富,koobui BC
+"kawabori 1, koubori 2, koumori 3, kouburi 4, koumuri 5, kawaburi 6（蝙蝠）",西表古見,kaaburu
+kawaboria*（蝙蝠）,瀬底,kaabuuyaa
+kawaboria*（蝙蝠）,首里,kaabuyaa B（也表示一种风筝）
+kawaboria*（蝙蝠）,鳩間,kaburee
+kawaboria*（蝙蝠）,与那国祖納,kubuya B
+"kawatori* 1, kawadori* 2",波照間,2 kapudurï
+"kawatori* 1, kawadori* 2",平良,1 kaatuz
+"kawatori* 1, kawadori* 2",佐良浜,1 kiibaQtuz
