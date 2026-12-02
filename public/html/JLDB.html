@@ -1410,6 +1410,8 @@ function closeIfOutside(e) {}
     }
 
     /* ============ 查询记录（本地持久化，最近 30 条，刷新不丢） ============ */
+    /* 胶囊宽度由 CSS 的 max-width + text-overflow 控制；这里只截超长串，
+       不再固定 15 字就把「namekuzi 1, nam...」截掉，宽屏上可以显示完整词形。 */
     var QH_KEY = 'jldb_query_history_v1', QH_MAX = 30, QH_TRUNC = 15;
     var qhTrack = document.getElementById('qhTrack');
     var qhScroll = document.getElementById('qhScroll');
@@ -2023,6 +2025,11 @@ function closeIfOutside(e) {}
       var sr = sep.getBoundingClientRect(), cr = box.getBoundingClientRect();
       if (!sr.top || !cr.top || !cr.height) return;
       var h = Math.round((sr.top - cr.top + 1) * 100) / 100;
+      /* 只做「几像素级」的微调：标题栏的自然高度是 52px，1025–1280px 断点下正文 h3
+         降到 27px，折线会高 3~4px，靠这里补齐。但正文标题一旦换成两行（长词条、
+         窄三栏），实测值会跳到 90px 以上——词族标题不该跟着长个子，否则标题上方
+         会空出一大块。所以上限锁在 56px（52 + 4），多出来的行数只留给左侧。 */
+      h = Math.max(48, Math.min(h, 56));
       if (h > 32 && h < 96) hdr.style.height = h + 'px';
     }
     window.__syncRootChrome = syncRootChrome;
@@ -4031,7 +4038,7 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
    → 胶囊横向拖到最左时，越出视口左缘的部分直接不可视，不会「透过标签看到」 */
 .query-history{display:flex;align-items:center;min-width:0;flex:0 0 auto;padding:1px 0;min-height:34px;}
 /* 标签：无底色、非按钮；padding-right 隔开适中的「右缘」 */
-.qh-label{flex:0 0 auto;padding-right:14px;
+.qh-label{flex:0 0 auto;padding-right:10px;
   font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--ink);white-space:nowrap;}
 /* 中间裁剪视口：其左右边界即「右缘 / 左缘」；超出的胶囊不可视，但可拖回 */
 .qh-viewport{position:relative;flex:1;min-width:0;overflow:hidden;min-height:34px;}
@@ -4225,7 +4232,7 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 .panel-mini-btn.icon-only svg{width:13px;height:13px;flex:0 0 auto;pointer-events:none;}
 .mobile-fold-toggle{display:none;}
 /* 清空按钮：完全复用面板右上角小按钮；margin-left 隔开适中的「左缘」 */
-#qhReset{margin-left:14px;flex:0 0 auto;}
+#qhReset{margin-left:10px;flex:0 0 auto;}
 .entry-current{margin-left:auto;font-size:12px;color:var(--title-ink);font-weight:700;
   max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .panel-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 16px;}
@@ -4486,7 +4493,12 @@ strong.bordered-text{
   overflow:visible;
 }
 @media (max-width:1024px){
-  .entry-tabs{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;}
+  /* 窄屏选项卡放不下时横滚。滚动容器会把内容裁到 padding box，选项卡下缘那道
+     8px 阴影会被裁掉（词族那行没有滚动容器，所以它的阴影正常）。这里在底部留出
+     同样高度的内边距给阴影，再用等量负外边距把布局高度收回 28+9=37px，
+     选项卡位置不变，阴影有地方画。 */
+  .entry-tabs{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+    padding-bottom:10px;margin-bottom:-1px;}
 }
 .entry-tabs::-webkit-scrollbar{display:none;}
 /* 倒挂的文件夹选项卡：只留下缘圆角（上缘直角压在破折线上），
@@ -4907,9 +4919,8 @@ strong.bordered-text{
      若在这里再裁一次会把面板外侧的柔和投影削成一条生硬蓝线（宽屏没有这层裁剪）。 */
   #listPanel{overflow:hidden;}
   .right-col{overflow:visible;}
-  /* 展开高度由脚本按视口可用空间算：短屏/两栏同时展开时自动收窄，
-     始终给正文留出可阅读的高度，页面不会溢出到屏幕外。 */
-  #listPanel.is-mobile-open,.right-col.is-mobile-open{height:var(--mobile-open-height, min(46vh,340px));}
+  /* 展开高度由脚本按内容体和正文最低可读高度算；变量未就绪时先用单栏上限兜底。 */
+  #listPanel.is-mobile-open,.right-col.is-mobile-open{height:var(--mobile-open-height, min(34vh,240px));}
   /* 正文高度由下方脚本按真机视口实测：扣掉顶栏、折叠条、版权条后填满剩余高度。
      这里用固定 height 而不是 min-height：面板高矮不再随词条长短变化，
      (1) 水晶渐变的百分比停靠点与宽屏版完全一致，随机查词不会再忽亮忽暗；
@@ -5412,15 +5423,13 @@ strong.bordered-text{
       if (f) { f.value = ''; f.dispatchEvent(new Event('change')); }
     });
   }
-  // 查询结果「复原」
+  // 查询结果「复原」：撤掉结果和高亮，但保留查询框里输入的文字（用户可能还要接着改）
   var clearBtn = $('clearResults');
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
       UI.mountResults([]);
       UI.setResultCount(0);
       UI.markMatches([]);
-      var i = $('searchInput');
-      if (i) { i.value = ''; }
     });
   }
 
@@ -5447,11 +5456,9 @@ strong.bordered-text{
   if (rootReset) {
     rootReset.addEventListener('click', function (e) {
       e.stopPropagation();
-      var si = $('searchInput');
-      if (si) si.value = '';
-      UI.mountResults([]);
-      UI.setResultCount(0);
-      UI.markMatches([]);
+      /* 词族侧「复原」只作用于词族模块：收起详情、恢复全量词族列表、清掉词族链接高亮。
+         查询结果（结果列表、计数、正文匹配高亮）与查询框输入都属于词表侧，保持不动；
+         这与查询结果「复原」不碰词族模块的行为对称。 */
       if (window.JLDBUI && window.JLDBUI.renderRootOptions) window.JLDBUI.renderRootOptions('');
       UI.showRoot(false);
       UI.currentRoot = null;
@@ -6343,9 +6350,14 @@ strong.bordered-text{
 
   function isMobile(){ return mq.matches; }
 
-  /* 展开高度自适应：短屏或两栏同时展开时，按「正文至少留 MIN_ENTRY 像素」倒推
-     两栏可用高度，避免正文被压到极限后整页溢出到屏幕外（收起后又恢复）。 */
-  var MIN_ENTRY = 120;
+  /* 手机端展开高度：按内容体和正文最低可读高度定，不再把腾出来的空间全塞给上下模块。
+     旋钮有四个：(1) 折叠条 53px（24px 小按钮 + 上下留白的自然高度）；
+     (2) 单栏展开上限 = min(34vh, 240px)，375×667 上是 227px，够显示 4~5 行词表；
+     (3) 两栏同时展开各 = min(26vh, 185px)，667 上是 173px，避免上下夹击正文；
+     (4) 正文保底 260px（标题两行 + 选项卡 + 两条字段），低于这个数滚动条就没有
+         实际可拖的内容。词表若只有 3 条记录，按内容收到约 180px，不留大块空白。
+     视口再矮也不把正文压薄，超出一屏的部分交给页面滚动。 */
+  var MIN_ENTRY = 260;
   var foldH = 53;
   function updateOpenHeight(){
     if (!isMobile() || !entry || !listPanel || !rightCol || !mainGrid || !shell) return;
@@ -6353,28 +6365,14 @@ strong.bordered-text{
                + (rightCol.classList.contains('is-mobile-open') ? 1 : 0);
     if (!opened) return;
     var vh = document.documentElement.clientHeight || window.innerHeight;
-    var gridCS = window.getComputedStyle(mainGrid);
-    var shellCS = window.getComputedStyle(shell);
-    var gridGap = parseFloat(gridCS.rowGap) || 0;
-    var shellGap = parseFloat(shellCS.rowGap) || 0;
-    var padB = parseFloat(shellCS.paddingBottom) || 0;
-    var footH = 0;
-    if (footer && window.getComputedStyle(footer).display !== 'none'){
-      footH = footer.getBoundingClientRect().height;
+    var h = opened === 2 ? Math.min(vh * .26, 185) : Math.min(vh * .34, 240);
+    if (listPanel.classList.contains('is-mobile-open')) {
+      /* 词表按实际条目数收缩：面板高度 = 折叠条 + 列表内容（含内边距）。 */
+      var pane = listPanel.querySelector('.list-pane:not([hidden])');
+      if (pane && pane.scrollHeight) h = Math.min(h, foldH + pane.scrollHeight);
     }
-    /* 用视口相对坐标（不叠加 pageYOffset）：滚动时这些量同步平移，不受影响。 */
-    var listH = listPanel.getBoundingClientRect().height;
-    var rightH = rightCol.getBoundingClientRect().height;
-    var top = entry.getBoundingClientRect().top;
-    var bottomUsed = rightH + gridGap + shellGap + footH + padB;
-    var fixed = (top - listH) + (bottomUsed - rightH);
-    var baseline = vh - fixed - foldH * 2;
-    var delta = Math.max(0, baseline - MIN_ENTRY);
-    var h = foldH + (opened === 2 ? Math.floor(delta / 2) : delta);
-    var cap = Math.min(vh * .46, 340);
-    if (h > cap) h = cap;
-    if (h < foldH) h = foldH;
-    document.documentElement.style.setProperty('--mobile-open-height', Math.round(h) + 'px');
+    h = Math.max(foldH + 40, Math.round(h));
+    document.documentElement.style.setProperty('--mobile-open-height', h + 'px');
   }
   function setListOpen(open){
     listPanel.classList.toggle('is-mobile-open', open);

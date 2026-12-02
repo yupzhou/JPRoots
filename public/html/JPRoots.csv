@@ -71,7 +71,7 @@ MdJ,Native,*enpera,鰭.e,名,,乌贼鳍。
 DialR (Southern),Native,*e,少.e.2,形,,少的。
 LMJ,Mimetic,*eka,eka,拟态,,自信、美丽、（方言）肥胖的人摇摇晃晃走路、严厉（与 ikai（厳）有关）、笑等。
 DialJ (Kinki),Mimetic,*epu,epu,拟声,,打嗝声。
-EMJ,Loan (Korean)?,*eti.sai,雀鷹.e,名,4.3,日本松雀鹰。
+EMJ,(?) Loan (Korean),*eti.sai,雀鷹.e,名,4.3,日本松雀鹰。
 DialJ,Native,*era,穴.e,名,,洞穴。
 MdJ,Native,*era,鰓.e.1,名,?2.2a/3,鳃、腮。
 "DialR (Amami, Miyako)",Native,*erabu,永良部.e,名,,琉球岛名。
@@ -100,7 +100,7 @@ PJ,Native,*i,斎.i,形,1.3a,清净的、神圣的。
 PJR,Native,*wi,猪.w,名,?1.1/2,猪。
 EMJ,Native,*ibi,鵁鶄.i,名,2.2x,夜鹭。
 MdJ+PR,Native,*ibi,苛.i.2,动,,欺负。
-,PJ?,*i[m]o,疣.i,名,2.5,疣。
+PJ?,,*i[m]o,疣.i,名,2.5,疣。
 PJ,Native,*i[b]o,鬱悒.i,形,B,烦闷的。引申为烧到冒烟。
 PJ,Native,*idǝ,挑.i,动,?B,挑战。
 PJ,Native,*ipi,家.i,名,2.3,家。
@@ -248,11 +248,12 @@ PR,Native,*oy,献.o,动,,献。
 PJ,Native,*ǝyǝ,及.ǝ,动,?A/B,够到、达到。手指的动作，引申义有「游泳、手指」。
 PJ,Native,*wǝkǝ ~ *woko ~ *woka,痴.w,名,?2.3/4/5,愚蠢。
 EMJ,Native,*wokozi,鰧.w,名,3.4,鲉鱼类。
-PJR,Loan (Sino-Japanese)?,*[o]ko ~ *[ǝ]ki,奥.o,名,?2.3,深处。
+PJR,(?) Native/Loan (Sino-Japanese),*[o]ko ~ *[ǝ]ki,奥.o,名,?2.3,遥远的时间或空间。或与「空.o」有关。
 ,Native,*w[o]k,招.w,动,?A,招来。okasu「冒犯」可能是其引申义（使…招来（不好的结果））。
 PJR,Native,*ǝk,置.ǝ,动,A,占据。引申义为「发迹、开始」。
 LMJ,Mimetic,*oku,噯.o,拟声,,嗝儿。
 PJ,Native,*ǝmǝ,面.ǝ,名,2.4,脸、表面。
+PJR,Native,*ǝmǝ,思.ǝ,动,B,思考。
 DialR (Yaeyama),Native,*omoza,猪.o,名,,猪。
 EMJ+PR,Loan (Sino-Japanese),*oni,鬼.o,名,2.3,鬼。疑似汉语借词（隱）。
 PJR,Native,*wǝnǝ,斧.w,名,2.3,斧。
@@ -266,7 +267,7 @@ PR,Native,*(w)oredum[i],初春.w,名,,
 EMJ,Native,*wori,檻.w,名,?2.3,（关动物等的）围栏、牢。
 PJ,Loan (Peakje),*(w)[o]r[i]...?,王.o,名,,（百济）国王。
 PR,Native,*oro,珊瑚.o,名,A,珊瑚。
-PJ,Native,*ǝrǝ,愚.ǝ,形动,,愚蠢的。
+PJ,Native,*ǝrǝ ~ *oro,愚.ǝ,形动,,愚蠢的。
 DialR (Miyako),Native,*oro,立.o,动,,起（鸡皮疙瘩）。
 PJR,Native,*ǝrǝ,降.ǝ,动,B,下降。
 PJR,Native,*wǝr,折.w,动,B,弯折成两层、折断成两半。
@@ -282,7 +283,7 @@ DialR (Miyako),Native,*oso,屈.o,动,,低头、蹲下。
 PJR,Native,*ǝs,押.ǝ,动,A,推、压。
 EMJ,Native,*osu,護田鳥.u,名,5.2,栗鳽、黑水鸡。
 MdJ,Mimetic,*ota,ota,拟态,,犹豫不前的样子。
-PR,Native,*ota[C]ate,故意.o,副,,故意地。
+PR,Native,*ota(C)ate,故意.o,副,,故意地。
 EMJ,Native,*woti,芸薹.w,名,2.2x,芸薹、油菜。
 PJ,Native,*wǝtǝ,遠.w,代,?2.1/2x,远指示。
 PJ,Native,*wǝtǝ,若.w.2,形?,,年轻的。
@@ -319,13 +320,13 @@ EMJ+PR,Native,"*sa{m,b}a",鮫.s,名,2.1,软骨鱼纲中除鳐形总目以外的�
 PJ,Native,*sar,去.s,动,?A,时期或季节到来、离开。
 PJ,Native,*saro,猿.s,名,2.5,猿猴。
 PJ,Native,*siko ?< *si+ko,醜.s,名,2.3,强壮而可怕、丑恶。
-PJR,Native,*si,死.s,名,?1.1,死亡。
+PJR,Native,*si,死.s,名,?1.1,死亡。中古存在词干变体「*so」。
 PJR,Native,*si,肉.s,名,1.3a?,肉。
 DialR (Southern),Native,*s[u]za,砂糖黍.s,名,,甘蔗。
 PJ,Native,*soni,鴗.s,名,2.2b,普通翠鸟。
 PJR,Native,*so,醋.s,名,1.3a,醋，带酸味的液体。
 PR,Native,"*tek{a,o}ti",車輪梅.t,名,,厚叶石斑木。
-PJR,Native (Loan?),*tora,虎.t,名,,虎。日本没有也未曾有野生虎‌，但疑似存在半岛词形。‌或为借词。
+PJR,(?) Native/Loan (Chinese),*tora,虎.t,名,,虎。日本没有也未曾有野生虎‌，但疑似存在半岛词形。‌或为借词。
 PJR,Native,*tǝri,鳥.t,名,2.1,鸟。
 PJR,Native,*toto,槌.t,名,2.4/5,剑柄的先端、槌。
 EMJ,Native,*uwa,飢.u,动,B,饥饿、疲劳。
