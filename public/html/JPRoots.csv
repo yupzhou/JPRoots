@@ -252,11 +252,14 @@ PJR,(?) Native/Loan (Sino-Japanese),*[o]ko ~ *[ǝ]ki,奥.o,名,?2.3,遥远的时
 ,Native,*w[o]k,招.w,动,?A,招来。okasu「冒犯」可能是其引申义（使…招来（不好的结果））。
 PJR,Native,*ǝk,置.ǝ,动,A,占据。引申义为「发迹、开始」。
 LMJ,Mimetic,*oku,噯.o,拟声,,嗝儿。
+EMJ,Native,*oma,怖.o,动,?B,害怕。
 PJ,Native,*ǝmǝ,面.ǝ,名,2.4,脸、表面。
+PJR,Native,*[ǝ]m[ǝ],重.ǝ,形,A,重的。
 PJR,Native,*ǝmǝ,思.ǝ,动,B,思考。
 DialR (Yaeyama),Native,*omoza,猪.o,名,,猪。
 EMJ+PR,Loan (Sino-Japanese),*oni,鬼.o,名,2.3,鬼。疑似汉语借词（隱）。
 PJR,Native,*wǝnǝ,斧.w,名,2.3,斧。
+PJ,Native,*ǝnǝ,己.ǝ,代,2.1,自己。
 EMJ,Native,*opopi,苜蓿.o,名,3.7a,南苜蓿。
 PR,Native,*o[p]eka,役職.o,名,,职责。
 MdJ,Loan (Sino-Japanese),*woQ.to.sei,膃肭臍.w,名,,北海狗‌。源于汉语，进一步的来源是 Ainu 语。
@@ -287,6 +290,7 @@ PR,Native,*ota(C)ate,故意.o,副,,故意地。
 EMJ,Native,*woti,芸薹.w,名,2.2x,芸薹、油菜。
 PJ,Native,*wǝtǝ,遠.w,代,?2.1/2x,远指示。
 PJ,Native,*wǝtǝ,若.w.2,形?,,年轻的。
+PJR,Native,*ǝtǝ,弟.ǝ,名,?2.3,弟弟、妹妹。兄弟姐妹中的年轻者。
 EMJ,Native,*oto,大人.o,名,,一族或集团的主要人物。
 EMJ,Native,*opu,白貝.o,名,,库页岛马珂蛤。
 PJR,Native,*ǝp,負.ǝ,动,?B,背负，抽象含义为「适合」。
@@ -298,7 +302,7 @@ PJ,Native,*opos,唖.o,动,?A,哑。
 EMJ,Loan (Sino-Japanese),*waũ.waku,枉惑.w,名,,做偏离正道的行为迷惑他人。方言中常有第二辅音 *w > y 且在前插入 -t-。
 PJ,Native,*wodi,劣.w,形,A,拙劣的、软弱的。
 PJR,Native,*ǝdǝ,驚.ǝ,动,?A,受惊吓、害怕。
-EMJ+PR,Native,*oso < *ǝsǝ,恐.ǝ,形,B,可怕的。
+EMJ+PR,Native,*oso,恐.o,形,B,可怕的。
 LMJ,Loan (Ainu),*rakko,猟虎.r,名,,海獭。
 LMJ,Loan (Sino-Japanese),*raku,楽.r,拟态,,心情轻松。
 MdJ+PR,Loan (Sino-Japanese),*raQ.kyou ?< *ratu.kiu,辣韮.r,名,,藠头。
@@ -335,7 +339,10 @@ PJ,Native,*wokera,朮.w,名,3.2a,苍术。
 PJR,Native,*oma,馬.o,名,2.3,马。
 PJR,Native,*iw[o],魚.i,名,2.1,鱼。
 PJR,Native,*o,牛.o,名,1.1?,牛。
+PJ,Native,*wǝsǝ,軽率.w,名,,轻率。可能与「早稲.w」同源。
 PJ,Native,*[w]oya,礼.w,名,?2.1/2x,礼仪。变体 *wiya。
+PJ,Native,*odo,渦.o,,?2.3/4,漩涡。
+PR,Native,*odo,布団.o,,C,被褥。可能与「布団.o」同源。
 PJR,Native,*wa,環.w,名,1.3a,圆环。
 PJ,Native,*wa,倭.w,名,,倭（委）国。
 PJR,Native,*wa,我.w,代,1.3a,第一人称。

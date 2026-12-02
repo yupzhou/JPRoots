@@ -74,14 +74,14 @@
           <select id="wd_fFilter" style="display:none"><option value="">词族选择 ...</option></select>
         </div>
 
-        <!-- 右侧只是一个放大镜标志，不再是按钮 -->
-        <span class="search-glass" id="searchBtn" title="查询（也可输入右斜杠 / ）" aria-label="查询">
+        <!-- 右侧放大镜：与清空叉号同款可点按钮（悬停反馈 + 手型光标） -->
+        <button type="button" class="search-glass" id="searchBtn" title="查询（也可输入右斜杠 / ）" aria-label="查询">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="M15.4 15.4 L21 21" />
           </svg>
-        </span>
+        </button>
 
        </div><!-- /.search-row -->
 
@@ -215,7 +215,7 @@
           </div>
           <!-- 词族分区选项卡（tablist）：复刻左侧正文的文件夹选项卡，点击跳到对应小节 -->
           <nav class="entry-tabs root-tabs" id="rootTabs" role="tablist" aria-label="词族分区"></nav>
-          <div class="root-modal-body">
+          <div class="entry-blocks root-modal-body">
             <div id="root-details"></div>
             <div id="root-family-table"></div>
             <div class="card-footer">
@@ -1290,11 +1290,21 @@ function closeIfOutside(e) {}
         if (this.scrollTop + this.clientHeight >= this.scrollHeight - 40) appendRootBatch();
       }, { passive: true });
 
-    // 搜索功能：左侧词表查词（词族列表的输入过滤见下方统一 input 监听）
-    searchBtn.addEventListener("click", () => { searchWord(true); });
+    // 显式提交（回车 / 搜索按钮）：词表查词 + 词族列表按当前输入重新过滤。
+    // 输入框的 input 事件本来就会实时过滤词族，但词族「复原」会把列表恢复成全量；
+    // 此时若只按回车（输入未变、没有 input 事件），词族列表就不会再过滤，
+    // 与「查询结果复原后回车仍能重查词」不对称，所以提交时主动重跑一次。
+    function submitSearch() {
+      var si = document.getElementById('searchInput');
+      if (window.JLDBUI && window.JLDBUI.renderRootOptions) {
+        window.JLDBUI.renderRootOptions(si ? si.value : '');
+      }
+      searchWord(true);
+    }
+    searchBtn.addEventListener("click", submitSearch);
 
     searchInput.addEventListener("keypress", (event) => {
-      if (event.key === "Enter") { event.preventDefault(); searchWord(true); }
+      if (event.key === "Enter") { event.preventDefault(); submitSearch(); }
     });
 
     // 随机搜索功能
@@ -1539,8 +1549,11 @@ function closeIfOutside(e) {}
     /* 拖拽 / 滚轮横向滚动：鼠标或手指抓取左右移动词条 */
     if (qhScroll) {
       var qhDown = false, qhStartX = 0, qhStartLeft = 0, qhMoved = false;
+      qhScroll.addEventListener('dragstart', function (e) { e.preventDefault(); });
       qhScroll.addEventListener('mousedown', function (e) {
         if (e.button !== 0) return;
+        /* 吞掉原生文本选择/按钮拖拽，只保留自己的 scrollLeft 跟随，手感更跟手。 */
+        e.preventDefault();
         qhDown = true; qhMoved = false; qhStartX = e.pageX; qhStartLeft = qhScroll.scrollLeft;
         qhScroll.classList.add('is-grabbing');
       });
@@ -1597,7 +1610,7 @@ function closeIfOutside(e) {}
         if (window.JLDBUI && window.JLDBUI.setActiveTab) window.JLDBUI.setActiveTab('words');
         return true;
       }
-      searchWord(true);
+      submitSearch();
       return false;
     }
 
@@ -2039,8 +2052,73 @@ function closeIfOutside(e) {}
       __rootChromeTimer = setTimeout(syncRootChrome, 120);
     });
 
-    // 词族宝典的分区选项卡：外观与正文选项卡完全一致（.entry-tab），
-    // 点击平滑滚到对应小节；滚动时高亮当前小节。
+    /* 分区选项卡的唯一交互实现：正文五分区与词族两分区共用。
+       bar 内是 .entry-tab 按钮，scroller 是独立的正文滚动容器，blocks 是带 data-block 的小节。
+       点击滚到目标小节并锁定高亮；用户自己滚动/触摸后解锁，改由滚动位置推断当前小节。 */
+    function bindSectionTabs(bar, scroller, blocks, opts) {
+      if (!bar || !scroller || !blocks || !blocks.length) return null;
+      opts = opts || {};
+      var pinned = null;
+      function barH() { return bar.offsetHeight || 0; }
+      function find(key) {
+        for (var i = 0; i < blocks.length; i++) {
+          if (blocks[i].getAttribute('data-block') === key) return blocks[i];
+        }
+        return null;
+      }
+      function markActive(block) {
+        if (!block) return;
+        var key = block.getAttribute('data-block');
+        Array.prototype.forEach.call(bar.querySelectorAll('.entry-tab'), function (b) {
+          var on = b.getAttribute('data-block') === key;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+      function syncActive() {
+        if (pinned) return;
+        // 与正文同一判据：进入「选项卡下缘 + 10px」这条线的最靠上小节
+        var edge = scroller.getBoundingClientRect().top + barH() + 10;
+        var bestTop = -Infinity, active = null;
+        blocks.forEach(function (b) {
+          var t = b.getBoundingClientRect().top;
+          if (t <= edge && t > bestTop) { bestTop = t; active = b; }
+        });
+        markActive(active || blocks[0]);
+      }
+      /* 目标小节滚到滚动容器顶部再下让「选项卡高度 + 8px」，
+         与正文/词族统一的固定头部高度一致（两处 .entry-blocks padding-top 都是 37px）。 */
+      function jump(key) {
+        var target = find(key);
+        if (!target) return;
+        var sr = scroller.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        var top = Math.max(0, scroller.scrollTop + (tr.top - sr.top) - barH() - 8 - (opts.jumpGap || 0));
+        try { scroller.scrollTo({ top: top, behavior: 'smooth' }); }
+        catch (err) { scroller.scrollTop = top; }
+        pinned = key;
+        markActive(target);
+      }
+      bar.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.entry-tab') : null;
+        if (btn) jump(btn.getAttribute('data-block'));
+      });
+      ['wheel', 'touchstart'].forEach(function (ev) {
+        scroller.addEventListener(ev, function () { pinned = null; }, { passive: true });
+      });
+      scroller.addEventListener('scroll', syncActive, { passive: true });
+      var state = {
+        bar: bar, scroller: scroller, blocks: blocks,
+        mark: markActive, pin: jump,
+        unpin: function () { pinned = null; },
+        reset: function () { pinned = null; syncActive(); },
+        setBlocks: function (list) { blocks = list; state.blocks = list; syncActive(); }
+      };
+      state.reset();
+      return state;
+    }
+
+    // 词族宝典的分区选项卡：外观与交互全部复用正文那套（.entry-tab + bindSectionTabs），
+    // 这里只负责按 pjr / 同源词表是否有数据生成小节与按钮。
     function buildRootTabs(showInfo, showWords) {
       var bar = document.getElementById('rootTabs');
       var body = document.querySelector('#rootModalContent .root-modal-body');
@@ -2056,7 +2134,7 @@ function closeIfOutside(e) {}
       bar.style.display = '';
       bar._defs = seen;
       seen.forEach(function (d, i) {
-        d[2].setAttribute('data-tab-block', d[0]);
+        d[2].setAttribute('data-block', d[0]);
         var b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('role', 'tab');
@@ -2064,48 +2142,24 @@ function closeIfOutside(e) {}
         b.className = 'entry-tab' + (i === 0 ? ' is-active' : '');
         b.setAttribute('data-block', d[0]);
         b.textContent = d[1];
-        b.addEventListener('click', function () {
-          var sr = body.getBoundingClientRect(), tr = d[2].getBoundingClientRect();
-          var top = Math.max(0, body.scrollTop + (tr.top - sr.top) - 10);
-          try { body.scrollTo({ top: top, behavior: 'smooth' }); }
-          catch (err) { body.scrollTop = top; }
-          // 点击后锁定高亮，直到用户自己滚动再交还给滚动侦测（与正文选项卡一致）
-          bar._pinned = d[0];
-          markRootActive(d[0]);
-        });
         bar.appendChild(b);
       });
-      function markRootActive(key) {
-        Array.prototype.forEach.call(bar.children, function (x) {
-          var on = x.getAttribute('data-block') === key;
-          x.classList.toggle('is-active', on);
-          x.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-      }
-      bar._mark = markRootActive;
-      // 滚动侦测只绑一次：小节元素常驻，引用保存在 bar._defs 上，每次重建时自动更新
-      if (!bar._scrollBound) {
-        bar._scrollBound = true;
-        body.addEventListener('scroll', function () {
-          if (bar._pinned || !bar._defs || !bar._defs.length) return;
-          var edge = body.getBoundingClientRect().top + 18;
-          var activeKey = bar._defs[0][0];
-          bar._defs.forEach(function (d) {
-            if (d[2].getBoundingClientRect().top <= edge) activeKey = d[0];
-          });
-          if (bar._mark) bar._mark(activeKey);
-        }, { passive: true });
-        ['wheel', 'touchstart'].forEach(function (ev) {
-          body.addEventListener(ev, function () { bar._pinned = null; }, { passive: true });
-        });
-      }
-      bar._pinned = null;
-      if (bar._mark) bar._mark(seen[0][0]);
+      // 交互（跳转 / 滚动高亮 / 解锁）全部交给共用实现；小节节点常驻，只在重建时更新引用
+      var blocks = seen.map(function (d) { return d[2]; });
+      if (!bar._tabs) bar._tabs = bindSectionTabs(bar, body, blocks);
+      else bar._tabs.setBlocks(blocks);
       body.scrollTop = 0;
+      if (bar._tabs) bar._tabs.reset();
     }
 
     // 显示词根信息函数 (整合词族卡片与树状演化列表)
-      function showRootInfo(rootName) {        const rootInfo = rootData.find(item => item.root === rootName);
+      function showRootInfo(rootName, opts) {
+        opts = opts || {};
+        /* 同源词树里点词：若仍是当前词族，整棵树与选项卡内容都不变，
+           没必要重建——buildRootTabs() 会把 body.scrollTop 归零。
+           直接返回，保留用户原来的浏览位置（含已选中的「同源词表」选项卡）。 */
+        if (opts.keepScroll && window.JLDBUI && window.JLDBUI.currentRoot === rootName) return;
+        const rootInfo = rootData.find(item => item.root === rootName);
 
         // 1. 更新标题栏信息
         const nameSpan = document.querySelector('#root-name .highlight-root');
@@ -2311,7 +2365,10 @@ function closeIfOutside(e) {}
             const link = e.target.closest('.family-word-link');
             if (!link) return;
             closeRootModal(); // 关闭弹窗
-            displayWordInfo(link.getAttribute('data-word')); // 跳转并显示单词详情
+            // 带上当前词族：复合词在同源词树里点开后仍留在本族，且树不回到顶端
+            displayWordInfo(link.getAttribute('data-word'), {
+              fromRoot: (window.JLDBUI && window.JLDBUI.currentRoot) || ''
+            });
           });
         }
         if (window.JLDBUI) window.JLDBUI.refreshCompareButtons();
@@ -3011,57 +3068,15 @@ function closeIfOutside(e) {}
         infoHTML += `</div></div>`;
         container.innerHTML = infoHTML;
 
-        // 分区锚点交互：滚动容器在单列时是 .word-info，对比态是 .cmp-col；
-        // 宽屏双栏下多个区块同行，高亮按“最靠上且已进入视口”的那一行取首个区块。
+        // 分区选项卡交互与词族共用 bindSectionTabs；这里只负责找出本词渲染出的小节。
+        // 宽屏双栏下多个区块同行，高亮取“最靠上且已进入视口”的那一块。
         (function bindEntryTabs(host) {
           var bar = host.querySelector('.entry-tabs');
           if (!bar || getComputedStyle(bar).display === 'none') return;
           var blocks = Array.prototype.slice.call(host.querySelectorAll('.entry-block'));
           if (!blocks.length) return;
           // 滚动容器是正文区本身；标题 / 破折线 / 选项卡构成不滚动的固定头部
-          var scroller = host.querySelector('.entry-blocks') || host;
-          var btns = Array.prototype.slice.call(bar.querySelectorAll('.entry-tab'));
-          // 点击后锁定目标高亮，直到用户自己滚动再交还给滚动侦测。
-          // 超长分区（如方言地图）滚到底时目标仍在视口下半部，锁定可避免高亮错乱。
-          var pinned = null;
-          function barH() { return bar.offsetHeight || 0; }
-          function markActive(block) {
-            if (!block) return;
-            var key = block.getAttribute('data-block');
-            btns.forEach(function (b) {
-              var on = b.getAttribute('data-block') === key;
-              b.classList.toggle('is-active', on);
-              b.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-          }
-          function syncActive() {
-            if (pinned) return;
-            var edge = scroller.getBoundingClientRect().top + barH() + 10;
-            var bestTop = -Infinity, active = null;
-            blocks.forEach(function (b) {
-              var t = b.getBoundingClientRect().top;
-              if (t <= edge && t > bestTop) { bestTop = t; active = b; }
-            });
-            markActive(active || blocks[0]);
-          }
-          bar.addEventListener('click', function (e) {
-            var btn = e.target.closest ? e.target.closest('.entry-tab') : null;
-            if (!btn) return;
-            var key = btn.getAttribute('data-block'), target = null;
-            blocks.forEach(function (b) { if (b.getAttribute('data-block') === key) target = b; });
-            if (!target) return;
-            var sr = scroller.getBoundingClientRect(), tr = target.getBoundingClientRect();
-            var top = Math.max(0, scroller.scrollTop + (tr.top - sr.top) - barH() - 8);
-            try { scroller.scrollTo({ top: top, behavior: 'smooth' }); }
-            catch (err) { scroller.scrollTop = top; }
-            pinned = key;
-            markActive(target);
-          });
-          ['wheel', 'touchstart'].forEach(function (ev) {
-            scroller.addEventListener(ev, function () { pinned = null; }, { passive: true });
-          });
-          scroller.addEventListener('scroll', syncActive, { passive: true });
-          syncActive();
+          bindSectionTabs(bar, host.querySelector('.entry-blocks') || host, blocks);
         })(container);
         // 正文重绘后把右栏标题栏高度重新对到这条破折线上
         if (window.__syncRootChrome) requestAnimationFrame(window.__syncRootChrome);
@@ -3531,7 +3546,11 @@ function closeIfOutside(e) {}
     };
 
     // 统一选词入口：查询记录、词表高亮、词族宝典联动都只在这里发生
-    function displayWordInfo(word) {
+    // opts.fromRoot：从同源词树点进来时带上当前展示的词族。
+    // 复合词常有多个 wd_f（如 eto = 兄.y|弟.ǝ），默认取 families[0] 会跳到别的族；
+    // 这里优先匹配当前族，并让 showRootInfo 保留原滚动位置。
+    function displayWordInfo(word, opts) {
+      opts = opts || {};
       if (!wordIndex.get(word)) return;
       qhRecord(word, 'word');
       if (window.JLDBUI) {
@@ -3539,7 +3558,11 @@ function closeIfOutside(e) {}
         window.JLDBUI.syncActive(word);
         const info = wordIndex.get(word);
         const families = String(info.wd_f || '').split(/\||｜/).map(s => s.trim()).filter(Boolean);
-        if (families.length) showRootInfo(families[0]);
+        if (families.length) {
+          const fromRoot = opts.fromRoot || '';
+          const picked = (fromRoot && families.indexOf(fromRoot) >= 0) ? fromRoot : families[0];
+          showRootInfo(picked, { keepScroll: !!fromRoot && picked === fromRoot });
+        }
         else {
           window.JLDBUI.currentRoot = null;
           window.JLDBUI.showRoot(false, '该词条暂未标注词族');
@@ -3999,9 +4022,12 @@ a{color:var(--accent-deep);}
 .search-panel > .search-row{position:relative;z-index:3;}
 .search-panel > .query-history{position:relative;z-index:1;}
 /* 左侧放大镜只是标志，不显示为按钮 */
-.search-glass{flex:0 0 auto;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;
-  color:var(--orig-blue);cursor:default;}
-.search-glass svg{display:block;}
+/* 放大镜与框内清空叉号同款：可点按钮、手型光标、悬停淡化 */
+.search-glass{flex:0 0 auto;box-sizing:border-box;width:24px;height:24px;padding:0;
+  border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--orig-blue);cursor:pointer;transition:opacity .16s ease;}
+.search-glass:hover{opacity:.6;}
+.search-glass svg{display:block;pointer-events:none;}
 
 /* 让下拉以「搜索框面板」为定位参照，从而完整落在正文之上 */
 .search-row > .search-input-zone{position:static;}
@@ -4043,9 +4069,11 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 /* 中间裁剪视口：其左右边界即「右缘 / 左缘」；超出的胶囊不可视，但可拖回 */
 .qh-viewport{position:relative;flex:1;min-width:0;overflow:hidden;min-height:34px;}
 .qh-scroll{overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;white-space:nowrap;min-height:34px;
-  scrollbar-width:none;-ms-overflow-style:none;cursor:grab;scroll-behavior:smooth;}
+  scrollbar-width:none;-ms-overflow-style:none;cursor:move;scroll-behavior:auto;
+  -webkit-user-select:none;user-select:none;}
 .qh-scroll::-webkit-scrollbar{display:none;}
-.qh-scroll.is-grabbing{cursor:grabbing;}
+/* 拖动时连胶囊自身的 pointer 光标也压成十字箭头，避免手形/手抓与移动光标混用。 */
+.qh-scroll.is-grabbing,.qh-scroll.is-grabbing *{cursor:move !important;}
 .qh-track{display:flex;align-items:center;gap:8px;padding:2px 0;min-height:30px;}
 /* 胶囊区「内侧」左右阴影：压在下层胶囊上，形成两侧上方投下的层次；不拦截拖拽。
    范围收窄到 6px，仅作细边缘，避免深色带过宽 */
@@ -4116,7 +4144,7 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 #stellaStandalone:focus-visible,
 .standalone-btn:focus-visible{outline:2px solid rgba(0,86,179,.5);outline-offset:2px;}
 /* 胶囊：复用查询框叉号/三角按钮的质感，悬停只提亮、不上移不加影 */
-.qh-pill{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+.qh-pill{display:inline-flex;align-items:center;flex:0 0 auto;
   max-width:240px;height:28px;padding:0 4px 0 11px;border-radius:8px;cursor:pointer;
   border:1px solid rgba(255,255,255,.9);
   background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(222,234,245,.42));
@@ -4393,13 +4421,13 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 #searchResults .result-item{margin:0;}
 .result-list{font-size:15px;}
 .separator2{border-top:1px solid #ccc;margin:2px 0;}
-/* 三处默认提示统一：以「词族宝典」提示为基准，且都在各自框位正中间 */
+/* 三处默认提示统一：以「词族宝典」提示为基准，统一贴在各自框位顶部 */
 .welcome-block p,#searchResults .empty-hint,#root-details .empty-hint,.root-placeholder p,#wordList .fav-empty-hint{
   font-family:var(--body-font);font-size:15px;color:#8b9db1;
   letter-spacing:.05em;line-height:1.8;font-style:normal;font-weight:400;
   text-align:center;margin:0;
 }
-#searchResults .empty-hint,#wordList .fav-empty-hint{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);padding:0 18px;}
+#searchResults .empty-hint,#wordList .fav-empty-hint{position:static;transform:none;padding:14px 18px 0;}
 /* 收藏夹欢迎文字：初始隐藏，列表为空时由虚拟列表 inline display='' 恢复显示 */
 
 /* ================================================================
@@ -4476,7 +4504,10 @@ strong.bordered-text{
    线在选项卡顶上保持连续，选项卡像是从线下面垂下来，而不是把线压出一个缺口。
    下缘只要极淡的一层投影：1px 高的本体 + 6px 模糊，boost 到 .9 也只是在紧邻
    线下方压暗一点点（换成渐变条会变成一条明显的黑带，已被否掉）。 */
+/* 与词族 .card-header 一样用「下边框」画线：缩放/非整数像素下，线始终盖在选项卡顶边之上，
+   不会出现正文标签比折线下缘多探出 1px 的情况。box-sizing 保证总高度仍是 1px。 */
 .entry-head .separator{position:relative;z-index:2;margin:5px -18px 0;
+  box-sizing:border-box;height:1px;border-top:0;border-bottom:1px solid var(--orig-blue);
   box-shadow:0 2px 6px rgba(46,70,98,.9);}
 .entry-blocks{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   margin-top:-37px;padding-top:37px;
@@ -4558,7 +4589,7 @@ strong.bordered-text{
 .word-info th,.word-info td{border-bottom:1px solid #dee2e6;padding:6px 9px;text-align:left;}
 .word-info th{background:#f8f9fa;font-weight:700;color:var(--orig-blue);}
 .word-info .dialect-map{border-radius:6px;}
-.welcome-block{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);padding:0 24px;text-align:center;}
+.welcome-block{position:static;transform:none;padding:16px 24px 0;text-align:center;}
 /* 放在 .word-info p 之后，覆盖其深色文字，使三处提示完全一致 */
 .welcome-block p{font-family:var(--body-font);font-size:15px;color:#8b9db1;
   letter-spacing:.05em;line-height:1.8;font-style:normal;font-weight:400;text-align:center;margin:0;}
@@ -4626,12 +4657,15 @@ strong.bordered-text{
 .root-modal-content{position:absolute;inset:49px 0 0;display:flex;flex-direction:column;min-height:0;
   background:transparent;border:0;border-radius:0;box-shadow:none;}
 .root-panel::before{display:none;}
-/* 头部固定、正文独立滚动：与左侧词条正文（.entry-head + .entry-blocks）同一套结构，
-   滚动条因此只出现在正文区，且不会把标题带走 */
-.root-modal-body{flex:1;min-height:0;overflow-y:auto;padding:12px 16px 16px;overscroll-behavior:contain;}
-/* 词族分区选项卡：与左侧正文选项卡同一套外观（.entry-tab），贴在词族标题的破折线下；
-   只有两枚，不会溢出，不设滚动容器，避免把选项卡的底部阴影裁掉 */
-#rootTabs{flex:0 0 auto;margin:0;padding:0 16px;overflow:visible;}
+/* 头部固定、正文独立滚动：直接复用正文的 .entry-blocks（同一条 -37px 负边距规则），
+   所以滚动内容会像左侧一样从选项卡下方穿过，而不是被选项卡行裁断/挡住。
+   这里只覆盖词族自己的左右内边距与滚动条位置，不再另写一套「头部 + 滚动体」结构。 */
+.root-modal-body{flex:1;min-height:0;overflow-y:auto;
+  padding:37px 16px 16px;margin-right:0;overscroll-behavior:contain;}
+/* 词族分区选项卡：外观与行为都复用正文的 .entry-tabs / .entry-tab，
+   只保留词族自己的 16px 左右内边距；下方留 9px 与正文选项卡行一致，
+   这样 .entry-blocks 的 -37px 能把正文顶点抬到选项卡上缘。 */
+#rootTabs{flex:0 0 auto;margin:0 0 9px;padding:0 16px;overflow:visible;}
 
 /* ---------- 词族窗口的第二个标签：词族星系（stella mini） ----------
    外观直接复用 .list-tabbar / .list-tab，只把字号与内边距压低，
@@ -4919,8 +4953,10 @@ strong.bordered-text{
      若在这里再裁一次会把面板外侧的柔和投影削成一条生硬蓝线（宽屏没有这层裁剪）。 */
   #listPanel{overflow:hidden;}
   .right-col{overflow:visible;}
-  /* 展开高度由脚本按内容体和正文最低可读高度算；变量未就绪时先用单栏上限兜底。 */
-  #listPanel.is-mobile-open,.right-col.is-mobile-open{height:var(--mobile-open-height, min(34vh,240px));}
+  /* 展开高度彼此独立：词表 = A（单开上限的 2/3），词族 = C（单开上限）。
+     双开时直接叠加 A / B / C，不再互相压缩；变量未就绪时先按各自上限兜底。 */
+  #listPanel.is-mobile-open{height:var(--mobile-list-open-height, min(22.7vh,160px));}
+  .right-col.is-mobile-open{height:var(--mobile-root-open-height, min(34vh,240px));}
   /* 正文高度由下方脚本按真机视口实测：扣掉顶栏、折叠条、版权条后填满剩余高度。
      这里用固定 height 而不是 min-height：面板高矮不再随词条长短变化，
      (1) 水晶渐变的百分比停靠点与宽屏版完全一致，随机查词不会再忽亮忽暗；
@@ -6350,29 +6386,29 @@ strong.bordered-text{
 
   function isMobile(){ return mq.matches; }
 
-  /* 手机端展开高度：按内容体和正文最低可读高度定，不再把腾出来的空间全塞给上下模块。
-     旋钮有四个：(1) 折叠条 53px（24px 小按钮 + 上下留白的自然高度）；
-     (2) 单栏展开上限 = min(34vh, 240px)，375×667 上是 227px，够显示 4~5 行词表；
-     (3) 两栏同时展开各 = min(26vh, 185px)，667 上是 173px，避免上下夹击正文；
-     (4) 正文保底 260px（标题两行 + 选项卡 + 两条字段），低于这个数滚动条就没有
-         实际可拖的内容。词表若只有 3 条记录，按内容收到约 180px，不留大块空白。
-     视口再矮也不把正文压薄，超出一屏的部分交给页面滚动。 */
+  /* 手机端展开高度：A / B / C 彼此独立，双开时直接叠加，不再互相压缩。
+     A = 词表单开高度 = 旧单开上限的 2/3；短词表仍按实际条目数收缩，不留空白。
+     B = 词表展开时的正文高度：只扣掉词表 A 与词族折叠条，词族再展开也不缩短。
+     C = 词族单开高度 = 旧单开上限；词族内部滚动，不按条目数压缩。
+     三块相加超出一屏时交给页面滚动，正文仍保留 MIN_ENTRY 的可滚高度。 */
   var MIN_ENTRY = 260;
   var foldH = 53;
+  var MOBILE_OPEN_CAP_VH = .34;
+  var MOBILE_OPEN_CAP_PX = 240;
+  var LIST_OPEN_RATIO = 2 / 3;
   function updateOpenHeight(){
-    if (!isMobile() || !entry || !listPanel || !rightCol || !mainGrid || !shell) return;
-    var opened = (listPanel.classList.contains('is-mobile-open') ? 1 : 0)
-               + (rightCol.classList.contains('is-mobile-open') ? 1 : 0);
-    if (!opened) return;
+    if (!isMobile() || !listPanel || !rightCol || !mainGrid || !shell) return;
     var vh = document.documentElement.clientHeight || window.innerHeight;
-    var h = opened === 2 ? Math.min(vh * .26, 185) : Math.min(vh * .34, 240);
+    var cap = Math.min(vh * MOBILE_OPEN_CAP_VH, MOBILE_OPEN_CAP_PX);
+    var listH = Math.round(cap * LIST_OPEN_RATIO);
     if (listPanel.classList.contains('is-mobile-open')) {
       /* 词表按实际条目数收缩：面板高度 = 折叠条 + 列表内容（含内边距）。 */
       var pane = listPanel.querySelector('.list-pane:not([hidden])');
-      if (pane && pane.scrollHeight) h = Math.min(h, foldH + pane.scrollHeight);
+      if (pane && pane.scrollHeight) listH = Math.min(listH, foldH + pane.scrollHeight);
     }
-    h = Math.max(foldH + 40, Math.round(h));
-    document.documentElement.style.setProperty('--mobile-open-height', h + 'px');
+    var rootH = Math.round(cap);
+    document.documentElement.style.setProperty('--mobile-list-open-height', Math.max(foldH + 40, listH) + 'px');
+    document.documentElement.style.setProperty('--mobile-root-open-height', Math.max(foldH + 40, rootH) + 'px');
   }
   function setListOpen(open){
     listPanel.classList.toggle('is-mobile-open', open);
@@ -6397,8 +6433,8 @@ strong.bordered-text{
   }
 
   /* 正文自适应：按实测视口高度扣掉「标题 + 查询栏 + 标签栏 + 右栏折叠条 + 版权条」，
-     把剩余高度设为正文最小高度，保证短屏一屏能同时看到下面两栏，长屏正文自然变高。
-     不用固定 250px 估值；横竖屏切换、地址栏伸缩、左右栏展开/收起都会重算。 */
+     把剩余高度设为正文最小高度。词表一展开就锁定 B：右栏按折叠条计，
+     即使词族随后展开也不再压缩正文（A / B / C 直接叠加，页面滚动吸收溢出）。 */
   var entry = document.querySelector('.entry-panel');
   var shell = document.querySelector('.app-shell');
   var mainGrid = document.querySelector('.main-grid');
@@ -6410,7 +6446,7 @@ strong.bordered-text{
        若用 visualViewport.height（地址栏伸缩时会变小），算出的正文偏矮，
        剩余空间被 grid 的 auto 行平分，就会在标签栏与正文之间出现莫名的空隙。 */
     var vh = document.documentElement.clientHeight || window.innerHeight;
-    /* 展开高度先按可用空间收窄，正文才能稳定留在 MIN_ENTRY 以上、整页不溢出。 */
+    /* 先把 A / C 算好；正文只认词表是否展开，不受词族展开状态影响。 */
     updateOpenHeight();
     var shellCS = window.getComputedStyle(shell);
     var gridCS = window.getComputedStyle(mainGrid);
@@ -6422,8 +6458,14 @@ strong.bordered-text{
       footH = footer.getBoundingClientRect().height;
       footGap = shellGap;
     }
-    var top = entry.getBoundingClientRect().top;
-    var bottomUsed = rightCol.getBoundingClientRect().height + gridGap + footGap + footH + padB;
+    /* 必须用文档绝对位置：双开后页面可滚动，getBoundingClientRect().top 会随滚动变负。
+       若直接用它算 fill，每滚一次再把正文拉高一次，形成无限增长。 */
+    var top = entry.getBoundingClientRect().top
+            + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    /* 词表展开时正文高度 B 已确定，右栏按折叠条算；词族展开只增加页面总高。 */
+    var bottomPanelH = listPanel.classList.contains('is-mobile-open')
+      ? foldH : rightCol.getBoundingClientRect().height;
+    var bottomUsed = bottomPanelH + gridGap + footGap + footH + padB;
     var fill = Math.round(vh - top - bottomUsed);
     if (fill < MIN_ENTRY) fill = MIN_ENTRY; // 极矮屏保底，正文内部滚动
     entry.style.setProperty('--mobile-entry-fill', fill + 'px');

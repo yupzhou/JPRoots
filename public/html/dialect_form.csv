@@ -12791,9 +12791,9 @@ osu（雄）,福井県大野市上打波,"ontsu, onta"
 "outo 1, oQto 2, oto* 3（夫）",大浦,butu
 "outo 1, oQto 2, oto* 3（夫）",久貝,butu
 "outo 1, oQto 2, oto* 3（夫）",保良,b̥utu
-"otogo 1, otonokura* 2, otototukura* 3（乙子）",首里,uQtungwa B
-"otogo 1, otonokura* 2, otototukura* 3（乙子）",那覇,uQtongwa
-"otogo 1, otonokura* 2, otototukura* 3（乙子）",宮古,otototsufaa
+"otogo 1, otonokura* 2",首里,uQtungwa B
+"otogo 1, otonokura* 2",那覇,uQtongwa
+otototukura*,宮古,otototsufaa
 otoroeru（衰）,伊江島,uturiyun
 otoroeru（衰）,今帰仁,futuurin A
 otoroeru（衰）,首里,uturiyun (uturir-) A
@@ -12995,49 +12995,49 @@ otosu（落）,渡久地,utusun
 otosu（落）,与那覇,utusï
 otosu（落）,与那国祖納,ut'un (ut'us-) B
 otosu（落）,浅間,otosi（名词）：utuusï（陷阱）
-otouto（弟）,南知多,otootaa
-otouto（弟）,鹿児島,"otoQ, odoQ"
-otouto（弟）,熊本,ototsu
-otouto（弟）,信州上田,otoQto
-otouto（弟）,千葉,ototo
-otouto（弟）,南伊勢,ototo
-otouto（弟）,京言葉,ototo
-otouto（弟）,播磨,ototo
-otouto（弟）,和歌山県,ototo
-otouto（弟）,鳥取,ototo
-otouto（弟）,島根,ototo
-otouto（弟）,瀬戸内,ototo
-otouto（弟）,大洲,otodoi（兄弟）
-otouto（弟）,肝属内之浦,otoQ
-otouto（弟）,福井県大野市上打波,"ozi, oQsan"
-otouto（弟）,名瀬,ututu
-otouto（弟）,湯湾,ututu
-otouto（弟）,古仁屋,ututu
-otouto（弟）,平良,ututu
-otouto（弟）,大神,ututu
-otouto（弟）,与那覇,ututu
-otouto（弟）,皆愛,ututu AB
-otouto（弟）,竹富,ututu
-otouto（弟）,小浜,ututu
-otouto（弟）,波照間,"ututu, utuutu"
-otouto（弟）,大和浜,"yenganu.uθutu（哥哥视角）, uθutuyehëri（姐姐视角）"
-otouto（弟）,古沖縄,ototo
-otouto（弟）,狩俣,utudu
-otouto（弟）,池間,"utu, uQtu"
-otouto（弟）,大浦,utsutu
-otouto（弟）,八重山新城下地,utsutu
-otouto（弟）,石垣,"ututu, utudu B"
-otouto（弟）,川平,fu̥tuudu
-otouto（弟）,鳩間,usutu
-otouto（弟）,黒島,usitu
-otouto（弟）,西表祖納,"utita, uciwaa"
-otouto（弟）,久松,ututu
-otouto（弟）,金武,uQtuu B
-otouto（弟）,伊平屋,uQtuu
-otouto（弟）,与那国祖納,ut'ut'u B
-otouto（弟）,砂川,utu̥tu
-otouto（弟）,混効験集,wotuto
-otouto（弟）,西表古見,utudu
+"otouto 1, ototo* 2（弟）",南知多,otootaa
+"otouto 1, ototo* 2（弟）",鹿児島,"otoQ, odoQ"
+"otouto 1, ototo* 2（弟）",熊本,ototsu
+"otouto 1, ototo* 2（弟）",信州上田,otoQto
+"otouto 1, ototo* 2（弟）",千葉,ototo
+"otouto 1, ototo* 2（弟）",南伊勢,ototo
+"otouto 1, ototo* 2（弟）",京言葉,ototo
+"otouto 1, ototo* 2（弟）",播磨,ototo
+"otouto 1, ototo* 2（弟）",和歌山県,ototo
+"otouto 1, ototo* 2（弟）",鳥取,ototo
+"otouto 1, ototo* 2（弟）",島根,ototo
+"otouto 1, ototo* 2（弟）",瀬戸内,ototo
+"otouto 1, ototo* 2（弟）",大洲,otodoi（兄弟）
+"otouto 1, ototo* 2（弟）",肝属内之浦,otoQ
+"otouto 1, ototo* 2（弟）",福井県大野市上打波,"ozi, oQsan"
+"otouto 1, ototo* 2（弟）",名瀬,ututu
+"otouto 1, ototo* 2（弟）",湯湾,ututu
+"otouto 1, ototo* 2（弟）",古仁屋,ututu
+"otouto 1, ototo* 2（弟）",平良,ututu
+"otouto 1, ototo* 2（弟）",大神,ututu
+"otouto 1, ototo* 2（弟）",与那覇,ututu
+"otouto 1, ototo* 2（弟）",皆愛,ututu AB
+"otouto 1, ototo* 2（弟）",竹富,ututu
+"otouto 1, ototo* 2（弟）",小浜,ututu
+"otouto 1, ototo* 2（弟）",波照間,"ututu, utuutu"
+"otouto 1, ototo* 2（弟）",大和浜,"yenganu.uθutu（哥哥视角）, uθutuyehëri（姐姐视角）"
+"otouto 1, ototo* 2（弟）",古沖縄,ototo
+"otouto 1, ototo* 2（弟）",狩俣,utudu
+"otouto 1, ototo* 2（弟）",池間,"utu, uQtu"
+"otouto 1, ototo* 2（弟）",大浦,utsutu
+"otouto 1, ototo* 2（弟）",八重山新城下地,utsutu
+"otouto 1, ototo* 2（弟）",石垣,"ututu, utudu B"
+"otouto 1, ototo* 2（弟）",川平,fu̥tuudu
+"otouto 1, ototo* 2（弟）",鳩間,usutu
+"otouto 1, ototo* 2（弟）",黒島,usitu
+"otouto 1, ototo* 2（弟）",西表祖納,"utita, uciwaa"
+"otouto 1, ototo* 2（弟）",久松,ututu
+"otouto 1, ototo* 2（弟）",金武,uQtuu B
+"otouto 1, ototo* 2（弟）",伊平屋,uQtuu
+"otouto 1, ototo* 2（弟）",与那国祖納,ut'ut'u B
+"otouto 1, ototo* 2（弟）",砂川,utu̥tu
+"otouto 1, ototo* 2（弟）",混効験集,wotuto
+"otouto 1, ototo* 2（弟）",西表古見,utudu
 otoza*（親戚）,川平,fu̥tuza
 otoza*（親戚）,波照間,uciza
 otoza*（親戚）,砂川,utuza
@@ -13072,6 +13072,7 @@ otozamare*,鳩間,utuzamari
 otoseza*,沖永良部国頭,utusiza
 otoseza*,麦屋東区,uQtusida
 otoseza*,首里,utuşiizya B
+otoseza*,波照間,ucizamari
 osamaru（治）,鹿児島,"osamai, osamaQ"
 osamaru（治）,今帰仁,wusaaman B
 osamaru（治）,首里,wusamayun (wusamar-) B
@@ -16917,9 +16918,10 @@ oga*,奥武,iga
 "okya* 1, ekya* 2",沖永良部国頭,1 uca
 "okya* 1, ekya* 2",上平川,1 ukya
 "okya* 1, ekya* 2",今帰仁,2 iQcaa
-"要分开onora* 1, onore* 2, onoro* 3",狩俣,3 udu
-"要分开onora* 1, onore* 2, onoro* 3",与那国,"1 nda, ndaa（非尊敬）, 2 ndi"
-"要分开onora* 1, onore* 2, onoro* 3",八重山新城,"1 nda, ndaa（尊敬）"
+"onore* 1, onoro* 2",狩俣,2 udu
+"onore* 1, onoro* 2",与那国,1 ndi
+onora*,与那国,"nda, ndaa（非尊敬）"
+onora*,八重山新城,"nda, ndaa（尊敬）"
 orano*,石垣,wanu A
 orano*,波照間,danuma（复数）
 oraQtari*,正名,uQte
@@ -17090,8 +17092,8 @@ ete*,仲地,iti
 "ore 1, ure 2（俺）",奈良田,ole
 "ore 1, ure 2（俺）",八丈,ara
 "ore 1, ure 2（俺）",滋賀県蒲生郡,raa（我）
-oya*,多良間,"ve, e"
-oya*,水納,vee
+oya*（此）,多良間,"ve, e"
+oya*（此）,水納,vee
 omae（御前）,壱岐,"umaye, umae"
 omae（御前）,NHK（秋田）,ume
 omae（御前）,秋田,nmɛ
@@ -25399,17 +25401,17 @@ nob-*（伸）,波照間,nubun | nobi（名词）：nuubi
 nob-*（伸）,与那国祖納,nun (nu-) B
 noQperi,津軽,noQperi=to：noQpera do
 "nyoki.nyoki 1, nyoko.nyoko 2",混効験集,2 niyokoniyoko
-toe*（干）,古沖縄,de
-toe*（干）,仲地,tui
-toe*（干）,皆愛,tui
-toe*（干）,砂川,tui
-toe*（干）,仲筋,tui A
-toe*（干）,与那覇,"tuï, tui"
-toe*（干）,石垣,di
-toe*（干）,水納,tui
-toe*（干）,伊良部,tui
-toe*（干）,来間,tui
-toe*（干）,池間西原,tui B
+toe*（干支）,古沖縄,de
+toe*（干支）,仲地,tui
+toe*（干支）,皆愛,tui
+toe*（干支）,砂川,tui
+toe*（干支）,仲筋,tui A
+toe*（干支）,与那覇,"tuï, tui"
+toe*（干支）,石垣,di
+toe*（干支）,水納,tui
+toe*（干支）,伊良部,tui
+toe*（干支）,来間,tui
+toe*（干支）,池間西原,tui B
 nakeru*（泣）,伊江島,nakeyun
 naku（泣）,栃木,naagu
 naku（泣）,鹿児島,naQ
@@ -30831,3 +30833,14 @@ kawaboria*（蝙蝠）,与那国祖納,kubuya B
 "kawatori* 1, kewatori* 2, kaodori* 3",波照間,3 kapudurï
 "kawatori* 1, kewatori* 2, kaodori* 3",平良,1 kaatuz
 "kawatori* 1, kewatori* 2, kaodori* 3",佐良浜,2 kiibaQtuz
+oQkotosu（落）,福島県西白河郡,oQkotosu
+oQkotosu（落）,茨城県稲敷郡,oQkotosu
+oQkotosu（落）,栃木県,oQkotosu
+oQkotosu（落）,群馬県勢多郡,oQkotosu
+oQkotosu（落）,埼玉県川越,oQkotosu
+oQkotosu（落）,千葉県印旛郡,oQkotosu
+oQkotosu（落）,千葉県東葛飾郡,oQkotosu
+oQkotosu（落）,東京都,oQkotosu
+oQkotosu（落）,神奈川県津久井郡,oQkotosu
+oQkotosu（落）,長崎県佐世保市,oQkotosu
+oQkotosu（落）,東京都神津島,oQcokasu
