@@ -2077,14 +2077,18 @@ function closeIfOutside(e) {}
       }
       function syncActive() {
         if (pinned) return;
-        // 与正文同一判据：进入「选项卡下缘 + 10px」这条线的最靠上小节
+        // 与正文同一判据：进入「选项卡下缘 + 10px」这条线的最靠上小节。
+        // 没数据的小节仍会渲染成 0 高的空 div；窄屏单列时它会和下一节顶边重合，
+        // 若参与比较就会被先选中，但对应的选项卡根本没渲染，结果全部标签都不亮。
         var edge = scroller.getBoundingClientRect().top + barH() + 10;
-        var bestTop = -Infinity, active = null;
+        var bestTop = -Infinity, active = null, firstVisible = null;
         blocks.forEach(function (b) {
-          var t = b.getBoundingClientRect().top;
-          if (t <= edge && t > bestTop) { bestTop = t; active = b; }
+          var r = b.getBoundingClientRect();
+          if (!r.height && !b.offsetHeight) return; // 空小节不参与判段
+          if (!firstVisible) firstVisible = b;
+          if (r.top <= edge && r.top > bestTop) { bestTop = r.top; active = b; }
         });
-        markActive(active || blocks[0]);
+        markActive(active || firstVisible || blocks[0]);
       }
       /* 目标小节滚到滚动容器顶部再下让「选项卡高度 + 8px」，
          与正文/词族统一的固定头部高度一致（两处 .entry-blocks padding-top 都是 37px）。 */
