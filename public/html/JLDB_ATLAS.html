@@ -1621,6 +1621,50 @@
       document.querySelector('.next-btn').addEventListener('click', () => setTimelineIndex(currentTimelineIndex + 1));
 
     // ================= 7. 页面初始化与 URL 传参 =================
+    // 按词定位抽成函数：首次加载（?word=）与 MatriX 壳内切词（postMessage）共用同一套逻辑。
+    // atlasReady 之前收到的词先挂起，等数据加载完再定位（避免 find 到 undefined 报错）。
+    let atlasReady = false, atlasPending = null;
+
+    function focusAtlasWord(targetWord) {
+      if (!targetWord) return false;
+      if (!atlasReady) { atlasPending = targetWord; return false; }
+
+      const input = document.getElementById('searchInput');
+      if (input) input.value = targetWord;
+
+      const jldbExact = (window.wordData || []).find(w => w.word === targetWord);
+      if (jldbExact) { renderWordList('jldbWords', [targetWord]); showWordOnMap(targetWord); return true; }
+
+      const fpjdExact = (window.fpjdData || []).find(p => p['项目'] === targetWord);
+      if (fpjdExact) {
+        const uniqueProjects = [...new Set(window.fpjdData.map(p => p['项目']).filter(p => p))];
+        renderWordList('fpjdWords', uniqueProjects);
+        showWordOnMap(targetWord);
+        return true;
+      }
+
+      // de Boer 精确匹配
+      const deBoerExact = (window.deBoerData || []).find(p => p['项目'] === targetWord);
+      if (deBoerExact) {
+        const uniqueProjects = [...new Set(window.deBoerData.map(p => p['项目']).filter(p => p))];
+        renderWordList('deBoer', uniqueProjects);
+        showWordOnMap(targetWord);
+        return true;
+      }
+
+      if (input) input.dispatchEvent(new Event('input'));
+      return false;
+    }
+
+    // MatriX 壳：已加载的 iframe 不再重载，收到词就地切换
+    window.addEventListener('message', function (e) {
+      const d = e.data;
+      if (!d || typeof d !== 'object') return;
+      const w = d.type === 'atlas-focus' ? d.word
+              : (d.type === 'jpr:focus' && d.payload ? d.payload.word : '');
+      if (w) focusAtlasWord(w);
+    });
+
     window.addEventListener('load', async function () {
       initMap();
       await loadJLDBData();
@@ -1629,29 +1673,10 @@
       await loadTimelineData(); // 新增：加载时间轴数据 
       document.getElementById('loading').style.display = 'none';
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const targetWord = urlParams.get('word');
-      if (targetWord) {
-        document.getElementById('searchInput').value = targetWord;
-        const jldbExact = window.wordData.find(w => w.word === targetWord);
-        if (jldbExact) { renderWordList('jldbWords', [targetWord]); showWordOnMap(targetWord); return; }
-        const fpjdExact = window.fpjdData.find(p => p['项目'] === targetWord);
-        if (fpjdExact) {
-          const uniqueProjects = [...new Set(window.fpjdData.map(p => p['项目']).filter(p => p))];
-          renderWordList('fpjdWords', uniqueProjects);
-          showWordOnMap(targetWord);
-          return;
-        }
-        // de Boer 精确匹配
-        const deBoerExact = window.deBoerData.find(p => p['项目'] === targetWord);
-        if (deBoerExact) {
-          const uniqueProjects = [...new Set(window.deBoerData.map(p => p['项目']).filter(p => p))];
-          renderWordList('deBoer', uniqueProjects);
-          showWordOnMap(targetWord);
-          return;
-        }
-        document.getElementById('searchInput').dispatchEvent(new Event('input'));
-      }
+      atlasReady = true;
+      const targetWord = atlasPending || new URLSearchParams(window.location.search).get('word');
+      atlasPending = null;
+      if (targetWord) focusAtlasWord(targetWord);
     });
   </script>
 </body>

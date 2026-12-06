@@ -87,7 +87,7 @@ img:where(.astro-m46x6ez3){height:calc(var(--sl-nav-height) - 2*var(--sl-nav-pad
   <div class="header astro-kmkmnagf">
     <div class="title-wrapper sl-flex astro-kmkmnagf">
       <a href="/" class="site-title sl-flex astro-m46x6ez3" title="JPRoots 首页">
-        <img class="astro-m46x6ez3" alt="JPRoots LOGO" src="/JPRoots/_astro/logo.D0_y0xFX.png" width="100" height="100">
+        <img class="astro-m46x6ez3" alt="JPRoots LOGO" src="/JPRoots/_astro/logo.D0_y0xFX.png" width="100" height="100"> <!--仿网页版--> 
         <span class="astro-m46x6ez3" translate="no">JPRoots MatriX</span>
       </a>
     </div>
@@ -248,6 +248,13 @@ img:where(.astro-m46x6ez3){height:calc(var(--sl-nav-height) - 2*var(--sl-nav-pad
     } else if (tool === 'jldb' && st.word) {
       q.push('from=' + encodeURIComponent(st.from || 'stella'));
       q.push('word=' + encodeURIComponent(st.word));
+    } else {
+      // 其余子页（atlas / liber 等）没有专用的消息协议，按各自的 accepts 直接拼查询串。
+      // 之前只拼了 stella / jldb，导致 JLDB 里点 ATLAS 进来时 ?word= 被丢掉。
+      TOOLS[tool].accepts.forEach(function(k){
+        if (st[k] != null && st[k] !== '')
+          q.push(encodeURIComponent(k) + '=' + encodeURIComponent(st[k]));
+      });
     }
     return src + (q.length ? '?' + q.join('&') : '');
   }
@@ -260,6 +267,9 @@ img:where(.astro-m46x6ez3){height:calc(var(--sl-nav-height) - 2*var(--sl-nav-pad
         f.contentWindow.postMessage({type:'stella-focus', root:st.root || '', word:st.word || ''}, '*');
       } else if (tool === 'jldb') {
         if (st.word) f.contentWindow.postMessage({type:'stella-pick', word:st.word}, '*');
+      } else if (tool === 'atlas') {
+        // ATLAS 已加载时不再重载 iframe，直接让它就地切词
+        f.contentWindow.postMessage({type:'atlas-focus', word:st.word || '', no:st.no || ''}, '*');
       } else {
         f.contentWindow.postMessage({type:'jpr:focus', payload:st}, '*');
       }
