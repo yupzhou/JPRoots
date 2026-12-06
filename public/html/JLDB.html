@@ -164,7 +164,7 @@
     <section class="crystal-panel entry-panel">
       <div class="panel-head">
         <span class="panel-title">日琉语系同源词库 JLDB</span>
-        <span class="entry-current" id="entryCurrent">—</span>
+        <span class="entry-current panel-count" id="entryCurrent"><span class="entry-current-text">—</span></span>
         <button id="entryCompareCancel" class="panel-mini-btn" type="button" title="取消对比，回到第一个词" hidden>取消对比</button>
         <button id="entryReset" class="panel-mini-btn icon-only" type="button" title="复原正文" aria-label="复原正文" hidden>
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -2015,12 +2015,37 @@ function closeIfOutside(e) {}
       })
       .catch(error => console.error("Failed to load JPRoots.csv:", error));
 
+    // 折线与选项卡共用同一条边界：.entry-head 的起点可能落在分数像素上，
+    // 只靠 h3 的整数行高 + 8.5px 外边距，仍会在部分视口/缩放下压到半像素。
+    // 这里把 .separator 与 .entry-tabs 一起吸附到设备整像素，只做视觉位移（transform），
+    // 不改变布局高度；两者位移量始终相同，所以线的下缘和选项卡顶边不会再错开。
+    function snapEntryLine() {
+      var head = document.querySelector('#wordInfo .entry-head');
+      if (!head) return;
+      var sep = head.querySelector('.separator');
+      var tabs = head.querySelector('.entry-tabs');
+      if (!sep || !tabs) return;
+      // 先撤掉上次的位移再测量，避免 transform 影响 getBoundingClientRect。
+      sep.style.transform = '';
+      tabs.style.transform = '';
+      var r = sep.getBoundingClientRect();
+      if (!r.height) return;
+      var dpr = window.devicePixelRatio || 1;
+      var target = Math.round(r.top * dpr) / dpr;
+      var delta = Math.round((target - r.top) * 1000) / 1000;
+      if (!delta) return;
+      var shift = 'translateY(' + delta + 'px)';
+      sep.style.transform = shift;
+      tabs.style.transform = shift;
+    }
+
     // 右栏（词族宝典）的两件小事，每次正文重绘/开合词族/窗口尺寸变化后跑一次：
-    // 1) 标题栏高度跟着正文破折线走。正文标题字号随断点变化（30 → 27px），
-    //    右栏若写死 52px，破折线在 1025–1280px 就会比正文高 3.75px。
+    // 1) 左侧折线/选项卡边界吸附到设备整像素。
     // 2) 右栏很窄时两枚四字标签 + 计数 + 两个图标会挤爆标签栏：先收紧标签内边距，
     //    仍放不下再收起计数胶囊（计数在宽屏一直显示）。
+    // 词族标题栏高度已改为 CSS 变量按断点固定（53/49/48px），不再由当前正文折线位置反推。
     function syncRootChrome() {
+      snapEntryLine();
       var root = document.getElementById('root-info-modal');
       var box = document.getElementById('rootModalContent');
       if (!root || !box) return;
@@ -2032,20 +2057,12 @@ function closeIfOutside(e) {}
           if (bar.scrollWidth > bar.clientWidth + 1) root.classList.add('is-tighter');
         }
       }
-      var sep = document.querySelector('#wordInfo .separator');
+      // 清掉旧版本可能残留的行内高度，统一交给 --root-header-h。
       var hdr = box.querySelector('.card-header');
-      if (!sep || !hdr) return;
-      var sr = sep.getBoundingClientRect(), cr = box.getBoundingClientRect();
-      if (!sr.top || !cr.top || !cr.height) return;
-      var h = Math.round((sr.top - cr.top + 1) * 100) / 100;
-      /* 只做「几像素级」的微调：标题栏的自然高度是 52px，1025–1280px 断点下正文 h3
-         降到 27px，折线会高 3~4px，靠这里补齐。但正文标题一旦换成两行（长词条、
-         窄三栏），实测值会跳到 90px 以上——词族标题不该跟着长个子，否则标题上方
-         会空出一大块。所以上限锁在 56px（52 + 4），多出来的行数只留给左侧。 */
-      h = Math.max(48, Math.min(h, 56));
-      if (h > 32 && h < 96) hdr.style.height = h + 'px';
+      if (hdr && hdr.style.height) hdr.style.height = '';
     }
     window.__syncRootChrome = syncRootChrome;
+
     var __rootChromeTimer = 0;
     window.addEventListener('resize', function () {
       clearTimeout(__rootChromeTimer);
@@ -2426,6 +2443,7 @@ function closeIfOutside(e) {}
         'kfj': '古坟日语',
         'skj': '推古遗文',
         'woj': '上代中央方言',
+        'woj_2': '上代中央方言（周边）',
         'aoj': '上代东国方言（广义）',
         'izj': '上代出云方言',
         'ksj': '上代九州方言',
@@ -2472,8 +2490,8 @@ function closeIfOutside(e) {}
         wordData.forEach(item => { if (item) Object.keys(item).forEach(k => fieldSet.add(k)); });
         const dropFields = new Set([
           'class1','class2','class3','class4','class5','class6','lg_c','ai','st','as','kt','ie','te','ol','or',
-          'wd_f_2','if_o','rd_o','woj_2','ej','wj','itj','kj','am','ok','mi','ya','prior','方言概述',
-          'no','end_h','mora_c'
+          'wd_f_2','if_o','rd_o',,'ej','wj','itj','kj','am','ok','mi','ya','prior','方言概述',
+          'no','end_h','mora_c','元音序列'
         ]);
         const normalFields = Array.from(fieldSet).filter(field => !dropFields.has(field));
 
@@ -2805,6 +2823,9 @@ function closeIfOutside(e) {}
         if (info.woj && info.woj.trim() !== "") {
           infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">上代中央</strong> ${info.woj}</p>`;
         }
+        if (info.woj_2 && info.woj_2.trim() !== "") {
+        infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">中央周边</strong> ${info.woj_2}</p>`;
+      }
         if (info.aoj && info.aoj.trim() !== "") {
           infoHTML += `<p style="line-height: 1.5; margin: 0 0 10px;"><strong class="bordered-text justify-text">上代东国</strong> ${info.aoj}</p>`;
         }
@@ -3855,6 +3876,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   --orig-blue:#007bff;
   --orig-pink:#ff67c0;
+  /* 词族标题栏高度只按断点取固定值：宽屏 53px、1025–1280 档 49px、窄屏 48px。
+     原来由 JS 按当前左侧折线位置反推，长标题换行时会把右侧蓝线下推 3px，已移除。 */
+  --root-header-h:53px;
   /* 全站小按钮的统一行高：按钮高度 = 这个值 + 8px（上下各 3px 内边距 + 2px 描边）。
      定义在 :root 上，任何位置的 .panel-mini-btn 都能取到，不再只有 .list-tools 内才生效。 */
   --mini-line-height:16.5px;
@@ -4264,9 +4288,11 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
 .panel-mini-btn.icon-only svg{width:13px;height:13px;flex:0 0 auto;pointer-events:none;}
 .mobile-fold-toggle{display:none;}
 /* 清空按钮：完全复用面板右上角小按钮；margin-left 隔开适中的「左缘」 */
-#qhReset{margin-left:10px;flex:0 0 auto;}
-.entry-current{margin-left:auto;font-size:12px;color:var(--title-ink);font-weight:700;
-  max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#qhReset{margin-left:12px;flex:0 0 auto;}
+/* 当前词与左右栏「N 词」共用 .panel-count 胶囊（含 flex 垂直居中）；
+   省略号放在内层文字节点上，外层保持 flex 容器，才能与计数胶囊完全同高对齐。 */
+.entry-current{margin-left:auto;font-size:12px;color:var(--title-ink);max-width:45%;}
+.entry-current-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .panel-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 16px;}
 /* 词表/结果滚动区提升为独立合成层：滚动不再触发整块毛玻璃面板重绘 */
 .wordlist-panel .panel-scroll{
@@ -4451,13 +4477,16 @@ input#searchInput.search-field:focus{border-bottom-color:rgba(0,123,255,.35);}
   overflow:hidden;padding:0 6px 16px;scrollbar-width:thin;}
 .word-info.is-compare .cmp-sep{flex:0 0 1px;margin:0 12px;border-left:1px dashed rgba(0,123,255,.7);}
 .word-info.is-compare .cmp-col .entry-blocks{overflow-y:auto;min-height:0;}
-.word-info.is-compare h3{font-size:24px;}
+.word-info.is-compare h3{font-size:24px;line-height:30px;}
 .word-info.is-compare .dialect-map-container{padding:10px;}
 /* 正文第一行词条大标题：沿用站名标题的 Noto 粗宋 */
+/* 行高用整数 px，且下边距取 8.5px（覆盖相邻外边距折叠后的 8px）：
+   这样标题无论一行还是两行，折线都落在整数像素上，6px 阴影与正常标题一致。
+   原来 1.25 行高（30→37.5px、27→33.75px）换行时会把线推到 .5px，阴影错半像素。 */
 .word-info h3{
-  margin:0 0 .5rem;
+  margin:0 0 8.5px;
   font-family:var(--serif-font);
-  font-size:30px;font-weight:900;line-height:1.25;
+  font-size:30px;font-weight:900;line-height:38px;
   color:#212529;letter-spacing:.04em;text-shadow:none;
 }
 .separator{border-top:1px solid var(--orig-blue);margin:5px 10px 12px 0;height:0;background:none;}
@@ -4546,7 +4575,9 @@ strong.bordered-text{
      居中的文字会整体左偏半格，故左内边距补回 .1em。
      窄屏（375px 一档）五枚两字选项卡要挤进约 320px，靠这个内边距控制宽度。 */
   padding:0 12px 0 calc(12px + .1em);
-  border:1px solid rgba(0,123,255,.34);
+  /* 上边框交给折线：选项卡本身不画顶边，避免半像素下与折线错开成双线/缝隙。
+     margin-top:-1px 仍让背景探到线下 1px，由 z-index 更高的折线盖住。 */
+  border:1px solid rgba(0,123,255,.34);border-top:0;
   border-radius:0 0 9px 9px;
   margin:-1px 0 0 -1px;
   background:rgba(255,255,255,.9);
@@ -4726,15 +4757,15 @@ strong.bordered-text{
 /* bootstrap 的 .card-header / .card-footer 自带灰底，会额外糊一层，显式透明化 */
 /* 标题栏不再铺底色（原来那条浅灰蓝半透明横带与正文的玻璃材质不统一）：
    标题直接落在面板玻璃上，只留底部 1px 蓝线分隔。
-   高度 52px 是量出来的：内容区起点（标签栏下缘 49px）＋52 = 与左侧正文分隔线同一 y。
+   高度按断点取固定值（53/49/48px），与「单行」正文折线同一 y；不再随当前词条标题行数变化。
    下内边距 10px 把词族名整体抬高 ~5px，粉色下划线不再贴住蓝色破折线。 */
 .card-header{position:relative;flex:0 0 auto;z-index:3;
-  display:flex;align-items:center;height:52px;box-sizing:border-box;padding:0 16px 10px;
+  display:flex;align-items:center;height:var(--root-header-h);box-sizing:border-box;padding:0 16px 10px;
   /* 与正文破折线同粗：1px 蓝实线 */
   border-bottom:1px solid var(--orig-blue);margin:0;border-radius:10px 10px 0 0;
   background:none;}
 /* 破折线下缘的投影与正文折线同一套：1px 细条 + 6px 模糊，只在紧邻线下方压暗一点点。
-   header 自身 52px 高，直接给 box-shadow 会在左右和上缘一起晕开，故用伪元素；
+   header 自身按断点固定高度（53/49/48px），直接给 box-shadow 会在左右和上缘一起晕开，故用伪元素；
    绝对定位以 padding box 为基准，bottom:-1px 正好落在 1px 下边框的下缘。 */
 .card-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
   pointer-events:none;box-shadow:0 2px 6px rgba(46,70,98,.9);}
@@ -4881,14 +4912,15 @@ strong.bordered-text{
 
 /* ---------- 响应式：搜索框与两个按钮始终同一行 ---------- */
 @media (max-width:1280px){
-  :root{--grid-gap:12px;--left-col:clamp(255px,24.5vw,300px);}
+  :root{--grid-gap:12px;--left-col:clamp(255px,24.5vw,300px);--root-header-h:49px;}
   .app-shell{padding:14px 16px 8px;}
   .main-grid{grid-template-columns:var(--left-col) minmax(0,1fr) var(--left-col);}
   .header-container h3.text-primary{font-size:clamp(24px,2.5vw,30px) !important;}
   .brand-logo{width:50px;height:50px;}
-  .word-info h3{font-size:27px;}
+  .word-info h3{font-size:27px;line-height:34px;}
 }
 @media (max-width:1024px){
+  :root{--root-header-h:48px;}
   .app-shell{height:auto;min-height:100vh;}
   /* 这里原先固定 96px，但查询框（搜索行 + 查询记录行）实际要 102px，
      子面板向下溢出 6px 吃掉栅格间距，导致顶栏与主体的视觉空隙只剩 6px，
@@ -5246,7 +5278,11 @@ strong.bordered-text{
 
     setEntryCurrent: function (word) {
       var e = $('entryCurrent');
-      if (e) e.textContent = word || '—';
+      if (e) {
+        var t = e.querySelector('.entry-current-text');
+        if (t) t.textContent = word || '—';
+        else e.textContent = word || '—'; // 兼容旧结构
+      }
       var rst = $('entryReset');
       if (rst) rst.hidden = !word; // 有当前词条时显示「复原」
       UI.currentWord = word || null;

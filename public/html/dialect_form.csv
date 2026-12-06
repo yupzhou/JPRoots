@@ -8801,11 +8801,11 @@ iku-（幾）,鳩間,gyuu-
 iku-（幾）,与那国,igu
 iku-（幾）,水納,ifu
 iku-（幾）,波照間,uu
-ekera,首里,ikira B
-ekute*（幾年）,水納,ifuti
-ekute*（幾年）,与那覇,ifuti
-ekute*（幾年）,伊良部,ifuti
-ekute*（幾年）,石垣,ifuti
+ikera,首里,ikira B
+ikute*（幾年）,水納,ifuti
+ikute*（幾年）,与那覇,ifuti
+ikute*（幾年）,伊良部,ifuti
+ikute*（幾年）,石垣,ifuti
 ikubaku（幾何）,石垣,"ikooba, ikoobi（借词？）"
 ikubaku（幾何）,波照間,ikooba（借词？）
 "ikuka 1, iQka 2（幾日）",麦屋東区,iQka
@@ -11362,6 +11362,7 @@ iruka（海豚）,八丈大賀郷,irukame
 iruka（海豚）,肝属内之浦,yuika
 iruka（海豚）,奈良田,yulika
 iruka（海豚）,田皆,iruka（借词）
+iruka（海豚）,大和浜,iruxa
 "iku 1, yuku 2, ikiru 3（行）",おもろ,"ik-, ikiyoi"
 "iku 1, yuku 2, ikiru 3（行）",志戸桶,"ikyui, ikyun"
 "iku 1, yuku 2, ikiru 3（行）",名瀬,ikyun
@@ -12298,11 +12299,11 @@ eko*（木斛）,麦屋東区,iku
 "bigoi 1, bingoi 2（備後藺）",三重県,2 bingoi
 "bigoi 1, bingoi 2（備後藺）",大和浜,1 bigoi
 "bigoi 1, bingoi 2（備後藺）",沖永良部,1 bigui
-ekuobe*（幾）,石垣,"ikoobi, ikooba"
-ekuobe*（幾）,波照間,uubi
-ekuobe*（幾）,西表祖納,yoobe
-ekuobe*（幾）,西表古見,ikubi
-ekuobe*（幾）,小浜,ikubi
+ikube*（幾）,石垣,"ikoobi, ikooba"
+ikube*（幾）,波照間,uubi
+ikube*（幾）,西表祖納,yoobe
+ikube*（幾）,西表古見,ikubi
+ikube*（幾）,小浜,ikubi
 "iwaruzi 1, iwarazi 2（家主）",京都,yuwarazi
 inabei*（砕米）,首里,qnnabi B
 inabei*（砕米）,今帰仁,qnaabee
@@ -27594,92 +27595,92 @@ kusunoki（楠木）,首里,1 kusunuci B
 kusunoki（楠木）,金武,1 kusunuci C
 kusunoki（楠木）,伊良部,2 fusïnutsïgii（~木）
 kusunoki（楠木）,与那国,"2 fuc'inuc'i, 3 fuc'inuki"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",秋田,"kisori, kusori"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",富山県,"kusiri, suruku, kusori"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",広島県,kusu
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",鳥取,"kusuu, kuso, kusoo, kusori"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",島根県仁多郡,kusoo
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",飛騨,"kusui, kusori"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",岩手,kusori
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",福島,kusori
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",新潟頸城,kusori
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",石川,kusori
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",島根,kusoo
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",津軽,kusoriko
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",鳥取県気高郡,kusu
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",鳥取県岩美郡,kusu（幼児語）
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",島根県石見,kusu（幼児語）
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",広島県佐伯郡,kusu
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",広島県高田郡,kusu
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",肝属内之浦,kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",甑島里,kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",奈良田,kuθuli
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",志戸桶,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",和泊,1 kusui C
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",手々知名,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",茶花,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",麦屋東区,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",坂嶺,1 sui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",名瀬,1 khusuri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",大和浜,1 kusuri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",瀬留,1 kusuri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",湯湾,1 khusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",古仁屋,1 khusur
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",井之川,"1 kusïri, kusyuri"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",徳和瀬,1 kusyuɪ C
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",亀津,1 kusyuɪ
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",瀬利覚,1 kusuii
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",沖永良部国頭,1 kuQsui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",後蘭,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",芦清良,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",仁志,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",上平川,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",田皆,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",阿伝,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",荒木,1 kusuri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",上嘉鉄,1 ku̥suri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",湾,1 kusuri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",小野津,1 Qsui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",辺土名,1 khusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",伊江島,1 khusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",国頭郡,1 khusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",今帰仁,1 khusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",名護,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",済井出,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",久米謝名堂,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",金武,1 kusui C
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",首里,1 kusui B
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",伊平屋,1 kusui C
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",田名,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",渡久地,1 kusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",混効験集,1 kusuri（酒）
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",伊良部,1 fusuï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",平良,1 fusuï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",佐良浜,1 fusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",長浜,1 fusul
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",多良間,1 fusul
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",池間,"1 Qfui, fusui"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",大浦,1 Qsuï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",与那覇,1 fusuï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",宮古上地,1 fusuï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",仲筋,1 fusul
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",久松,1 fusuz
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",池間西原,1 Qsui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",砂川,1 fu̥suï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",水納,1 fusui
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",大神,1 Qfuï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",石垣,2 fusírï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",大浜,2 fusiri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",西表祖納,2 fusiri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",船浮,2 fusiri
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",川平,2 fusirï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",黒島,2 fusirï
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",竹富,"1 Qsuru, sïsuru"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",小浜,"3 fuciri, futsiri"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",鳩間,3 fuciru
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",波照間,"3 fucirï, fu̥ciri"
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",与那国,1 ts'uri C
-"kusuri 1, kuseri* 2, kutiri* 3（薬）",西表古見,1 fu̥syuru
+"kusuri 1, kuseri*（薬）",秋田,"kisori, kusori"
+"kusuri 1, kuseri*（薬）",富山県,"kusiri, suruku, kusori"
+"kusuri 1, kuseri*（薬）",広島県,kusu
+"kusuri 1, kuseri*（薬）",鳥取,"kusuu, kuso, kusoo, kusori"
+"kusuri 1, kuseri*（薬）",島根県仁多郡,kusoo
+"kusuri 1, kuseri*（薬）",飛騨,"kusui, kusori"
+"kusuri 1, kuseri*（薬）",岩手,kusori
+"kusuri 1, kuseri*（薬）",福島,kusori
+"kusuri 1, kuseri*（薬）",新潟頸城,kusori
+"kusuri 1, kuseri*（薬）",石川,kusori
+"kusuri 1, kuseri*（薬）",島根,kusoo
+"kusuri 1, kuseri*（薬）",津軽,kusoriko
+"kusuri 1, kuseri*（薬）",鳥取県気高郡,kusu
+"kusuri 1, kuseri*（薬）",鳥取県岩美郡,kusu（幼児語）
+"kusuri 1, kuseri*（薬）",島根県石見,kusu（幼児語）
+"kusuri 1, kuseri*（薬）",広島県佐伯郡,kusu
+"kusuri 1, kuseri*（薬）",広島県高田郡,kusu
+"kusuri 1, kuseri*（薬）",肝属内之浦,kusui
+"kusuri 1, kuseri*（薬）",甑島里,kusui
+"kusuri 1, kuseri*（薬）",奈良田,kuθuli
+"kusuri 1, kuseri*（薬）",志戸桶,1 kusui
+"kusuri 1, kuseri*（薬）",和泊,1 kusui C
+"kusuri 1, kuseri*（薬）",手々知名,1 kusui
+"kusuri 1, kuseri*（薬）",茶花,1 kusui
+"kusuri 1, kuseri*（薬）",麦屋東区,1 kusui
+"kusuri 1, kuseri*（薬）",坂嶺,1 sui
+"kusuri 1, kuseri*（薬）",名瀬,1 khusuri
+"kusuri 1, kuseri*（薬）",大和浜,1 kusuri
+"kusuri 1, kuseri*（薬）",瀬留,1 kusuri
+"kusuri 1, kuseri*（薬）",湯湾,1 khusui
+"kusuri 1, kuseri*（薬）",古仁屋,1 khusur
+"kusuri 1, kuseri*（薬）",井之川,"1 kusïri, kusyuri"
+"kusuri 1, kuseri*（薬）",徳和瀬,1 kusyuɪ C
+"kusuri 1, kuseri*（薬）",亀津,1 kusyuɪ
+"kusuri 1, kuseri*（薬）",瀬利覚,1 kusuii
+"kusuri 1, kuseri*（薬）",沖永良部国頭,1 kuQsui
+"kusuri 1, kuseri*（薬）",後蘭,1 kusui
+"kusuri 1, kuseri*（薬）",芦清良,1 kusui
+"kusuri 1, kuseri*（薬）",仁志,1 kusui
+"kusuri 1, kuseri*（薬）",上平川,1 kusui
+"kusuri 1, kuseri*（薬）",田皆,1 kusui
+"kusuri 1, kuseri*（薬）",阿伝,1 kusui
+"kusuri 1, kuseri*（薬）",荒木,1 kusuri
+"kusuri 1, kuseri*（薬）",上嘉鉄,1 ku̥suri
+"kusuri 1, kuseri*（薬）",湾,1 kusuri
+"kusuri 1, kuseri*（薬）",小野津,1 Qsui
+"kusuri 1, kuseri*（薬）",辺土名,1 khusui
+"kusuri 1, kuseri*（薬）",伊江島,1 khusui
+"kusuri 1, kuseri*（薬）",国頭郡,1 khusui
+"kusuri 1, kuseri*（薬）",今帰仁,1 khusui
+"kusuri 1, kuseri*（薬）",名護,1 kusui
+"kusuri 1, kuseri*（薬）",済井出,1 kusui
+"kusuri 1, kuseri*（薬）",久米謝名堂,1 kusui
+"kusuri 1, kuseri*（薬）",金武,1 kusui C
+"kusuri 1, kuseri*（薬）",首里,1 kusui B
+"kusuri 1, kuseri*（薬）",伊平屋,1 kusui C
+"kusuri 1, kuseri*（薬）",田名,1 kusui
+"kusuri 1, kuseri*（薬）",渡久地,1 kusui
+"kusuri 1, kuseri*（薬）",混効験集,1 kusuri（酒）
+"kusuri 1, kuseri*（薬）",伊良部,1 fusuï
+"kusuri 1, kuseri*（薬）",平良,1 fusuï
+"kusuri 1, kuseri*（薬）",佐良浜,1 fusui
+"kusuri 1, kuseri*（薬）",長浜,1 fusul
+"kusuri 1, kuseri*（薬）",多良間,1 fusul
+"kusuri 1, kuseri*（薬）",池間,"1 Qfui, fusui"
+"kusuri 1, kuseri*（薬）",大浦,1 Qsuï
+"kusuri 1, kuseri*（薬）",与那覇,1 fusuï
+"kusuri 1, kuseri*（薬）",宮古上地,1 fusuï
+"kusuri 1, kuseri*（薬）",仲筋,1 fusul
+"kusuri 1, kuseri*（薬）",久松,1 fusuz
+"kusuri 1, kuseri*（薬）",池間西原,1 Qsui
+"kusuri 1, kuseri*（薬）",砂川,1 fu̥suï
+"kusuri 1, kuseri*（薬）",水納,1 fusui
+"kusuri 1, kuseri*（薬）",大神,1 Qfuï
+"kusuri 1, kuseri*（薬）",石垣,2 fusirï
+"kusuri 1, kuseri*（薬）",大浜,2 fusiri
+"kusuri 1, kuseri*（薬）",西表祖納,2 fusiri
+"kusuri 1, kuseri*（薬）",船浮,2 fusiri
+"kusuri 1, kuseri*（薬）",川平,2 fusirï
+"kusuri 1, kuseri*（薬）",黒島,2 fusirï
+"kusuri 1, kuseri*（薬）",竹富,"1 Qsuru, sïsuru"
+"kusuri 1, kuseri*（薬）",小浜,"3 fuciri, futsiri"
+"kusuri 1, kuseri*（薬）",鳩間,3 fuciru
+"kusuri 1, kuseri*（薬）",波照間,"3 fucirï, fu̥ciri"
+"kusuri 1, kuseri*（薬）",与那国,1 ts'uri C
+"kusuri 1, kuseri*（薬）",西表古見,1 fu̥syuru
 "kusurisi 1, kususi 2（薬師）",首里,2 kuşisi
 "kusurisi 1, kususi 2（薬師）",混効験集,2 kusosi
 "kusuriyubi 1, kusurioyobe* 2（薬）",島根,"kusuuebi, kusuriibe, kusuriebi, kusooebi"
@@ -30844,3 +30845,130 @@ oQkotosu（落）,東京都,oQkotosu
 oQkotosu（落）,神奈川県津久井郡,oQkotosu
 oQkotosu（落）,長崎県佐世保市,oQkotosu
 oQkotosu（落）,東京都神津島,oQcokasu
+ohana*（小那覇）,首里,unafa B
+ooyamato（大倭）,首里,ufuyamatu B（日本本土全体，与只表示「萨摩」时的 yamatu 相对）
+ooyamato（大倭）,麦屋東区,upuyamatu（日本本土，以前的人对本土的称呼）
+ooyamato（大倭）,鳩間,ubuyamatu; ufuyamatu（歌谣中）
+ogami*（大神）,伊良部,ugam
+ogami*（大神）,池間西原,ugan C
+ogami*（大神）,皆愛,"ugam, ugamzïma（~島）"
+"tuti 1, tutu 2, tusi 3（土）",高知,tuti
+"tuti 1, tutu 2, tusi 3（土）",大分,tuti
+"tuti 1, tutu 2, tusi 3（土）",栃木,cici
+"tuti 1, tutu 2, tusi 3（土）",埼玉,cici
+"tuti 1, tutu 2, tusi 3（土）",石川,"cici, tsutsu"
+"tuti 1, tutu 2, tusi 3（土）",信州上田,cici
+"tuti 1, tutu 2, tusi 3（土）",鳥取,"cici, tsutsu"
+"tuti 1, tutu 2, tusi 3（土）",隠岐,cici
+"tuti 1, tutu 2, tusi 3（土）",八丈,cici
+"tuti 1, tutu 2, tusi 3（土）",富山県,tsutsu
+"tuti 1, tutu 2, tusi 3（土）",飛騨,tsutsu
+"tuti 1, tutu 2, tusi 3（土）",福岡,tsutsu
+"tuti 1, tutu 2, tusi 3（土）",佐賀,tsutsu
+"tuti 1, tutu 2, tusi 3（土）",鹿児島,"tsuQ, dzuQ"
+"tuti 1, tutu 2, tusi 3（土）",肝属内之浦,tsuQ
+"tuti 1, tutu 2, tusi 3（土）",八丈島末吉,ci̥ci
+"tuti 1, tutu 2, tusi 3（土）",古琉球汉语对音,足只 足止
+"tuti 1, tutu 2, tusi 3（土）",石垣,tsïtsï
+"tuti 1, tutu 2, tusi 3（土）",小浜,tsïtsï
+"tuti 1, tutu 2, tusi 3（土）",竹富,tsitsi
+"tuti 1, tutu 2, tusi 3（土）",鳩間,sici おもろ tuti
+"tuti 1, tutu 2, tusi 3（土）",大神,ksks
+mita*（土）,志戸桶,mica
+mita*（土）,阿伝,mica
+mita*（土）,湯湾,mica
+mita*（土）,古仁屋,mica
+mita*（土）,諸鈍,micha B
+mita*（土）,手々知名,mica
+mita*（土）,茶花,mica
+mita*（土）,辺土名,mica
+mita*（土）,喜如嘉,mica
+mita*（土）,久米,mica
+mita*（土）,名瀬,"micha, muta, nisya"
+mita*（土）,大和浜,micha
+mita*（土）,徳之島,"inca, nitsa"
+mita*（土）,浅間,ncaa
+mita*（土）,井之川,"mica, nïca"
+mita*（土）,亀津,ɪnca
+mita*（土）,岡前,ncaa
+mita*（土）,伊江島,ncaa
+mita*（土）,伊是名,ncaa
+mita*（土）,瀬底,ncaa
+mita*（土）,瀬利覚,micaa
+mita*（土）,国頭郡,micaa
+mita*（土）,今帰仁,micaa
+mita*（土）,具志堅,micaa
+mita*（土）,麦屋東区,nica
+mita*（土）,那覇,nnca B
+mita*（土）,首里,nca B
+mita*（土）,前島,nca
+mita*（土）,平良,mta
+mita*（土）,長浜,mta
+mita*（土）,大神,mta
+mita*（土）,下里,mta
+mita*（土）,上地,mta
+mita*（土）,仲筋,mta B
+mita*（土）,佐和田,mta
+mita*（土）,小浜,mita
+mita*（土）,狩俣,nta
+mita*（土）,池間,"nta, mta"
+mita*（土）,西原,nta
+mita*（土）,佐良浜,nta
+mita*（土）,大浦,nta
+mita*（土）,石垣,nta
+mita*（土）,川平,nta
+mita*（土）,波照間,nta
+mita*（土）,竹富,ntǝ
+mita*（土）,鳩間,mitsa
+mita*（土）,船浮,mita
+mita*（土）,金武,nncaa B
+mita*（土）,沖永良部国頭,"mica, micaa"
+mita*（土）,伊平屋,ncaa B
+mita*（土）,上平川,micaa
+mita*（土）,砂川,mta
+mita*（土）,荒木,mica
+mita*（土）,上嘉鉄,mica
+mita*（土）,小野津,mica
+mita*（土）,水納,nta
+mita*（土）,与那国祖納,nt'a B
+mita*（土）,田皆,mica
+mita*（土）,渡久地,micaa
+mita*（土）,与那覇,mta
+mita*（土）,おもろ,mitiya
+mita*（土）,西表古見,mitaa
+mita*（土）,国仲,n̩ta
+mita*（土）,伊良部,mta
+mita*（土）,島尻,nta
+mita*（土）,久貝,m̩ta
+mita*（土）,来間,mta
+mita*（土）,保良,mta
+mita*（土）,八丈,nya
+heto*（海豚）,喜界,"pitu, fitu"
+heto*（海豚）,大和浜,hïθu
+heto*（海豚）,井之川,fïtu
+heto*（海豚）,国頭郡,fitu
+heto*（海豚）,金武,hiitui C
+heto*（海豚）,首里,fiitu B
+heto*（海豚）,伊良部,zahapïtu
+heto*（海豚）,川平,"piQtu, pi̥tu"
+heto*（海豚）,小浜,pyoutu
+heto*（海豚）,波照間,pitu
+heto*（海豚）,白保,pitu
+heto*（海豚）,沖永良部国頭,hitu
+heto*（海豚）,伊平屋,fiitu C
+heto*（海豚）,水納,pitufuQzya
+heto*（海豚）,与那国祖納,hit'u C
+heto*（海豚）,池間西原,hiitu
+heto*（海豚）,阿伝,fitu
+heto*（海豚）,麦屋東区,pitu
+heto*（海豚）,混効験集,feto
+gosuko*（城）,麦屋東区,gusiku
+gosuko*（城）,古琉球汉语对音,姑速姑 谷俗谷 窟宿枯 窟宿孤
+gosuko*（城）,おもろ,kusuku
+gosuko*（城）,首里,guşiku B
+gosuko*（城）,混効験集,kusuku
+gosuko*（城）,八重山,gusuku
+gosuko*（城）,竹富,gufuku
+gosuko*（城）,八重山新城,gisuku
+gosuko*（城）,与那国,gusiku A
+gosuko*（城）,川平,gusï̥ku（石垣）
