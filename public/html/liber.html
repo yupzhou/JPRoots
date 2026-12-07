@@ -27,6 +27,7 @@
             <div class="left-panel">
                 <!-- 搜索区域 -->
                 <div class="search-section">
+                    <div class="liber-title">图书馆 LIBER</div>
                     <div class="search-box-container">
                         <div class="search-input-wrap">
                             <input type="text" id="searchInput" class="search-input" placeholder="查询 ..." style="font-style: normal;">
@@ -159,6 +160,17 @@
             padding: 15px;
             border-bottom: 1px solid #e0e0e0;
             background: #f9f9f9;
+        }
+
+        /* 查询模块标题：与 JLDB 的 .panel-title 同一套语汇（蓝色竖杠 + 16px 粗体） */
+        .liber-title {
+            position: relative;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            line-height: 1.5;
+            color: #333;
         }
         
         .search-box-container {

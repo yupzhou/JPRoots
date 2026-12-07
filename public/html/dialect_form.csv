@@ -17928,7 +17928,7 @@ uzi（氏）,八丈,uzime
 uzi（氏）,今帰仁,uzi
 uzi（氏）,首里,uzi A（中国姓）
 uzi（氏）,石垣,uzï
-uzi（氏）,水納,udzi
+uzi（氏）,水納,uzi
 "umai 1, mumai 2（旨）",伊予,uumai
 "umai 1, mumai 2（旨）",愛知,umayai
 "umai 1, mumai 2（旨）",栃木,"umee, unmee, nmee"
@@ -19545,9 +19545,9 @@ uro（虚）,福島,udo
 uro（虚）,大分,udo
 uro（虚）,奈良田,ulo（樹洞）
 uro（虚）,伊良部,uru
-"uranai 1, muranai* 2（占）",大和浜,1 uranai
-"uranai 1, muranai* 2（占）",今帰仁,2 munnaree
-"uranai 1, muranai* 2（占）",首里,1 uranee B
+"uranai 1, murana-* 2（占）",大和浜,1 uranai
+"uranai 1, murana-* 2（占）",今帰仁,2 munnaree
+"uranai 1, murana-* 2（占）",首里,1 uranee B
 urouro,埼玉,uruuru
 urouro,鹿児島,uronuron
 utap-*（命令）,砂川,utau
@@ -20025,43 +20025,47 @@ uzerasii,長崎県北松浦郡,"uzerasi, uzerasika（肮脏的）"
 uzerasii,鹿児島県,"uzerasi（肮脏的）, uzerasii（烦人的）"
 uzerasii,鹿児島県肝属郡,uzerosi（肮脏的）
 uzerasii,壱岐島,uzerasika（肮脏的）
-"umusu 1, umosu 2, ubos-* 3（蒸）",埼玉,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",東京,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",飛騨,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",広島県,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",壱岐,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",豊後,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",大分,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",宮崎,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",常陸,umusu
-"umusu 1, umosu 2, ubos-* 3（蒸）",栃木,omosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",熊本南部,omosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",大隅,omosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",鹿児島,"omosu, mosu"
-"umusu 1, umosu 2, ubos-* 3（蒸）",福岡,mosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",佐賀,mosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",長崎,mosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",島原,mosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",岩手県上閉伊郡,umosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",津軽,"omosi, omosu"
-"umusu 1, umosu 2, ubos-* 3（蒸）",岩手,omosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",仙台,omosu
-"umusu 1, umosu 2, ubos-* 3（蒸）",水納,nbusï
-"umusu 1, umosu 2, ubos-* 3（蒸）",麦屋東区,ubusyun
-"umusu 1, umosu 2, ubos-* 3（蒸）",田皆,umusin
-"umusu 1, umosu 2, ubos-* 3（蒸）",渡久地,ubusun
-"umusu 1, umosu 2, ubos-* 3（蒸）",与那覇,nbusï
-"umusu 1, umosu 2, ubos-* 3（蒸）",今帰仁,ubusun B
-"umusu 1, umosu 2, ubos-* 3（蒸）",伊江島,ubusyun
-"umusu 1, umosu 2, ubos-* 3（蒸）",石垣,nbusïn
-"umusu 1, umosu 2, ubos-* 3（蒸）",首里,qnbusyun (qnbus-) B
-"umusu 1, umosu 2, ubos-* 3（蒸）",西表古見,nbufun
-"umusu 1, umosu 2, ubos-* 3（蒸）",平良,nbusï
-"umusu 1, umosu 2, ubos-* 3（蒸）",大神,nbusï
-"umusu 1, umosu 2, ubos-* 3（蒸）",多良間,nbusï
-"umusu 1, umosu 2, ubos-* 3（蒸）",竹富,nbusun BC
-"umusu 1, umosu 2, ubos-* 3（蒸）",鳩間,nbusun
-"umusu 1, umosu 2, ubos-* 3（蒸）",与那国,nbun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",埼玉,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",東京,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",飛騨,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",広島県,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",壱岐,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",豊後,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",大分,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",宮崎,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",常陸,umusu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",栃木,omosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",熊本南部,omosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",大隅,omosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",鹿児島,"omosu, mosu"
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",福岡,mosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",佐賀,mosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",長崎,mosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",島原,mosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",岩手県上閉伊郡,umosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",津軽,"omosi, omosu"
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",岩手,omosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",仙台,omosu
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",水納,5 nbusï
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",麦屋東区,5 ubusyun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",田皆,2 umusin
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",渡久地,5 ubusun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",与那覇,5 nbusï
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",今帰仁,5 ubusun B
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",伊江島,5 ubusyun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",石垣,5 nbusïn
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",首里,5 qnbusyun (qnbus-) B
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",西表古見,5 nbufun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",平良,5 nbusï
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",大神,5 nbusï
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",多良間,5 nbusï
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",竹富,5 nbusun BC
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",鳩間,5 nbusun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",与那国,5 nbun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",浅間,1 nnsyun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",麦屋東区,1 unsyun
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",伊平屋,1 musun A
+"musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",田名,1 musun
 uboras-*（蒸）,麦屋東区,uburasyun
 umukeru,島根県,umukeru（闷热）
 umukeru,広島県,umukeru（闷热、蒸熟）
@@ -20069,31 +20073,32 @@ umukeru,島根県出雲,omikeru（闷热）
 umukeru,島根県隠岐島,omukeru（闷热）
 umukeru,島根県飯石郡,omokeru（闷热）
 umukeru,島根県大原郡,omokeru（闷热）
-"umureru 1, ubore-* 2（蒸）",山形県,"umureru, omureru（闷热）; omoreru（闷热、蒸熟）"
-"umureru 1, ubore-* 2（蒸）",福島県,umureru（闷热）
-"umureru 1, ubore-* 2（蒸）",長崎県壱岐島,umururu（闷热）
-"umureru 1, ubore-* 2（蒸）",徳島県,umoreru（闷热）
-"umureru 1, ubore-* 2（蒸）",岩手県東磐井郡,omureru（闷热）
-"umureru 1, ubore-* 2（蒸）",青森県津軽,omoeru（闷热、蒸熟）
-"umureru 1, ubore-* 2（蒸）",岩手県気仙郡,omoreru（闷热）
-"umureru 1, ubore-* 2（蒸）",宮城県北部,omoreru（闷热）
-"umureru 1, ubore-* 2（蒸）",香川県,omoreru（闷热）
-"umureru 1, ubore-* 2（蒸）",福島県東白川郡,umureru（蒸熟）
-"umureru 1, ubore-* 2（蒸）",栃木県,umureru（蒸熟）
-"umureru 1, ubore-* 2（蒸）",静岡県志太郡,umureru（蒸熟）
-"umureru 1, ubore-* 2（蒸）",埼玉県北足立郡,omureru（蒸熟）
-"umureru 1, ubore-* 2（蒸）",新潟県東蒲原郡,omureru（蒸熟）
-"umureru 1, ubore-* 2（蒸）",宮城県仙台市,omoreru（蒸熟）
-"umureru 1, ubore-* 2（蒸）",水納,nburi
-"umureru 1, ubore-* 2（蒸）",麦屋東区,uburyun
-"umureru 1, ubore-* 2（蒸）",田皆,umurin
-"umureru 1, ubore-* 2（蒸）",渡久地,uburin
-"umureru 1, ubore-* 2（蒸）",与那覇,nburi
-"umureru 1, ubore-* 2（蒸）",伊江島,"uburiyun, undiyun"
-"umureru 1, ubore-* 2（蒸）",今帰仁,uburin
-"umureru 1, ubore-* 2（蒸）",首里,qnburiyun (qnburir-) B
-"umureru 1, ubore-* 2（蒸）",石垣,"uburirun, uburin"
-"umureru 1, ubore-* 2（蒸）",沖永良部,umuriru
+"mureru 1, umureru 2, ubore-* 3（蒸）",山形県,"umureru, omureru（闷热）; omoreru（闷热、蒸熟）"
+"mureru 1, umureru 2, ubore-* 3（蒸）",福島県,umureru（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",長崎県壱岐島,umururu（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",徳島県,umoreru（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",岩手県東磐井郡,omureru（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",青森県津軽,omoeru（闷热、蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",岩手県気仙郡,omoreru（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",宮城県北部,omoreru（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",香川県,omoreru（闷热）
+"mureru 1, umureru 2, ubore-* 3（蒸）",福島県東白川郡,umureru（蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",栃木県,umureru（蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",静岡県志太郡,umureru（蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",埼玉県北足立郡,omureru（蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",新潟県東蒲原郡,omureru（蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",宮城県仙台市,omoreru（蒸熟）
+"mureru 1, umureru 2, ubore-* 3（蒸）",水納,3 nburi
+"mureru 1, umureru 2, ubore-* 3（蒸）",麦屋東区,3 uburyun
+"mureru 1, umureru 2, ubore-* 3（蒸）",田皆,1 umurin
+"mureru 1, umureru 2, ubore-* 3（蒸）",渡久地,3 uburin
+"mureru 1, umureru 2, ubore-* 3（蒸）",与那覇,3 nburi
+"mureru 1, umureru 2, ubore-* 3（蒸）",伊江島,"3 uburiyun, undiyun"
+"mureru 1, umureru 2, ubore-* 3（蒸）",今帰仁,3 uburin
+"mureru 1, umureru 2, ubore-* 3（蒸）",首里,3 qnburiyun (qnburir-) B
+"mureru 1, umureru 2, ubore-* 3（蒸）",石垣,"3 uburirun, uburin"
+"mureru 1, umureru 2, ubore-* 3（蒸）",伊平屋,1 murin A
+"mureru 1, umureru 2, ubore-* 3（蒸）",田名,1 murin
 usi（牛）,鹿児島,"ui, uusi, usi̥, uQsi"
 usi（牛）,越後,usu
 usi（牛）,石川,usu
