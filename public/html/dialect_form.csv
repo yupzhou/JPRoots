@@ -17260,7 +17260,6 @@ ozyaru,宇津木,ojaiyae
 "ukabu 1, ukamu 2（浮）",今帰仁,fukaabin A
 "ukabu 1, ukamu 2（浮）",渡久地,ukabun
 "ukabu 1, ukamu 2（浮）",首里,ukabun (ukab-) A
-"ukabu 1, ukamu 2（浮）",久松,uQkyaz
 ukagau（窺）,鹿児島,ukago
 ukagau（窺）,今帰仁,fukaagan A
 ukagau（窺）,首里,ukagayun (ukaga(r)-) A
@@ -17615,17 +17614,21 @@ usumeru（薄）,鳩間,"usumirun, usumun"
 "ue 1, uwa- 2（上）",波照間,ui
 "ue 1, uwa- 2（上）",与那国,ui
 "ue 1, uwa- 2（上）",鳩間,"ui, untaa, uintaa"
-"uebito 1, uehito* 2（上人）",池間,1 uibitu
-"uebito 1, uehito* 2（上人）",長浜,2 uipïtu
-"uebito 1, uehito* 2（上人）",平良,2 uipïtu
-"uebito 1, uehito* 2（上人）",多良間,2 uipïtu
-"uebito 1, uehito* 2（上人）",石垣,2 uipïtu
-"uebito 1, uehito* 2（上人）",波照間,2 uipïtu
-"uebito 1, uehito* 2（上人）",小浜,2 uupïtu
-"uebito 1, uehito* 2（上人）",西表祖納,2 uipitu
-"uebito 1, uehito* 2（上人）",黒島,2 uipïsu
-"uebito 1, uehito* 2（上人）",鳩間,2 uipusu
-"uebito 1, uehito* 2（上人）",与那国,2 uitu
+oihito（老人）,池間,uibitu
+oihito（老人）,長浜,uipïtu
+oihito（老人）,平良,uipïtu
+oihito（老人）,多良間,uipïtu
+oihito（老人）,石垣,uipïtu
+oihito（老人）,波照間,uipïtu
+oihito（老人）,小浜,"uupïtu, uisitu"
+oihito（老人）,西表祖納,uipitu
+oihito（老人）,黒島,uipïsu
+oihito（老人）,鳩間,uipusu
+oihito（老人）,与那国,uitu
+oihito（老人）,竹富,uihitu
+oihito（老人）,奄美大島,qwïQcu
+oihito（老人）,首里,qwiQcu
+oihito（老人）,喜界,wiiQcu
 uwabe（上辺）,沖永良部国頭,qwaabi
 uwabe（上辺）,伊平屋,waabi
 uwabe（上辺）,金武,waabi A
@@ -17659,14 +17662,14 @@ uwanari（後妻）,竹富,oonai（嫉妒）
 uwanari（後妻）,鳩間,oonaru（嫉妒）
 uwanari（後妻）,水納,waanai（后妻）
 uwanari（後妻）,長崎市,wanare（妾）
-uwara*,今帰仁,qwaara
-uwara*,首里,qwaara A
-uwara*,伊良部,waara
-uwara*,水納,waara
-uwara*,与那覇,vaara
-uwara*,石垣,oora
-uwara*,竹富,oorǝ
-uwara*,与那国祖納,wara A
+uwawara*,今帰仁,qwaara
+uwawara*,首里,qwaara A
+uwawara*,伊良部,waara
+uwawara*,水納,waara
+uwawara*,与那覇,vaara
+uwawara*,石垣,oora
+uwawara*,竹富,oorǝ
+uwawara*,与那国祖納,wara A
 "uwasa 1, uesa 2（噂）",飛騨,iwasa
 "uwasa 1, uesa 2（噂）",茨城,wasa
 "uwasa 1, uesa 2（噂）",鳥取,wasa
@@ -17886,8 +17889,8 @@ ubae-*（薄）,砂川,bai
 ubae-*（薄）,渡久地,ubeeyun
 ubae-*（薄）,今帰仁,ubeerun
 ubae-*（薄）,石垣,"bairun, bain"
-ubaas-*,波照間,baasun
-ubaas-*,麦屋東区,peesyun
+ubayas-*,波照間,baasun
+ubayas-*,麦屋東区,peesyun
 umaras-*（生）,石垣,marasïn
 "uramiru* 1, urabiru* 2（恨）",伊江島,Qraamiyun | urami（名词）：Qraamigutu（~言，怨言）
 "uramiru* 1, urabiru* 2（恨）",今帰仁,uraamin B | urami（名词）：uraamii B
@@ -18325,13 +18328,14 @@ ureru（熟）,瀬底,urin（借词）
 "uminaka 1, imunaka* 2（海中）",川平,2 inaa
 "uminaka 1, imunaka* 2（海中）",与那国祖納,1 unnaga C
 usinakasu（失）,富山県,usinakasu
-usinakasu（失）,岐阜県飛騨,"usinakasu, usinarakasu"
+usinakasu（失）,岐阜県飛騨,usinakasu
 usinakasu（失）,岐阜県郡上郡,usinakasu
 usinakasu（失）,香川県大川郡,usunakasu
 usinakeru（失）,富山県,usinakeru
 usinakeru（失）,石川県,usinakeru
 usinakeru（失）,石川県能美郡,usinakuru
 usinakeru（失）,石川県羽咋郡,usyakeru
+usinarakasu（失）,岐阜県飛騨,usinarakasu
 usinasu,香川県,usunasu
 usinasu,波照間,usu̥nasun
 usinaeru,香川県,usinaeru
