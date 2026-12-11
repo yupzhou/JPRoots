@@ -48,7 +48,20 @@ img:where(.astro-m46x6ez3){height:calc(var(--sl-nav-height) - 2*var(--sl-nav-pad
   position:relative;
 }
 .mx-tab:hover{color:var(--sl-color-text)}
-.mx-tab.is-active{color:var(--sl-color-text-accent);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.mx-tab.is-active{color:var(--sl-color-text-accent);font-weight:600}
+/* 下划线随指针落点绽开、随离开点收起（同 JLDB 蓝墨胶囊：只动 transform 一个合成属性）。
+   --ux 是指针在该标签内的 x 像素，默认回落到正中；active 常驻展开，hover 临时展开。 */
+/* 下划线用 clip-path 揭示，不用 transform:scaleX：
+   scaleX 中间态会把 2px 的线和 1px 圆角一起压进合成层纹理，动画途中看着比静止细；
+   clip-path 只裁左右两端，高度与圆角全程不变，出来的过程与静止时一样粗。
+   --ux 是指针落点的百分比，绽开从落点起、收起回落点，方向感与原来一致。 */
+.mx-tab::after{
+  content:"";position:absolute;left:0;right:0;top:calc(50% + 12px);height:2px;
+  background:var(--sl-color-text-accent);border-radius:1px;pointer-events:none;
+  clip-path:inset(0 calc(100% - var(--ux,50%)) 0 var(--ux,50%));
+  transition:clip-path .42s cubic-bezier(.22,.61,.36,1);
+}
+.mx-tab.is-active::after,.mx-tab.is-hover::after{clip-path:inset(0 0 0 0)}
 .mx-main{position:relative;margin-top:var(--sl-nav-height);height:calc(100vh - var(--sl-nav-height));overflow:hidden}
 .mx-frames,.mx-frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--sl-color-bg)}
 .mx-frames iframe[hidden]{display:none}
@@ -324,6 +337,43 @@ img:where(.astro-m46x6ez3){height:calc(var(--sl-nav-height) - 2*var(--sl-nav-pad
   }
 
   function route(){ var r = parseHash(); activate(r.tool, r.query); }
+
+  /* 顶部标签下划线：指针进入处绽开、离开处收起。
+     先写落点百分比 → 读一次 offsetWidth 把 clip-path@落点 固化成过渡前样式 → 再加/去类，
+     这样过渡里只有 clip-path 在动；高度固定 2px，动画途中与静止时一样粗。
+     键盘 focus 没有指针坐标，只有 :focus-visible 时才回落到正中。 */
+  (function () {
+    var SEL = '.mx-tab';
+    function find(a){ return a && a.closest ? a.closest(SEL) : null; }
+    function setOrigin(a, x){
+      var r = a.getBoundingClientRect();
+      var pct = r.width ? Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) : 50;
+      a.style.setProperty('--ux', pct.toFixed(2) + '%');
+      void a.offsetWidth;
+    }
+    document.addEventListener('pointerover', function (e) {
+      var a = find(e.target);
+      if (!a || a.contains(e.relatedTarget)) return;
+      setOrigin(a, e.clientX);
+      a.classList.add('is-hover');
+    });
+    document.addEventListener('pointerout', function (e) {
+      var a = find(e.target);
+      if (!a || a.contains(e.relatedTarget)) return;
+      setOrigin(a, e.clientX);
+      a.classList.remove('is-hover');
+    });
+    document.addEventListener('focusin', function (e) {
+      var a = find(e.target);
+      if (!a) return;
+      if (a.matches && a.matches(':focus-visible')) a.style.removeProperty('--ux');
+      a.classList.add('is-hover');
+    });
+    document.addEventListener('focusout', function (e) {
+      var a = find(e.target);
+      if (a) a.classList.remove('is-hover');
+    });
+  })();
 
   window.addEventListener('hashchange', route);
 

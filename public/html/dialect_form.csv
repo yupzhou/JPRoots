@@ -5653,8 +5653,8 @@ wanu（我）,竹富,"bǝnu BC, bǝnaa"
 wanu（我）,鳩間,ban
 wanu（我）,波照間,"banu, banuma（排除式复数）"
 wanu（我）,島原,wan
-waQtari*,沖永良部国頭,watee
-waQtari*,正名,waQte
+waQtari*（我二人）,沖永良部国頭,watee
+waQtari*（我二人）,正名,waQte
 "ware 1, waro 2（我）",八丈島三根,"1 wai, ware"
 wanu（我）,静岡,1 wan
 "ware 1, waro 2（我）",福井県大野市上打波,1 wae
@@ -5676,11 +5676,11 @@ wareta*,伊江島,waQtaa
 wareta*,首里,waQtaa B
 wareta*,那覇,waQtaa
 wanuma*,波照間,banuma
-waya*,竹富,bǝyaa BC
-waya*,黒島,beeha
-waya*,鳩間,bee
-waya*,波照間,bee
-waya*,八重山新城下地,pyaa
+waya*（我達）,竹富,bǝyaa BC
+waya*（我達）,黒島,beeha
+waya*（我達）,鳩間,bee
+waya*（我達）,波照間,bee
+waya*（我達）,八重山新城下地,pyaa
 wayata*,仲筋,beeta
 wayata*,多良間,beetaa
 wayata*,鳩間,beeta
@@ -6009,7 +6009,7 @@ wazawaza（態態）,伊江島,wazawaza
 wazawaza（態態）,首里,waz̧yawaz̧ya A
 wazawaza（態態）,石垣,wazawaza
 wazawaza（態態）,西表古見,wazawaza
-wasameku,麦屋東区,wasyamikyun
+"wasameku 1, wasemeku 2",麦屋東区,wasyamikyun
 wasawasa,渡久地,wasawasaa
 wasawasa,伊江島,"wasawasa, wasaawasa"
 wasawasa,首里,wasawasa A
@@ -6871,17 +6871,17 @@ wagore,滋賀県蒲生郡,wagora（你们卑语）
 wagore,長崎県壱岐島,wagaore（你）
 waita,長崎県壱岐島,eeta（偏西的北风）
 waita,鹿児島県宝島,weeda（西北风）
-waka,新潟県東蒲原郡,waka
-waka,羽州,waka
-waka,福島県北部,waka
-waka,福島県南部,waka
-waka,山形県,"waka, wakadono（~殿）"
-waka,宮城県仙台市,"waka, wakasan"
-waka,福島県,owaka（御~）
-waka,栃木県,wakasama（~様，通灵的盲人）
-wakae,山形県,wakae（平菇）
-wakae,山形県東田川郡,"wake, wagee（平菇）"
-wakae,山形県東置賜郡,sugiwakae（杉~）（生长在深山杉树朽木上的白色圆形蘑菇）
+waka（巫女）,新潟県東蒲原郡,waka
+waka（巫女）,羽州,waka
+waka（巫女）,福島県北部,waka
+waka（巫女）,福島県南部,waka
+waka（巫女）,山形県,"waka, wakadono（~殿）"
+waka（巫女）,宮城県仙台市,"waka, wakasan"
+waka（巫女）,福島県,owaka（御~）
+waka（巫女）,栃木県,wakasama（~様，通灵的盲人）
+wakae（菇）,山形県,wakae（平菇）
+wakae（菇）,山形県東田川郡,"wake, wagee（平菇）"
+wakae（菇）,山形県東置賜郡,sugiwakae（杉~）（生长在深山杉树朽木上的白色圆形蘑菇）
 waniru,群馬県利根郡,waniru
 waniru,群馬県吾妻郡,waniru
 waniru,神奈川県川崎市,waniru
@@ -6922,8 +6922,8 @@ wase*（間）,来間,basi
 wase*（間）,砂川,basi
 wasegose,岩手県気仙郡,wasegose
 wasegose,宮城県登米郡,wasegose
-wata*,渡久地,waQtaa
-wata*,金武,waQta C
+wata*（我達）,渡久地,waQtaa
+wata*（我達）,金武,waQta C
 weQtu*（新芽）,竹富,biQci
 weQtu*（新芽）,黒島,bitsi
 ida-*（低）,仲地,bïdaham
@@ -7234,8 +7234,8 @@ ekeya*（父親）,鳩間,bikee
 "egobansyoa* 1, yogobansyoa* 2",田皆,2 yuugonbasya
 "egobansyoa* 1, yogobansyoa* 2",麦屋東区,1 fuigoobasya
 "gorigansyoa* 1, egurigansyoa* 2",今帰仁,"1 goi, gongasaa"
-"egori* 1, yogori* 2",渡久地,1 iigoo
-"egori* 1, yogori* 2",伊江島,2 yugui
+"egori* 1, yogori* 2（不食芋）",渡久地,1 iigoo
+"egori* 1, yogori* 2（不食芋）",伊江島,2 yugui
 "gorigansyoa* 1, egurigansyoa* 2",池間西原,"2 bibiigaQsa, byuugaQsa"
 "gorigansyoa* 1, egurigansyoa* 2",伊良部,"2 blbQlgaQsa, bivgaQsa"
 "gorigansyoa* 1, egurigansyoa* 2",平良,2 bivkaQsa
@@ -7244,8 +7244,8 @@ ekeya*（父親）,鳩間,bikee
 "gorigansyoa* 1, egurigansyoa* 2",砂川,2 bivgaQsa
 "gorigansyoa* 1, egurigansyoa* 2",多良間,2 biQvulgaQsa
 "gorigansyoa* 1, egurigansyoa* 2",水納,2 biQvuigaQsa
-"egori* 1, yogori* 2",石垣,1 byuurï
-"egori* 1, yogori* 2",与那国祖納,1 biŋui B
+"egori* 1, yogori* 2（不食芋）",石垣,1 byuurï
+"egori* 1, yogori* 2（不食芋）",与那国祖納,1 biŋui B
 umobansyo*,首里,qnbasi B
 eguriganmo*,池間,bïbïïgamm
 egurinoha*,川平,buinu pa
@@ -7654,7 +7654,7 @@ ebisu（恵比寿）,茨城県,"ebisu, oebisusan（鲸鱼）"
 ebisu（恵比寿）,新潟県佐渡,"oebisusan, obesusan（鲸鱼）, oebisusan, oebisu, obesusan（海豚、海马、鲨鱼等）"
 ebisu（恵比寿）,首里,ibisu（商业或渔业之神，借词？）
 "emisi 1, emisu 2, ebisu 3（夷）",石垣,3 ibisï（乡下、乡下人，借词？）
-eras-*,波照間,biraasun
+eras-*（毒）,波照間,biraasun
 ewasu（酔）,石垣,beesïn
 ewasu（酔）,竹富,beesun BC
 you（酔）,鳥取,1 eu
@@ -8216,9 +8216,9 @@ enga（鳳仙花）,鹿児島県種子島,enga
 enga（鳳仙花）,鹿児島県屋久島,engabana（~花）
 enka,福島県浜通,"enka, entsuka"
 enka,茨城県多賀郡,eenka
-ego,島根県,eki（谷间）
-ego,広島県,eki（谷间）
-ego,山口県阿武郡,eki（谷间）
+ego（凹）,島根県,eki（谷间）
+ego（凹）,広島県,eki（谷间）
+ego（凹）,山口県阿武郡,eki（谷间）
 egeru,長野県,egeru
 egeru,岐阜県,egeru
 egeru,愛知県,egeru
@@ -9484,9 +9484,9 @@ inazuma（稲妻）,富山県,enazuma
 "ine 1, ina- 2, -sine 3（稲）",荒木,ine
 "ine 1, ina- 2, -sine 3（稲）",湾,ine
 "ine 1, ina- 2, -sine 3（稲）",与那国祖納,nni B
+isogawasii（急）,栃木,isogawasii
 isogasii（忙）,岩手,"isyoŋasi, esyoŋasi"
 isogasii（忙）,信州,"isoasi, esoasi"
-isogasii（忙）,栃木,isogawasii
 isogasii（忙）,福島,isomasi
 isogasii（忙）,秋田,esyoŋasi
 isogasii（忙）,鳥取,"esogasi, esogasii, yosogasii"
@@ -11965,7 +11965,7 @@ ehiya*（伊平屋）,伊江島,"iQtya, itya"
 ehiya*（伊平屋）,今帰仁,iQpyaa
 ehiya*（伊平屋）,おもろ,wefiya
 ehiya*（伊平屋）,首里,ihya B
-iras-*（入）,伊良部,irasi
+irasu（貸）,伊良部,irasi
 irezumi（入墨）,肝属内之浦,irezun
 irezumi（入墨）,福井県大野市上打波,erezumi
 irezumi（入墨）,奈良田,ileðumi
@@ -12792,8 +12792,8 @@ osu（雄）,福井県大野市上打波,"ontsu, onta"
 "outo 1, oQto 2, oto* 3（夫）",大浦,butu
 "outo 1, oQto 2, oto* 3（夫）",久貝,butu
 "outo 1, oQto 2, oto* 3（夫）",保良,b̥utu
-"otogo 1, otonokura* 2",首里,uQtungwa B
-"otogo 1, otonokura* 2",那覇,uQtongwa
+"otogo 1, otonokura* 2（乙子）",首里,uQtungwa B
+"otogo 1, otonokura* 2（乙子）",那覇,uQtongwa
 otototukura*,宮古,otototsufaa
 otoroeru（衰）,伊江島,uturiyun
 otoroeru（衰）,今帰仁,futuurin A
@@ -13514,30 +13514,30 @@ oe*,波照間,"ubi, uubi（多少）"
 oe*,与那国,ibisan（少量）
 oe*,水納,"pui, pugi, pee"
 oe*,与那覇,pui
-oe-*,志戸桶,ubisai
-oe-*,阿伝,ubisai
-oe-*,名瀬,fïïsa
-oe-*,古仁屋,fïïsa
-oe-*,大和浜,fïQsari
-oe-*,湯湾,"fïïsa, xïïsa"
-oe-*,諸鈍,fïïsam B
-oe-*,井之川,fëëha
-oe-*,亀津,"fëëaɪ, fëëhaɪ"
-oe-*,茶花,upisyan
-oe-*,伊江島,"upisya, uQpisya"
-oe-*,今帰仁,fupiisen B
-oe-*,首里,ufisan B（大的）
-oe-*,佐良浜,fif
-oe-*,混効験集,ofesa
-oe-*,手々知名,fuisa
-oe-*,瀬利覚,fuisan
-oe-*,赤嶺,fuisan
-oe-*,沖永良部国頭,"uhisan, ufisan"
-oe-*,和泊,fuisan
-oe-*,後蘭,fuisan
-oe-*,芦清良,fuisan
-oe-*,上平川,fuisa
-oe-*,麦屋東区,upisai
+oe-*（大）,志戸桶,ubisai
+oe-*（大）,阿伝,ubisai
+oe-*（大）,名瀬,fïïsa
+oe-*（大）,古仁屋,fïïsa
+oe-*（大）,大和浜,fïQsari
+oe-*（大）,湯湾,"fïïsa, xïïsa"
+oe-*（大）,諸鈍,fïïsam B
+oe-*（大）,井之川,fëëha
+oe-*（大）,亀津,"fëëaɪ, fëëhaɪ"
+oe-*（大）,茶花,upisyan
+oe-*（大）,伊江島,"upisya, uQpisya"
+oe-*（大）,今帰仁,fupiisen B
+oe-*（大）,首里,ufisan B（大的）
+oe-*（大）,佐良浜,fif
+oe-*（大）,混効験集,ofesa
+oe-*（大）,手々知名,fuisa
+oe-*（大）,瀬利覚,fuisan
+oe-*（大）,赤嶺,fuisan
+oe-*（大）,沖永良部国頭,"uhisan, ufisan"
+oe-*（大）,和泊,fuisan
+oe-*（大）,後蘭,fuisan
+oe-*（大）,芦清良,fuisan
+oe-*（大）,上平川,fuisa
+oe-*（大）,麦屋東区,upisai
 oeru（生）,八丈,wieeru
 oeru（生）,甑島里,oyui
 oeru（生）,古沖縄,oeru
@@ -13635,7 +13635,7 @@ oosu（生）,古沖縄,ofosu
 oosu（生）,伊良部,oosï
 oeagar-*（生上）,水納,veegai
 oeagaras-*（生上）,水納,veegarasï
-ou*,東京都利島,ou
+ou*（生）,東京都利島,ou
 owar-*（尊敬）,水納,waai
 owar-*（尊敬）,与那国祖納,warun (war-) B
 owar-*（尊敬）,波照間,oorun
@@ -13645,7 +13645,7 @@ owar-*（尊敬）,石垣,oorun
 owar-*（尊敬）,おもろ,"ofaru, yowaru"
 owar-*（尊敬）,首里,waansyeen A
 owar-*（生）,首里,waayun (waar-) A
-owaras-*,水納,waarasï
+owaras-*（去）,水納,waarasï
 oware-*,首里,waariyun (waarir-) A
 owasa-*,平良,upaasakaï
 owasa-*,池間,haasakai
@@ -17457,10 +17457,10 @@ urayamasii（羨）,与那覇,Qvyamasï
 urayamasii（羨）,渡久地,uremasanu
 urayamasii（羨）,混効験集,uraimasiya
 urayamasii（羨）,西表古見,urimahan
-urayamu（羨）,奈良田,ulayamasiŋalu
+urayamasigaru（羨）,奈良田,ulayamasiŋalu
 urayamu（羨）,伊良部,vryaam
 urayamu（羨）,石垣,"nnaun, nnoon"
-urayamu（羨）,おもろ,urayamiyoru
+urayamu（羨）,おもろ,urayam-
 uresii（嬉）,茨城,"uQsii, urusii"
 uresii（嬉）,NHK（石川）,urisi
 uresii（嬉）,壱岐,urisika
@@ -17758,33 +17758,29 @@ uruuzuki（閏月）,岐阜,uroudzuki
 uruuzuki（閏月）,千葉,"uroozuki, urozuki, urontsuki"
 uruuzuki（閏月）,古琉球汉语对音,烏奴烏多及
 uruuzuki（閏月）,首里,uruz̧ici A
-umeru（埋）,福江,"umuQ, umuu"
-umeru（埋）,佐賀,umuQ
-umeru（埋）,福岡,"uburu, nuburu"
-umeru（埋）,広島,uberu
-umeru（埋）,対馬,uberu
-umeru（埋）,土佐,umaeru
-umeru（埋）,千葉,"unnomeru, nomeru"
-umeru（埋）,栃木,unmeru
-umeru（埋）,埼玉,unmeru
-umeru（埋）,神奈川,unmeru
-umeru（埋）,信州,omeru
-umeru（埋）,福島,nomeru
-umeru（埋）,秋田,nmeru
-umeru（埋）,福井大飯,nmeru
-umeru（埋）,鹿児島,mmbeQ
-umeru（埋）,名瀬,umyun
-umeru（埋）,喜界,ubeeyui
-umeru（埋）,大和浜,"ubï, ubïruri"
-umeru（埋）,浅間,umyun
-umeru（埋）,今帰仁,ubeerun A
-umeru（埋）,首里,qnbeeyun (nbeer-) A（往热水中倒水以降温）
-umeru（埋）,伊江島,qnbeeyun
-umeru（埋）,伊良部,umiï
-umeru（埋）,多良間,umil
-umeru（埋）,沖永良部国頭,umiyun
-umeru（埋）,水納,umi
-umeru（埋）,麦屋東区,umyun
+"umeru 1, ube-*（埋）",福江,"umuQ, umuu"
+"umeru 1, ube-*（埋）",佐賀,umuQ
+"umeru 1, ube-*（埋）",福岡,"uburu, nuburu"
+"umeru 1, ube-*（埋）",広島,uberu
+"umeru 1, ube-*（埋）",対馬,uberu
+"umeru 1, ube-*（埋）",土佐,umaeru
+"umeru 1, ube-*（埋）",千葉,"unnomeru, nomeru"
+"umeru 1, ube-*（埋）",栃木,unmeru
+"umeru 1, ube-*（埋）",埼玉,unmeru
+"umeru 1, ube-*（埋）",神奈川,unmeru
+"umeru 1, ube-*（埋）",信州,omeru
+"umeru 1, ube-*（埋）",福島,nomeru
+"umeru 1, ube-*（埋）",秋田,nmeru
+"umeru 1, ube-*（埋）",福井大飯,nmeru
+"umeru 1, ube-*（埋）",鹿児島,mmbeQ
+"umeru 1, ube-*（埋）",名瀬,umyun
+"umeru 1, ube-*（埋）",大和浜,"2 ubï, ubïruri"
+"umeru 1, ube-*（埋）",浅間,1 umyun
+"umeru 1, ube-*（埋）",伊良部,1 umiï
+"umeru 1, ube-*（埋）",多良間,1 umil
+"umeru 1, ube-*（埋）",沖永良部国頭,1 umiyun
+"umeru 1, ube-*（埋）",水納,1 umi
+"umeru 1, ube-*（埋）",麦屋東区,1 umyun
 "uzumaru 1, uzumor-* 2（埋）",今帰仁,1 uzuuman A
 "uzumaru 1, uzumor-* 2（埋）",首里,2 uz̧yumuyun (uz̧yumur-) B
 "uzumaru 1, uzumor-* 2（埋）",石垣,1 uzumarun
@@ -17882,13 +17878,16 @@ uwakawa（上側）,千葉県,waQka
 uwakawa（上側）,山梨県南巨摩郡,"waQkaa, waQkawa"
 uwakawa（上側）,静岡県榛原郡,waQkaa
 uwakawa（上側）,水納,"waakaa, waakee"
-ubae-*（薄）,宮崎,uberu
-ubae-*（薄）,波照間,bairun
-ubae-*（薄）,皆愛,bai
-ubae-*（薄）,砂川,bai
-ubae-*（薄）,渡久地,ubeeyun
-ubae-*（薄）,今帰仁,ubeerun
-ubae-*（薄）,石垣,"bairun, bain"
+ubaeru*（薄）,宮崎,uberu（加水稀释）
+ubaeru*（薄）,喜界,ubeeyui（混合）
+ubaeru*（薄）,今帰仁,ubeerun A（加水稀释）
+ubaeru*（薄）,首里,qnbeeyun (nbeer-) A（加水降温）
+ubaeru*（薄）,伊江島,qnbeeyun（加水稀释或降温）
+ubaeru*（薄）,波照間,bairun
+ubaeru*（薄）,皆愛,bai
+ubaeru*（薄）,砂川,bai
+ubaeru*（薄）,渡久地,ubeeyun
+ubaeru*（薄）,石垣,"bairun, bain（加水稀释或降温）"
 ubayas-*,波照間,baasun
 ubayas-*,麦屋東区,peesyun
 umaras-*（生）,石垣,marasïn
@@ -18510,13 +18509,13 @@ uraura,混効験集,uraurato（风轻柔地吹；借词）
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",甑島里,igoku
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",麦屋東区,1 unkyun
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",田皆,1 unkin
-"ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",伊平屋,2 nzyocun A
-"ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",田名,2 nzyocun
+"ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",伊平屋,3 nzyocun A
+"ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",田名,3 nzyocun
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",今帰仁,4 eecun B
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",具志堅,4 eecun B
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",渡久地,4 enkun
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",伊江島,"3 izyucun, izicun, 4 wiicun"
-"ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",首里,"2 nzyucun (nzyuk-) B, 4 wiicun (wiik-) B"
+"ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",首里,"3 nzyucun (nzyuk-) B, 4 wiicun (wiik-) B"
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",池間,5 muyuk-
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",佐良浜,5 muyukii
 "ugoku 1, ogoku 2, igoku 3, uek-* 4, muyuk-* 5（動）",伊良部,"5 muyufu, uyufu"
@@ -18547,12 +18546,12 @@ uzinai,岡山県苫田郡,uzunaii（拘束的、不自由的）
 uzinai,岡山県小田郡,uzunaii（拘束的、不自由的）
 uzinasii,島根県邑智郡,uzunasii（麻烦的、痛苦的、心情不好的）
 uzinasii,鳥取県日野郡,uzunasii（困难的）
-uda（無益）,岐阜県飛騨,uda（无益之事、空虚之事）
-uda（無益）,岐阜県山県郡,uda（无益之事、空虚之事）
-uda（無益）,奈良県宇陀郡,uda（无益之事、空虚之事）
-uda（無益）,神奈川県鎌倉市,uda（谎话）
-uda（無益）,熊本県玉名郡,udagotsu（~言）（谎话）
-uda（無益）,岡山県,uda（听不懂的话）
+muda（無駄）,岐阜県飛騨,uda（无益之事、空虚之事）
+muda（無駄）,岐阜県山県郡,uda（无益之事、空虚之事）
+muda（無駄）,奈良県宇陀郡,uda（无益之事、空虚之事）
+muda（無駄）,神奈川県鎌倉市,uda（谎话）
+muda（無駄）,熊本県玉名郡,udagotsu（~言）（谎话）
+muda（無駄）,岡山県,uda（听不懂的话）
 uda（湿田）,静岡県掛川市,uda（湿田、泥田）
 uda（湿田）,静岡県榛原郡,uda（湿田、泥田）
 uda（湿田）,愛知県額田郡,uda（湿田、泥田）
@@ -18893,10 +18892,10 @@ uun,金武,"nnnnn, iiiii"
 uun,今帰仁,nnnn
 uun,首里,nnnn B
 aganapas-*,混効験集,aganasu
-"ogonawaras-* 1, oganawaras-* 2",伊良部,1 ugunaarasï
-"ogonawaras-* 1, oganawaras-* 2",与那覇,1 ugunaarasï
-"ogonawaras-* 1, oganawaras-* 2",久松,2 uganaraz
-"ogonawaras-* 1, oganawaras-* 2",水納,1 ugunaarasï
+"ugonawaras-* 1, uganawaras-* 2",伊良部,1 ugunaarasï
+"ugonawaras-* 1, uganawaras-* 2",与那覇,1 ugunaarasï
+"ugonawaras-* 1, uganawaras-* 2",久松,2 uganaraz
+"ugonawaras-* 1, uganawaras-* 2",水納,1 ugunaarasï
 "ugonawaru 1, oganawar-* 2（集）",伊良部,1 ugunaaï
 "ugonawaru 1, oganawar-* 2（集）",与那覇,1 ugunaaï
 "ugonawaru 1, oganawar-* 2（集）",久松,2 uganaz
@@ -19341,8 +19340,8 @@ u（兎）,水納,uu
 u（兎）,与那覇,Qv
 u（兎）,石垣,uu
 u（兎）,波照間,uu
-uguisu,周防,uguisu
-uguisu,山口県厚狭郡,uguisoo
+uguisu（甘菜）,周防,uguisu
+uguisu（甘菜）,山口県厚狭郡,uguisoo
 uguisu（鶯）,埼玉,ogoisu
 uguisu（鶯）,新潟頸城,ogoisu
 uguisu（鶯）,八丈,"uguyusu, uguyusume"
@@ -19648,7 +19647,7 @@ ugusi,静岡県志太郡,igusi
 "umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",辺土名,4 qmaaga
 "umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",伊平屋,4 qmaaga
 "umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",具志堅,4 qmaaga
-"umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",島尻,7 qnmagwa
+"umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",島尻,6 qnmagwa
 "umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",伊江島,4 qmaaha
 "umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",首里,"4 qnmaga B, umimaga B（尊敬）"
 "umago 1, mumago 2, mago 3, umaga* 4, mumaga* 5, umagura* 6（孫）",奥武,4 nmaga
@@ -19742,11 +19741,11 @@ ugusi,静岡県志太郡,igusi
 "umo 1, imo 2（芋）",与那覇,mm
 "umo 1, imo 2（芋）",渡久地,umuu
 "umo 1, imo 2（芋）",西表古見,un
-urayusi-*（細）,麦屋東区,uroosyan
-urayusi-*（細）,今帰仁,uroosen
-urayusi-*（細）,伊良部,"vraasïkam, Qvaasïkam"
-urayusi-*（細）,池間西原,Qvaasï
-urayusi-*（細）,宮古,Qvyasï-
+urawasi-*（細）,麦屋東区,uroosyan
+urawasi-*（細）,今帰仁,uroosen
+urawasi-*（細）,伊良部,"vraasïkam, Qvaasïkam"
+urawasi-*（細）,池間西原,Qvaasï
+urawasi-*（細）,宮古,Qvyasï-
 uso（雪沓）,群馬県利根郡,"usogutsu（下雪时附着在草鞋上的稻草制防寒用具）, uso（没有脚后跟部分的草鞋）"
 uso（雪沓）,新潟県東蒲原郡,"uso（下雪时附着在草鞋上的稻草制防寒用具）; usofuki, usufuki, osofuki（附着稻草制爪掛的草鞋）, osohiki（草鞋、雪沓）"
 uso（雪沓）,飛騨,"usoQpe, osoQpe, osoQpewarazi（下雪时附着在草鞋上的稻草制防寒用具，细麻布制）, uso（时节）"
@@ -19879,8 +19878,8 @@ uwanta*（豚）,石垣,"onta（古歌谣）, oQtaa（幼儿语）"
 uwanta*（豚）,西表古見,unta
 uwanta*（豚）,小浜,uwanta
 uwanta*（豚）,宮良,oonta
-uwata*,渡久地,qwaata
-uwata*,今帰仁,qwaata
+uwaata*,渡久地,qwaata
+uwaata*,今帰仁,qwaata
 uzuku（疼）,秋田県平鹿郡,uziku（胡闹、喧闹嬉戏）
 uzuku（疼）,岩手県和賀郡,uzuku（胡闹、喧闹嬉戏）
 uzuku（疼）,秋田県雄勝郡,uzuku（胡闹、喧闹嬉戏）
@@ -19963,25 +19962,25 @@ ueru（植）,竹富,nbirun A
 ueru（植）,黒島,"bii, biirun"
 ueru（植）,八重山新城,biirun
 ueru（植）,与那国祖納,birun (bir-) A
-urui,木曾,"urui, uruiba（拟宝珠）"
-urui,濃州,urui（拟宝珠）
-urui,青森県三戸郡,"urui, ure, urenohana（~花）（拟宝珠）"
-urui,青森県南部,urui（拟宝珠）
-urui,岩手県九戸郡,urui（拟宝珠）
-urui,岩手県上閉伊郡,urui（拟宝珠）
-urui,岩手県二戸郡,ure（拟宝珠）
-urui,秋田県鹿角郡,"urui, uree（拟宝珠）"
-urui,山形県,urui（拟宝珠）
-urui,神奈川県津久井郡,urui（拟宝珠）
-urui,新潟県岩船郡,urui（拟宝珠）
-urui,岐阜県飛騨,urui（拟宝珠）
-urui,静岡県,urui（拟宝珠）
-urui,常陸,uruiha（拟宝珠）
-urui,福島県石城郡,uruiQpa（拟宝珠）
-urui,群馬県勢多郡,uriQpa（拟宝珠）
-urui,長野県北佐久郡,uriQpa（拟宝珠）
-urui,長野県佐久,uriQpa（拟宝珠）
-urui,栃木県日光市,uri（拟宝珠）
+urui（夏枯草）,木曾,"urui, uruiba（玉簪属）"
+urui（夏枯草）,濃州,urui（玉簪属）
+urui（夏枯草）,青森県三戸郡,"urui, ure, urenohana（~花）（玉簪属）"
+urui（夏枯草）,青森県南部,urui（玉簪属）
+urui（夏枯草）,岩手県九戸郡,urui（玉簪属）
+urui（夏枯草）,岩手県上閉伊郡,urui（玉簪属）
+urui（夏枯草）,岩手県二戸郡,ure（玉簪属）
+urui（夏枯草）,秋田県鹿角郡,"urui, uree（玉簪属）"
+urui（夏枯草）,山形県,urui（玉簪属）
+urui（夏枯草）,神奈川県津久井郡,urui（玉簪属）
+urui（夏枯草）,新潟県岩船郡,urui（玉簪属）
+urui（夏枯草）,岐阜県飛騨,urui（玉簪属）
+urui（夏枯草）,静岡県,urui（玉簪属）
+urui（夏枯草）,常陸,uruiha（玉簪属）
+urui（夏枯草）,福島県石城郡,uruiQpa（玉簪属）
+urui（夏枯草）,群馬県勢多郡,uriQpa（玉簪属）
+urui（夏枯草）,長野県北佐久郡,uriQpa（玉簪属）
+urui（夏枯草）,長野県佐久,uriQpa（玉簪属）
+urui（夏枯草）,栃木県日光市,uri（玉簪属）
 u（彼）,八丈島末吉,u
 "ozoi 1, ozui* 2, ezui 3, oso-* 4（悍）",石垣,4 ususaan
 "ozoi 1, ozui* 2, ezui 3, oso-* 4（悍）",八重山新城,4 ususaan
@@ -20070,7 +20069,7 @@ uzerasii,壱岐島,uzerasika（肮脏的）
 "musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",麦屋東区,1 unsyun
 "musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",伊平屋,1 musun A
 "musu 1, umusu 2, umosu 3, umasu 4, ubos-* 5（蒸）",田名,1 musun
-uboras-*（蒸）,麦屋東区,uburasyun
+"murasu 1, uboras-* 2（蒸）",麦屋東区,uburasyun
 umukeru,島根県,umukeru（闷热）
 umukeru,広島県,umukeru（闷热、蒸熟）
 umukeru,島根県出雲,omikeru（闷热）
@@ -25773,13 +25772,13 @@ o（諾）,西表祖納,oo（回应）
 o（諾）,金武,oo（回应）
 o（諾）,船浮,oo（回应）
 oo,福井県大野市上打波,oo（回应）
-u*,首里,"fuu B（对长辈的回应）, uu A（对长辈的同意回应）, qyuu A（对地位甚高者的同意回应）, fuuquu A（对长辈的遣词，同意时用 uu，回应呼唤时用 fuu）, uufuu B（对长辈的遣词，同意时用 uu，回应呼唤时用 fuu；比 fuuquu 更常用）, fuuqyuu（对地位甚高者的遣词，同意时用 qyuu，回应呼唤时用 fuu）, wuufuu B（对长辈的引诱）, wuuuu B（对长辈的拒绝回应）"
-u*,大浜,uu（回应）
-u*,鳩間,"uu HL（对长辈（包含对岛外而来的村长、校长、教师、医生、警察）的同意回应；谦让语）, uusari HHLL（相当于日语的「はい、かしこまりました」）"
-u*,今帰仁,"wuu HH（对士族或外来者中的长辈的呼唤的回应）, uu HL（对长辈（士族、外来者、平民最上级的长辈）的同意回应）, wuuuu LLHL（对长辈（士族、外来者、平民最上级的长辈）的否定回应）"
-u*,伊江島,"wuu（对最高敬意的长辈（unzyu）的呼唤的回应）, uu（对最高敬意的长辈（unzyu）的委托的同意回应）, wuuwuu LHLH（对最高敬意的长辈（unzyu）的拒绝回应）"
-u*,伊良部,uuQsari（相当于日语的「はい、かしこまりました」）
-u*,石垣,uu（对长辈的呼唤的最为郑重的回应）
+u（諾）,首里,"fuu B（对长辈的回应）, uu A（对长辈的同意回应）, qyuu A（对地位甚高者的同意回应）, fuuquu A（对长辈的遣词，同意时用 uu，回应呼唤时用 fuu）, uufuu B（对长辈的遣词，同意时用 uu，回应呼唤时用 fuu；比 fuuquu 更常用）, fuuqyuu（对地位甚高者的遣词，同意时用 qyuu，回应呼唤时用 fuu）, wuufuu B（对长辈的引诱）, wuuuu B（对长辈的拒绝回应）"
+u（諾）,大浜,uu（回应）
+u（諾）,鳩間,"uu HL（对长辈（包含对岛外而来的村长、校长、教师、医生、警察）的同意回应；谦让语）, uusari HHLL（相当于日语的「はい、かしこまりました」）"
+u（諾）,今帰仁,"wuu HH（对士族或外来者中的长辈的呼唤的回应）, uu HL（对长辈（士族、外来者、平民最上级的长辈）的同意回应）, wuuuu LLHL（对长辈（士族、外来者、平民最上级的长辈）的否定回应）"
+u（諾）,伊江島,"wuu（对最高敬意的长辈（unzyu）的呼唤的回应）, uu（对最高敬意的长辈（unzyu）的委托的同意回应）, wuuwuu LHLH（对最高敬意的长辈（unzyu）的拒绝回应）"
+u（諾）,伊良部,uuQsari（相当于日语的「はい、かしこまりました」）
+u（諾）,石垣,uu（对长辈的呼唤的最为郑重的回应）
 naka（中）,名瀬,naa A
 naka（中）,瀬留,naa
 naka（中）,浅間,naa
@@ -29273,31 +29272,31 @@ hazisi（歯茎）,種子島,hasisi
 hazisi（歯茎）,大分県南海部郡,haziki
 hazisi（歯茎）,大分県北海部郡,haziki
 hazisi（歯茎）,和歌山県,habisi
-hazisi（歯茎）,沖永良部国頭,"faasisi, faazisii"
-hazisi（歯茎）,渡久地,haasisi
-hazisi（歯茎）,与那覇,pasïïsï
-hazisi（歯茎）,金武,haasisi C
-hazisi（歯茎）,久松,pas
-hazisi（歯茎）,伊平屋,hasisi C
-hazisi（歯茎）,水納,pasïïsï
-hazisi（歯茎）,川平,pḁsasï
-hazisi（歯茎）,田名,asisi
-hazisi（歯茎）,仁志,faasizi
-hazisi（歯茎）,与那国祖納,hac'ic'i C
-hazisi（歯茎）,大和浜,hasisi
-hazisi（歯茎）,今帰仁,"phaazisii, phazisii, phasiisi"
-hazisi（歯茎）,麦屋東区,pasisi
-hazisi（歯茎）,伊良部,pasïïsï
-hazisi（歯茎）,首里,"hasisi B, haQsisi"
-hazisi（歯茎）,石垣,"pasasï, pisasi"
-hazisi（歯茎）,伊江島,phasisi
-hazisi（歯茎）,西表古見,pḁsïsï
-hazisi（歯茎）,竹富,hacisi
-hazisi（歯茎）,小浜,picisi
-hazisi（歯茎）,喜界,pizisi
-hazisi（歯茎）,鳩間,pisasi
-hazisi（歯茎）,福岡,hazisi
-hazisi（歯茎）,宮崎,hazisi
+hazisi（歯茎）,沖永良部国頭,"1 faazisii, 2 faasisi"
+hazisi（歯茎）,渡久地,2 haasisi
+hazisi（歯茎）,与那覇,2 pasïïsï
+hazisi（歯茎）,金武,2 haasisi C
+hazisi（歯茎）,久松,2 pas
+hazisi（歯茎）,伊平屋,2 hasisi C
+hazisi（歯茎）,水納,2 pasïïsï
+hazisi（歯茎）,川平,2 pḁsasï
+hazisi（歯茎）,田名,2 asisi
+hazisi（歯茎）,仁志,2 faasizi
+hazisi（歯茎）,与那国祖納,2 hac'ic'i C
+hazisi（歯茎）,大和浜,2 hasisi
+hazisi（歯茎）,今帰仁,"1 phaazisii, phazisii, 2 phasiisi"
+hazisi（歯茎）,麦屋東区,2 pasisi
+hazisi（歯茎）,伊良部,2 pasïïsï
+hazisi（歯茎）,首里,"2 hasisi B, haQsisi"
+hazisi（歯茎）,石垣,"2 pasasï, pisasi"
+hazisi（歯茎）,伊江島,2 phasisi
+hazisi（歯茎）,西表古見,2 pḁsïsï
+hazisi（歯茎）,竹富,2 hacisi
+hazisi（歯茎）,小浜,2 picisi
+hazisi（歯茎）,喜界,2 pizisi
+hazisi（歯茎）,鳩間,2 pisasi
+hazisi（歯茎）,福岡,2 hazisi
+hazisi（歯茎）,宮崎,2 hazisi
 si*（肉）,今帰仁,sii
 sisi（肉）,姶良,siQsi
 sisi（肉）,志戸桶,aasisii （?< 赤~）
@@ -29822,10 +29821,10 @@ kohaa*,金武,kowaa
 kohaa*,東村川田,fupaa
 kohaa*,奥,fuQpa
 kohaa*,阿嘉,"kuwaa, kufaa"
-kohaazyarako*,宇検,kufazyarau
-kohaazyarako*,請島,kwaazyaraku
-kohaazyarako*,佐仁,koozyaraku
-kohaazyarako*,井之川,kwaazyaro
+kohazyarako*,宇検,kufazyarau
+kohazyarako*,請島,kwaazyaraku
+kohazyarako*,佐仁,koozyaraku
+kohazyarako*,井之川,kwaazyaro
 goumawari（郷回）,三河,goumawari（日本锦蛇）
 goumawari（郷回）,愛知県知多郡,goumawari（日本锦蛇）
 goumawari（郷回）,愛知県宝飯郡,goumari（日本锦蛇）
@@ -29958,11 +29957,11 @@ kawara（川原）,船浮,kaara
 kawara（川原）,波照間,kaara
 kawara（川原）,鳩間,kaara
 kawara（川原）,与那国,kara
-yamabaru*,今帰仁,yanbaru
-yamabaru*,伊江島,yanbaru
-yamabaru*,首里,yanbaru B
-yamabaru*,石垣,yanbaru
-yamabaru*,鳩間,yanbaru
+yamabaru*（山原）,今帰仁,yanbaru
+yamabaru*（山原）,伊江島,yanbaru
+yamabaru*（山原）,首里,yanbaru B
+yamabaru*（山原）,石垣,yanbaru
+yamabaru*（山原）,鳩間,yanbaru
 "kawasemi 1, kawasebi 2（翡翠）",福岡,kausebi
 "kawasemi 1, kawasebi 2（翡翠）",長崎,kausebi
 "kawasemi 1, kawasebi 2（翡翠）",淡路,kawasebi
@@ -30788,10 +30787,10 @@ zuo*（尻尾）,西表古見,zuu
 "sirio 1, siQpo 2（尻尾）",静岡,hiQpo
 "sirio 1, siQpo 2（尻尾）",甑島里,siibo
 "sirio 1, siQpo 2（尻尾）",福井県大野市上打波,"siriQpo, siribo"
-oyaguni*,伊良部,uyaguni
-oyaguni*,石垣,uyaguni
-oyazima*,伊良部,uyazuma
-oyazima*,石垣,uyazïma
+oyaguni*（親国）,伊良部,uyaguni
+oyaguni*（親国）,石垣,uyaguni
+oyazima*（親島）,伊良部,uyazuma
+oyazima*（親島）,石垣,uyazïma
 ohigamoto*,首里,ufigamutu B
 oranda（阿蘭陀）,大和浜,oranda
 oranda（阿蘭陀）,今帰仁,uranda
